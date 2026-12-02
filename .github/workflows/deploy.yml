@@ -32,7 +32,9 @@ jobs:
         with:
           path: dist
   deploy:
-    if: github.event_name != 'pull_request'
+    # Only main ever publishes: a pull request, or a run started by hand on
+    # another branch or an old tag, builds and tests but stops here.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     # Only this job can publish to Pages. The build job, which installs and runs npm packages, cannot.
