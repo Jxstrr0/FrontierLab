@@ -11,6 +11,9 @@ Claude Code updates this at the end of every session. Newest entries go at the t
 
 ## Session log
 
+### 2026-12-02 — Studio catalogue recopied (no version change)
+- Kelbo deleted Wrecker and Laminar, so `LONGLIGHT-STUDIO.md` is refreshed from the master. Nothing in the game changed.
+
 ### 2026-11-28 — Studio catalogue recopied (no version change)
 - Kelbo deleted Crumple, so `LONGLIGHT-STUDIO.md` is refreshed from the master. Nothing in the game changed.
 
