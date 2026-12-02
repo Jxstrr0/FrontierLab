@@ -11,6 +11,9 @@ Claude Code updates this at the end of every session. Newest entries go at the t
 
 ## Session log
 
+### 2026-12-02 — Only main can deploy (no version change)
+- From the studio's red-team round of 2 December. The deploy job ran for any push or hand-started run that wasn't a pull request, so a run started by hand on another branch would have tried to publish it; only the Pages environment's branch rule stopped it. The job now also needs `refs/heads/main`, as Lombard, Bump Stop and Hull Down have. Nothing in the game changed.
+
 ### 2026-12-02 — Studio catalogue recopied (no version change)
 - Kelbo deleted Wrecker and Laminar, so `LONGLIGHT-STUDIO.md` is refreshed from the master. Nothing in the game changed.
 
