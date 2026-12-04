@@ -11,6 +11,9 @@ Claude Code updates this at the end of every session. Newest entries go at the t
 
 ## Session log
 
+### 2026-12-04 — Studio catalogue recopied again (no version change)
+- Kelbo put On the Record on the studio site as its spotlight game, so `LONGLIGHT-STUDIO.md` is refreshed from the master. Nothing in the game changed.
+
 ### 2026-12-04 — A build tool updated (v0.1.65.1)
 - From the studio security cycle. `cross-spawn`, a helper the lint and test tools use, goes from 7.0.6 to 7.1.2 in `package-lock.json`: it fixes two command-injection bugs that only affect Windows. Only that entry changed (version, address, fingerprint). Nothing in the game changed.
 - **Checked:** lint, tests, build.
