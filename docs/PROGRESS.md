@@ -11,6 +11,9 @@ Claude Code updates this at the end of every session. Newest entries go at the t
 
 ## Session log
 
+### 2026-12-05 — Studio catalogue recopied again (no version change)
+- Kelbo added Late Checkout to the studio site as a hidden game, so `LONGLIGHT-STUDIO.md` is refreshed from the master. Nothing in the game changed.
+
 ### 2026-12-04 — Studio catalogue recopied again (no version change)
 - Kelbo put On the Record on the studio site as its spotlight game, so `LONGLIGHT-STUDIO.md` is refreshed from the master. Nothing in the game changed.
 
