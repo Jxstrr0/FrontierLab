@@ -19,6 +19,17 @@ function made(last: number | null, now: number): string {
   return days < 1 ? 'Made today' : days < 2 ? 'Made yesterday' : `Made ${days} days ago`;
 }
 
+/**
+ * How many places the game is kept: this device, a backup in the last 30 days, a working cloud
+ * copy. The card's badge and the dot on the title's Saves button both read this.
+ */
+export function savePlaces(now = Date.now()): number {
+  const last = loadLastBackup();
+  const c = cloud.state;
+  const cloudOk = c.on && !cloud.error;
+  return 1 + (last !== null && now - last < BACKUP_FRESH_DAYS * DAY_MS ? 1 : 0) + (cloudOk ? 1 : 0);
+}
+
 export function SavesCard(p: { inGame: boolean }) {
   const [, redraw] = useState(0);
   // The cloud tells an open screen when its state changes; hand it back on the way out.
@@ -37,8 +48,7 @@ export function SavesCard(p: { inGame: boolean }) {
   const last = loadLastBackup();
   const c = cloud.state;
   const cloudOk = c.on && !cloud.error;
-  const places =
-    1 + (last !== null && now - last < BACKUP_FRESH_DAYS * DAY_MS ? 1 : 0) + (cloudOk ? 1 : 0);
+  const places = savePlaces(now);
   const metas = allSlotMeta();
   const used = SLOTS.filter((s) => metas[s] !== null).length;
 
