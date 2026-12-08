@@ -201,3 +201,16 @@ button.hud-chip {
   background: var(--oxblood);
   color: var(--ivory);
 }
+/* The layout every Longlight game shares (owner's call, 2026-12-08): Resume,
+   a Sound switch, Save game and Settings, then the company's screens. */
+.menu-resume {
+  margin-bottom: var(--space-2);
+}
+.menu-top {
+  margin: var(--space-2) 0;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+.menu-exit {
+  margin-top: var(--space-4);
+}
