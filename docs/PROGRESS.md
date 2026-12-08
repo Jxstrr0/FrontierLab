@@ -11,6 +11,13 @@ Claude Code updates this at the end of every session. Newest entries go at the t
 
 ## Session log
 
+### 2026-12-08 — Saves: a tidier Saves screen and cloud backup (v0.1.66.0)
+- Kelbo asked for tidier save screens and free cloud saves in every Longlight game, and said yes to Frontier Lab too ("FL, yes"), even though it promised no network calls. Cloud backup is off until the player switches it on, so the game still makes none by default. The rule change is in CLAUDE.md and DESIGN's decision log.
+- **Saves screen:** three parts like every Longlight game: On this phone (the storage line, autosave and slots), Backup code (codes and backup files, unchanged), Cloud backup.
+- **Cloud backup:** an On/Off switch, this device's cloud code with Copy, Back up now and Restore from cloud. The copy is the most recently written slot's `FL…` code (the same text Create save code gives), sent to Longlight's shared cloud saves Worker a minute after a save lands and only when it changed; a Web Worker packs it so the game doesn't stall. Restore runs the copy through `importCode`, with every check a pasted code gets, then the usual "Replace your current game?" step. The cloud code lives in `frontierlab.cloud` on this device only.
+- **Code:** `src/sim/save/cloudCode.ts` (code, settings, slot to save code; pure), `cloudStore.ts` (the one storage key), `storage.ts` (`onSlotWritten`, `readSlotRaw`), `src/app/saves/cloud.ts`, `cloudWorker.ts`, `CloudBackup.tsx`. No new dependency. The service worker already leaves other addresses alone.
+- **Checked:** lint, tests (new `tests/sim/saveCloud.test.ts`), build, and a run against the live Worker.
+
 ### 2026-12-07 — Studio catalogue recopied (no version change)
 - Kelbo deleted Prairie Proof Works, so `LONGLIGHT-STUDIO.md` is refreshed from the master. Nothing in the game changed.
 

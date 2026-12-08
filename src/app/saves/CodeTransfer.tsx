@@ -32,8 +32,7 @@ export function CodeTransfer(p: {
   const sources = SOURCE_ORDER.filter((s) => (s === 'current' ? p.inGame : slotMeta(s) !== null));
   return (
     <>
-      <SectionTitle>Back up or move a save</SectionTitle>
-      <StorageStatus />
+      <SectionTitle>Backup code</SectionTitle>
       <Export sources={sources} />
       <Import inGame={p.inGame} onLoad={p.onLoad} />
     </>
@@ -41,7 +40,7 @@ export function CodeTransfer(p: {
 }
 
 /** "Storage: protected on this device", or a nudge to keep a backup file. Hidden if the browser can't say. */
-function StorageStatus() {
+export function StorageStatus() {
   const [kept, setKept] = useState<boolean | null>(null);
   useEffect(() => {
     let live = true;

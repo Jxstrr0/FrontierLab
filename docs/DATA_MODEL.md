@@ -303,6 +303,8 @@ export interface AvatarSpec { head: number; hair: number; facial: number; glasse
   - `frontierlab.prefs` (settings also live inside each save; this key holds title-screen prefs)
   - `frontierlab.tutorialSeen`
   - `frontierlab.lastBackup`: when this device last backed up (a code copied or shared, or a backup file saved), ms since 1970; drives the backup reminder
+  - `frontierlab.cloud`: cloud backup on this device (`src/sim/save/cloudStore.ts`): `{on, code, last, fp}`, the switch, the 16-letter cloud code, when the last copy went up and a fingerprint of it. Never in a save, a save code or a backup file, and never sent (the code is only the address's last part)
+- **Cloud copy** (2026-12-08, opt-in): the save code of the most recently written slot, `PUT https://saves.longlight.games/v1/frontierlab/<cloud code>` with `{savedAt, code}`; GET the same address returns `{savedAt, receivedAt, code}`. The Worker (`Jxstrr0/Kelbo.Website` `.github/worker/saves.js`) only checks the code starts `FL`, uses save-code letters and is at most 1.5 MB; Restore runs it through Import below.
 - **Format:** `JSON.stringify(state)`, compressed with lz-string `compressToUTF16` (the same string in IndexedDB or localStorage, so the card's checksum carries across).
 - **Export code:** `"FL" + schemaVersion + ":" + compressToEncodedURIComponent(json)`. Vault Street codes (`"VS…"`) are turned away with a clear message. Offer copy-to-clipboard and `navigator.share` when available, and a backup file (`frontier-lab-backup-YYYY-MM-DD.txt`, the same code plus a newline) that Load backup file reads back through Import.
 - **Import** (`importCode`; a pasted code or a backup file can come from anyone, so nothing in one is trusted):

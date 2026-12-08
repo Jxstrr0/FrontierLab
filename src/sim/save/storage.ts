@@ -16,6 +16,7 @@ import { checksum, deserialize, serialize } from './serialize';
 import { localStore, withSlotStore } from './slotData';
 
 export { keepSaves, savesKept } from './slotData';
+export { loadCloudText, saveCloudText } from './cloudStore';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const gameDate = (startDate: string, day: number) => {
@@ -51,6 +52,21 @@ const PREFIX = 'frontierlab.';
 const metaKey = (slot: SlotId) => `${PREFIX}meta.${slot}`;
 const PREFS_KEY = `${PREFIX}prefs`;
 const store = localStore;
+
+/** Told after every save that lands in a slot (cloud backup listens, src/app/saves/cloud.ts). */
+const written: (() => void)[] = [];
+export function onSlotWritten(fn: () => void): void {
+  written.push(fn);
+}
+function tellWritten(): void {
+  for (const fn of written) {
+    try {
+      fn();
+    } catch {
+      // A listener's trouble never fails a save.
+    }
+  }
+}
 
 /**
  * Writes a game to a slot. The game is captured at once, so it can keep
@@ -103,6 +119,7 @@ export function writeSlot(
     }
     try {
       ls.setItem(metaKey(slot), JSON.stringify({ ...meta, checksum: checksum(compressed) }));
+      tellWritten();
       return null;
     } catch {
       // Put the old save back so the slot's card and checksum still match it.
@@ -129,6 +146,20 @@ export async function loadFromSlot(slot: SlotId): Promise<GameState> {
   const json = decompressFromUTF16(raw);
   if (!json) throw new Error(SAVE_DAMAGED);
   return deserialize(json);
+}
+
+/**
+ * A slot's stored data as it is (compressed), with the checksum its card
+ * gives, or null when the slot is empty or doesn't match its card. Cloud
+ * backup turns it into a save code without loading the game.
+ */
+export async function readSlotRaw(slot: SlotId): Promise<string | null> {
+  const { raw, expected } = await withSlotStore(SLOTS, async (data) => ({
+    raw: data ? await data.get(slot).catch(() => null) : null,
+    expected: slotMeta(slot)?.checksum,
+  }));
+  if (!raw || (expected !== undefined && checksum(raw) !== expected)) return null;
+  return raw;
 }
 
 export function slotMeta(slot: SlotId): SaveMeta | null {

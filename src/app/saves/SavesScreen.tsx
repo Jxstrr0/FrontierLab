@@ -1,6 +1,7 @@
-// Saves (SCREENS §26): the autosave and three manual slots, plus save codes.
-// From the title it loads and deletes; in game it can also save over a slot.
-// Anything that would lose progress asks first.
+// Saves (SCREENS §26), in three parts like every Longlight game's save screen:
+// On this phone (the autosave and three manual slots), Backup code (save codes
+// and backup files) and Cloud backup. From the title it loads and deletes; in
+// game it can also save over a slot. Anything that would lose progress asks first.
 import { useState } from 'preact/hooks';
 import type { GameState } from '../../sim/state';
 import { Confirm, Panel, SectionTitle } from '../components';
@@ -8,7 +9,8 @@ import { startLoop } from '../loop';
 import { allSlotMeta, deleteSlot, loadFromSlot, saveToSlot, SLOTS, type SlotId } from '../saves';
 import { closePanel, peekGame, screen, setGame, toast } from '../store';
 import '../settings/standalone.css';
-import { CodeTransfer } from './CodeTransfer';
+import { CloudBackup } from './CloudBackup';
+import { CodeTransfer, StorageStatus } from './CodeTransfer';
 import { SlotCard } from './SlotCard';
 import './saves.css';
 
@@ -22,7 +24,7 @@ const SLOT_LABEL: Record<SlotId, string> = {
 type Pending =
   | { kind: 'overwrite'; slot: SlotId }
   | { kind: 'delete'; slot: SlotId }
-  | { kind: 'replace'; state: GameState; what: string };
+  | { kind: 'replace'; state: GameState; what: string; after?: () => void };
 
 export function SavesScreen(p: { inGame?: boolean }) {
   const inGame = p.inGame === true;
@@ -41,8 +43,13 @@ export function SavesScreen(p: { inGame?: boolean }) {
     if (inGame) startLoop();
   };
   /** Loading from the title is safe; in game it replaces unsaved progress. */
-  const replaceWith = (state: GameState, what: string) =>
-    inGame ? setPending({ kind: 'replace', state, what }) : play(state);
+  const replaceWith = (state: GameState, what: string, after?: () => void) => {
+    if (inGame) setPending({ kind: 'replace', state, what, after });
+    else {
+      play(state);
+      after?.();
+    }
+  };
 
   const saveHere = async (slot: SlotId) => {
     const game = peekGame();
@@ -66,7 +73,10 @@ export function SavesScreen(p: { inGame?: boolean }) {
     if (!c) return;
     if (c.kind === 'overwrite') void saveHere(c.slot);
     else if (c.kind === 'delete') void deleteSlot(c.slot).then(refresh);
-    else play(c.state);
+    else {
+      play(c.state);
+      c.after?.();
+    }
   };
 
   return (
@@ -77,6 +87,8 @@ export function SavesScreen(p: { inGame?: boolean }) {
         onClose={inGame ? closePanel : () => (screen.value = 'title')}
       >
         <div class="saves">
+          <SectionTitle>On this phone</SectionTitle>
+          <StorageStatus />
           <SlotCard
             label={SLOT_LABEL.auto}
             meta={metas.auto}
@@ -86,7 +98,6 @@ export function SavesScreen(p: { inGame?: boolean }) {
             onLoad={() => load('auto')}
             onDelete={() => setPending({ kind: 'delete', slot: 'auto' })}
           />
-          <SectionTitle>Your slots</SectionTitle>
           {SLOTS.filter((s) => s !== 'auto').map((slot) => (
             <SlotCard
               key={slot}
@@ -102,6 +113,7 @@ export function SavesScreen(p: { inGame?: boolean }) {
             />
           ))}
           <CodeTransfer inGame={inGame} onLoad={(state) => replaceWith(state, 'the save code')} />
+          <CloudBackup onLoad={(state, after) => replaceWith(state, 'the cloud copy', after)} />
         </div>
       </Panel>
 

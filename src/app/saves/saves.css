@@ -81,3 +81,37 @@
 .storage-status {
   margin: var(--space-2) 0 0;
 }
+
+/* Cloud backup */
+.cloud-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+.cloud-status {
+  font-weight: 600;
+}
+.cloud-info {
+  margin: 0;
+}
+.cloud-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.cloud-code {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  font-size: var(--text-14);
+  letter-spacing: 0.04em;
+  resize: none;
+}
+.cloud-row .btn {
+  flex: none;
+  min-height: 44px;
+}
+.saves .storage-status + .card {
+  margin-top: var(--space-4);
+}

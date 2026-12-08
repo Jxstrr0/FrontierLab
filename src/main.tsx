@@ -10,6 +10,8 @@ import { App } from './app/App';
 import { registerServiceWorker } from './app/pwa/register';
 import { failBoot, hideBoot } from './app/boot';
 import { installCrashScreen } from './app/crash';
+// Cloud backup listens for saves from the start (it does nothing until switched on).
+import './app/saves/cloud';
 
 installCrashScreen(__APP_VERSION__);
 
