@@ -21,3 +21,113 @@
 .settings-done {
   margin-top: var(--space-4);
 }
+
+/* The Saves card and folds (the layout every Longlight game shares, owner's
+   call 2026-12-08). Frontier Lab's own vault blue, brass and ivory. */
+.msv {
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--vault-raised);
+  overflow: hidden;
+}
+.msv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-2);
+}
+.msv-head h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-20);
+  color: var(--brass-light);
+}
+.msv-badge {
+  font-size: var(--text-12);
+  font-weight: 600;
+  padding: 4px 10px;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+}
+.msv-badge.is-ok {
+  color: var(--jade-text);
+}
+.msv-badge.is-warn {
+  color: var(--oxblood-text);
+}
+.msv-row,
+.mfold-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 56px;
+  padding: var(--space-2) var(--space-4);
+  border: 0;
+  background: transparent;
+  color: var(--ivory);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.msv-row {
+  border-top: 1px solid var(--hairline);
+}
+.msv-row > span {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+}
+.msv-row small,
+.mfold-head small {
+  font-size: var(--text-14);
+  color: var(--ivory-dim);
+}
+.msv-row small.is-warn {
+  color: var(--oxblood-text);
+}
+.msv-row::after,
+.mfold-head::after {
+  content: '›';
+  font-size: var(--text-24);
+  color: var(--brass-light);
+  transition: transform 0.15s;
+}
+.msv-row:active,
+.mfold-head:active {
+  background: var(--vault-pressed);
+}
+.mfold {
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  background: var(--vault-raised);
+}
+.mfold-head b {
+  flex: none;
+  font-weight: 600;
+}
+.mfold-head small {
+  flex: 1;
+  text-align: right;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mfold.is-open .mfold-head::after {
+  margin-left: auto;
+  transform: rotate(90deg);
+}
+.mfold-body {
+  padding: var(--space-2) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--hairline);
+}
+@media (prefers-reduced-motion: reduce) {
+  .msv-row::after,
+  .mfold-head::after {
+    transition: none;
+  }
+}
+.saves-anchor {
+  scroll-margin-top: var(--space-4);
+}

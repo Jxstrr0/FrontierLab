@@ -11,6 +11,13 @@ Claude Code updates this at the end of every session. Newest entries go at the t
 
 ## Session log
 
+### 2026-12-08 — Settings and the Menu in the shared Longlight layout (v0.1.67.0)
+- Kelbo asked for one settings and pause layout in every Longlight game, each keeping its own look. Frontier Lab's own vault blue, brass and ivory stay.
+- **Settings:** a Saves card on top (On this phone, Backup code, Cloud backup, with a "Safe in N places" or "Only on this phone" badge); a row opens that part of the Saves screen, and from the title Close comes back to Settings. Then folds Sound, Display, Game (results, speed, pauses, founder, developer tools), Help and about (tutorial, credits, version), one open at a time, each closed fold saying what is set.
+- **Menu sheet:** Resume and a Sound switch at the top, then Save game and Settings, then the company's screens, Exit to title last. The tutorial's menu targets are unchanged.
+- **Code:** `src/app/settings/SavesCard.tsx`, `src/app/saves/savesNav.ts` (where the Saves screen opens and where its Close goes), `SettingsScreen.tsx` (`Fold`), `MenuSheet.tsx`, `SavesScreen.tsx` (anchors). Nothing new is stored; no new dependency.
+- **Checked:** lint, typecheck, tests (1,224), build, and Playwright at 390×844 (one fold open at a time, the Cloud row opens the Saves screen at Cloud backup, Close returns to Settings, no page errors).
+
 ### 2026-12-08 — Saves: a tidier Saves screen and cloud backup (v0.1.66.0)
 - Kelbo asked for tidier save screens and free cloud saves in every Longlight game, and said yes to Frontier Lab too ("FL, yes"), even though it promised no network calls. Cloud backup is off until the player switches it on, so the game still makes none by default. The rule change is in CLAUDE.md and DESIGN's decision log.
 - **Saves screen:** three parts like every Longlight game: On this phone (the storage line, autosave and slots), Backup code (codes and backup files, unchanged), Cloud backup.

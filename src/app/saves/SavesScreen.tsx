@@ -2,7 +2,7 @@
 // On this phone (the autosave and three manual slots), Backup code (save codes
 // and backup files) and Cloud backup. From the title it loads and deletes; in
 // game it can also save over a slot. Anything that would lose progress asks first.
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import type { GameState } from '../../sim/state';
 import { Confirm, Panel, SectionTitle } from '../components';
 import { startLoop } from '../loop';
@@ -11,6 +11,7 @@ import { closePanel, peekGame, screen, setGame, toast } from '../store';
 import '../settings/standalone.css';
 import { CloudBackup } from './CloudBackup';
 import { CodeTransfer, StorageStatus } from './CodeTransfer';
+import { savesBack, savesPart } from './savesNav';
 import { SlotCard } from './SlotCard';
 import './saves.css';
 
@@ -33,6 +34,17 @@ export function SavesScreen(p: { inGame?: boolean }) {
   const metas = allSlotMeta();
   const currency = peekGame()?.settings.currency ?? '$';
   const refresh = () => setVersion((v) => v + 1);
+  // Opened from a row on Settings' Saves card: start at that part.
+  useEffect(() => {
+    const part = savesPart.value;
+    savesPart.value = null;
+    if (part && part !== 'phone')
+      document.getElementById(`saves-${part}`)?.scrollIntoView({ block: 'start' });
+  }, []);
+  const leave = () => {
+    screen.value = savesBack.value;
+    savesBack.value = 'title';
+  };
 
   /** Makes `state` the running game and opens the game screen. */
   const play = (state: GameState) => {
@@ -84,7 +96,7 @@ export function SavesScreen(p: { inGame?: boolean }) {
       <Panel
         title={inGame ? 'Save game' : 'Load game'}
         subtitle={inGame ? undefined : 'Pick up where you left off'}
-        onClose={inGame ? closePanel : () => (screen.value = 'title')}
+        onClose={inGame ? closePanel : leave}
       >
         <div class="saves">
           <SectionTitle>On this phone</SectionTitle>
@@ -112,7 +124,9 @@ export function SavesScreen(p: { inGame?: boolean }) {
               onDelete={() => setPending({ kind: 'delete', slot })}
             />
           ))}
+          <div id="saves-code" class="saves-anchor" />
           <CodeTransfer inGame={inGame} onLoad={(state) => replaceWith(state, 'the save code')} />
+          <div id="saves-cloud" class="saves-anchor" />
           <CloudBackup onLoad={(state, after) => replaceWith(state, 'the cloud copy', after)} />
         </div>
       </Panel>
