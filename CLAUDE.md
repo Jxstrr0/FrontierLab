@@ -23,7 +23,7 @@ When docs disagree, DESIGN wins for intent, SIMULATION for numbers and formulas,
 
 ## Non-negotiables
 1. **Faithful systems, original surface.** Mirror the original's system structure (DESIGN §3.1 mapping table). Never copy its names, writing, art, icons, logos, sounds or company names. Every name in CONTENT.md is original: use those or invent new ones.
-2. **Static site on GitHub Pages.** No backend, accounts, ads or runtime network calls, and no analytics except one: the cookieless Cloudflare Web Analytics beacon at the end of `index.html`, which counts visits and load speed (owner's call, 2026-11-12). Bundle all assets, with fonts via @fontsource. It is served at the root of `https://frontierlab.longlight.games/` (the old `jxstrr0.github.io/FrontierLab/` address forwards there) and must keep working from any address, sub-paths included (relative base `./`).
+2. **Static site on GitHub Pages.** No backend, accounts, ads or runtime network calls, and no analytics except one: the cookieless Cloudflare Web Analytics beacon at the end of `index.html`, which counts visits and load speed (owner's call, 2026-11-12). The one allowed network call is opt-in cloud backup (owner's call, 2026-12-08): off until the player switches it on in Saves; then the latest save's `FL…` code goes to Longlight's shared cloud saves Worker at `https://saves.longlight.games/v1/frontierlab/` (source and tests in `Jxstrr0/Kelbo.Website` `.github/worker/saves.js`), and Restore from cloud runs it through `importCode`. The cloud code lives in `frontierlab.cloud` on this device only, never in a save, a code or a request body (`src/app/saves/cloud.ts`, `src/sim/save/cloudCode.ts`). Bundle all assets, with fonts via @fontsource. It is served at the root of `https://frontierlab.longlight.games/` (the old `jxstrr0.github.io/FrontierLab/` address forwards there) and must keep working from any address, sub-paths included (relative base `./`).
 3. **Phone-first.** Build and check at 390×844 portrait first, then scale up.
    - Tap targets ≥ 44 px, no hover-only interactions.
    - Respect `env(safe-area-inset-*)`.
@@ -144,7 +144,7 @@ Never commit straight to `main`. Several sessions often work at once, and direct
 
 ## Don't
 - Use real bank, brand or company names, logos, or real people.
-- Add monetization, telemetry or network calls.
+- Add monetization, telemetry or network calls (opt-in cloud backup, above, is the one exception).
 - Touch `localStorage` outside `src/sim/save/`.
 - Build later-stage features "while you're there".
 - Commit screenshots or recordings of the original game.
