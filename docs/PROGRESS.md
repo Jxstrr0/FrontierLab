@@ -11,6 +11,12 @@ Claude Code updates this at the end of every session. Newest entries go at the t
 
 ## Session log
 
+### 2026-12-08 — The title in the shared Longlight start screen layout (v0.1.68.0)
+- Kelbo asked for one start screen layout in every Longlight game, each keeping its own look. The skyline cover, wordmark and vault colours stay.
+- **Title:** one big button with a where-you-are line (Continue, "lab name · Day N", or New game on a first visit), then this game's extras (New game when there is a save, Credits), then the row every game shares: Saves (the Saves screen; a dot shows how safe the game is, the Settings Saves card's count, `savePlaces` in `SavesCard.tsx`), Settings and Help (a new "How a week runs" sheet with the tutorial switch for the next game), in that order. The footer keeps the version and Check for updates. No Supporter line: the game is hidden.
+- Short portrait phones (360×640) get a shorter skyline so the whole menu fits, and the wordmark steps down at 380 px wide instead of 350 so it no longer runs off a 360 px screen.
+- **Checked:** lint, tests (1,224), build, and Playwright at 390×844 and 360×640 (title and Help).
+
 ### 2026-12-08 — Settings and the Menu in the shared Longlight layout (v0.1.67.0)
 - Kelbo asked for one settings and pause layout in every Longlight game, each keeping its own look. Frontier Lab's own vault blue, brass and ivory stay.
 - **Settings:** a Saves card on top (On this phone, Backup code, Cloud backup, with a "Safe in N places" or "Only on this phone" badge); a row opens that part of the Saves screen, and from the title Close comes back to Settings. Then folds Sound, Display, Game (results, speed, pauses, founder, developer tools), Help and about (tutorial, credits, version), one open at a time, each closed fold saying what is set.
