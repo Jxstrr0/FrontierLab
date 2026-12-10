@@ -2813,3 +2813,21 @@ export const GUIDES = {
   /** The "Cash is running low" guide starts below this many weeks of cash, if you've never raised. */
   runwayWeeks: 12,
 } as const;
+
+// ─── SAVE IMPORT LIMITS (DATA_MODEL §10) ─────────────────────────────────────
+/**
+ * The longest list or table an imported save may hold. A real game's longest
+ * after 20 years is about 1,600 entries (the world's lots); a code with one list
+ * grown to hundreds of thousands imported fine and then froze "Next week"
+ * (red-team round, 9 Dec 2026).
+ */
+export const IMPORT_LIST_MAX = 10_000;
+/**
+ * Tighter limits for lists a weekly tick walks once per entry of another list
+ * (cost grows with the square). Keys are the check's paths, `*` for any id.
+ * A real game: conventions.runs about 20, a rival's branches under 10.
+ */
+export const IMPORT_LIST_CAPS: Readonly<Record<string, number>> = {
+  'conventions.runs': 200,
+  'rivals.*.branches': 500,
+};

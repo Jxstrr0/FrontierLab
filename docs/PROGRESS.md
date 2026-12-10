@@ -11,6 +11,11 @@ Claude Code updates this at the end of every session. Newest entries go at the t
 
 ## Session log
 
+### 2026-12-10 — Save codes: a list grown past a real game's is refused (v0.1.68.1)
+- From the red-team round of 9 December (finding 2 of the npm-1 lane): a save code under 1 M characters with one huge list (`conventions.runs`, a rival's `branches`) imported in a second, then the first "Next week" froze the page for a minute or more, because the weekly tick walks those lists once per entry of another list.
+- **Fix:** the import check (`shapeCheck.ts`, called from `importCheck.ts`) now counts each list and table. Over `IMPORT_LIST_MAX` (10,000) anywhere, or a tighter limit in `IMPORT_LIST_CAPS` (`conventions.runs` 200, `rivals.*.branches` 500), the code is refused in plain words. Measured first: after 20 game years the longest list is about 1,600 entries (the world's lots), `conventions.runs` about 20 and a rival's branches under 10, so no real save comes near. The game's own slots don't go through this check, as before.
+- **Checked:** lint, tests (new case in `tests/sim/saveImport.test.ts`), build.
+
 ### 2026-12-08 — The title in the shared Longlight start screen layout (v0.1.68.0)
 - Kelbo asked for one start screen layout in every Longlight game, each keeping its own look. The skyline cover, wordmark and vault colours stay.
 - **Title:** one big button with a where-you-are line (Continue, "lab name · Day N", or New game on a first visit), then this game's extras (New game when there is a save, Credits), then the row every game shares: Saves (the Saves screen; a dot shows how safe the game is, the Settings Saves card's count, `savePlaces` in `SavesCard.tsx`), Settings and Help (a new "How a week runs" sheet with the tutorial switch for the next game), in that order. The footer keeps the version and Check for updates. No Supporter line: the game is hidden.

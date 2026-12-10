@@ -75,6 +75,10 @@ export interface ShapeOptions {
   allowMissing?: boolean;
   /** Collect up to this many problems (the default stops at the first). */
   limit?: number;
+  /** The most entries any list or table may hold (no limit when left out). */
+  maxEntries?: number;
+  /** Tighter entry limits for particular paths (dotted, `*` for a table's or list's entries). */
+  caps?: Readonly<Record<string, number>>;
 }
 
 /**
@@ -90,6 +94,15 @@ export function shapeProblems(
   const found: string[] = [];
   const limit = opts.limit ?? 1;
   const nullable = opts.mayBeNull ?? new Set<string>();
+  const maxEntries = opts.maxEntries ?? Infinity;
+  const caps = opts.caps ?? {};
+  /** A list or table longer than its limit: refused before the weekly tick has to walk it. */
+  const tooLong = (n: number, path: string, generic: string): boolean => {
+    const cap = Object.hasOwn(caps, generic) ? caps[generic]! : maxEntries;
+    if (n <= cap) return false;
+    found.push(`${path || 'the save'} has ${n} entries, more than a real game holds (${cap})`);
+    return true;
+  };
 
   const walk = (
     pattern: unknown,
@@ -113,6 +126,7 @@ export function shapeProblems(
       return;
     }
     if (want === 'array') {
+      if (tooLong((value as unknown[]).length, path, generic)) return;
       const entry = common(pattern as unknown[]);
       if (entry === null) return;
       (value as unknown[]).forEach((v, i) =>
@@ -125,6 +139,7 @@ export function shapeProblems(
     const v = value as Obj;
     const o = kindOf(other) === 'object' ? (other as Obj) : undefined;
     if (isTable(p, o)) {
+      if (tooLong(Object.keys(v).length, path, generic)) return;
       const entry = common([...Object.values(p), ...(o ? Object.values(o) : [])]);
       if (entry === null) return;
       for (const key of Object.keys(v))

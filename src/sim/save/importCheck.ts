@@ -4,6 +4,7 @@
 // and says in plain words what is wrong, or nothing.
 //
 // The game's own slots do not come through here.
+import { IMPORT_LIST_CAPS, IMPORT_LIST_MAX } from '../../config/balance';
 import { CITIES } from '../../data/cities';
 import { newGame } from '../newGame';
 import { SCHEMA_VERSION } from '../state';
@@ -26,6 +27,10 @@ export function importProblem(state: unknown, fromVersion: number): string | nul
   const cities = Object.keys(CITIES);
   const a = pattern(PATTERN_SEEDS[0], cities[0]!);
   const b = pattern(PATTERN_SEEDS[1], cities[1]!);
-  const [found] = shapeProblems(state, a, b, { allowMissing: fromVersion < SCHEMA_VERSION });
+  const [found] = shapeProblems(state, a, b, {
+    allowMissing: fromVersion < SCHEMA_VERSION,
+    maxEntries: IMPORT_LIST_MAX,
+    caps: IMPORT_LIST_CAPS,
+  });
   return found ?? null;
 }
