@@ -124,6 +124,30 @@ describe('importing a save code', () => {
     }
   });
 
+  it('refuses a list grown far past what a real game holds (red-team round, 9 Dec 2026)', () => {
+    const s = runScript(8);
+    const plain = (): Part => JSON.parse(serialize(s)) as Part;
+    // conventions.runs: the weekly tick's cost grew with the square of this list.
+    const runs = plain();
+    const r = (runs.conventions as Part).runs as unknown[];
+    (runs.conventions as Part).runs = Array.from({ length: 201 }, (_, i) => r[i % r.length]);
+    expect(importProblem(runs, SCHEMA_VERSION)).toMatch(/conventions\.runs has 201 entries/);
+    // A rival's branches.
+    const riv = plain();
+    const rival = Object.values(riv.rivals as Record<string, Part>)[0]!;
+    const b = rival.branches as unknown[];
+    rival.branches = Array.from({ length: 501 }, (_, i) => b[i % Math.max(1, b.length)] ?? {});
+    expect(importProblem(riv, SCHEMA_VERSION)).toMatch(/branches has 501 entries/);
+    // Any other list.
+    const big = plain();
+    const lots = (big.world as Part).lots as Record<string, unknown>;
+    const one = Object.values(lots)[0];
+    for (let i = 0; i < 10_001; i++) lots[`lot_zz_${i}`] = one;
+    expect(importProblem(big, SCHEMA_VERSION)).toMatch(/world\.lots has \d+ entries/);
+    // The control: the same save as written is fine.
+    expect(importProblem(plain(), SCHEMA_VERSION)).toBeNull();
+  });
+
   it('refuses a save with a part emptied, missing or of the wrong kind, and says where', () => {
     const s = runScript(8);
     const breaks: [string, (save: Part) => void, RegExp][] = [
