@@ -11,6 +11,10 @@ Claude Code updates this at the end of every session. Newest entries go at the t
 
 ## Session log
 
+### 2026-12-10 — A slow save test gets more time (no version change)
+- The main deploy failed on 4 and 8 December with one test, "never refuses a save the game wrote", timing out at vitest's 5 s default. It plays six strategies for two game years each and takes 3.4 to 5.4 s on the CI runner, so it passes or fails by luck. Nothing in the game was wrong; the next push redeployed the site.
+- **Fix:** that test gets 60 s, the same room the other sim-heavy tests already have (`tests/sim/saveImport.test.ts`). Test-only, so no version bump and no release.
+
 ### 2026-12-10 — Save codes: a list grown past a real game's is refused (v0.1.68.1)
 - From the red-team round of 9 December (finding 2 of the npm-1 lane): a save code under 1 M characters with one huge list (`conventions.runs`, a rival's `branches`) imported in a second, then the first "Next week" froze the page for a minute or more, because the weekly tick walks those lists once per entry of another list.
 - **Fix:** the import check (`shapeCheck.ts`, called from `importCheck.ts`) now counts each list and table. Over `IMPORT_LIST_MAX` (10,000) anywhere, or a tighter limit in `IMPORT_LIST_CAPS` (`conventions.runs` 200, `rivals.*.branches` 500), the code is refused in plain words. Measured first: after 20 game years the longest list is about 1,600 entries (the world's lots), `conventions.runs` about 20 and a rival's branches under 10, so no real save comes near. The game's own slots don't go through this check, as before.
