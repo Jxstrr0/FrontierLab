@@ -122,7 +122,10 @@ describe('importing a save code', () => {
       }
       expect(importCode(exportCode(s)), name).toEqual(s);
     }
-  });
+    // Six strategies over two game years each: 3.4 to 5.4 s on the CI runner, past
+    // vitest's 5 s default, which failed the main deploy on 4 and 8 Dec 2026.
+    // Same room as the other sim-heavy tests.
+  }, 60_000);
 
   it('refuses a list grown far past what a real game holds (red-team round, 9 Dec 2026)', () => {
     const s = runScript(8);
