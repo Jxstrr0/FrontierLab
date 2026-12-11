@@ -11,6 +11,9 @@ Claude Code updates this at the end of every session. Newest entries go at the t
 
 ## Session log
 
+### 2026-12-11 — Studio catalogue recopied (no version change)
+- The studio catalogue master on the studio site was refreshed (today's lineup, the shared studio services and current versions), so `LONGLIGHT-STUDIO.md` is refreshed from the master. Nothing in the game changed.
+
 ### 2026-12-11 — Longlight Passport stamp (v0.1.70.0)
 - Kelbo asked to fix the setup gaps across his Longlight games; Frontier Lab was the one with no Passport stamp and no bridge page.
 - **What:** after every save (manual, new game and the weekly autosave) the game keeps a stamp in `frontierlab.passport` on this device: Passport id `frontierlab`, the game version, "Year N of the lab, privately held" (or "listed on the exchange") and six numbers: company value, ARR, customers, open sales offices, models trained and milestones reached. No names, no seed, nothing from the save, and it never goes into a save code, backup file or the cloud copy.
