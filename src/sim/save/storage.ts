@@ -300,3 +300,30 @@ export function markBackedUp(now = Date.now()): void {
     // A convenience only; ignore storage failures.
   }
 }
+
+/**
+ * The Play counts switch (src/app/analytics.ts, Settings › Help and about).
+ * Holds "off" only while switched off; switching back on removes it, so nothing
+ * is stored while it is on. Like frontierlab.cloud it belongs to this device:
+ * never in a save, a save code, a backup file or the cloud copy.
+ */
+export const PLAY_COUNTS_KEY = `${PREFIX}analytics`;
+
+/** False only when the player has switched Play counts off on this device. */
+export function loadPlayCounts(): boolean {
+  try {
+    return store()?.getItem(PLAY_COUNTS_KEY) !== 'off';
+  } catch {
+    return true;
+  }
+}
+
+/** Switches Play counts on (forgets the choice) or off (remembers "off"). */
+export function savePlayCounts(on: boolean): void {
+  try {
+    if (on) store()?.removeItem(PLAY_COUNTS_KEY);
+    else store()?.setItem(PLAY_COUNTS_KEY, 'off');
+  } catch {
+    // Storage blocked: the switch still holds for this visit (src/app/analytics.ts).
+  }
+}

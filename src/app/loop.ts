@@ -34,6 +34,7 @@ import { saveToSlot } from './saves';
 import { hasCrashed } from './crash';
 import { play } from './sound/sound';
 import { autosave } from './saves/autosave';
+import { track } from './analytics';
 import { remindToBackUpInGame } from './saves/backupReminder';
 import { reportSaveError } from './saves/saveError';
 import { resolveIncident, setSettings } from '../sim/commands';
@@ -326,6 +327,8 @@ function promptAnnual(s: GameState): void {
   const n = s.history.yearly.length;
   if (n <= shownYears) return;
   shownYears = n;
+  // Anonymous play counts (src/app/analytics.ts): a game year finished, and which.
+  track('year_closed', { year: n });
   if (!s.settings.annualReport) return;
   if (modal.value) annualWaiting = true;
   else modal.value = { type: 'annual' };

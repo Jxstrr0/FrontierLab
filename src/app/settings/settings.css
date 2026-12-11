@@ -21,6 +21,12 @@
 .settings-done {
   margin-top: var(--space-4);
 }
+/* A hint with a link (Play counts › Privacy), in brass like the game's other accents. */
+.settings-note a {
+  display: inline-block;
+  padding: var(--space-1) 0;
+  color: var(--brass-light);
+}
 
 /* The Saves card and folds (the layout every Longlight game shares, owner's
    call 2026-12-08). Frontier Lab's own vault blue, brass and ivory. */

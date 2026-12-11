@@ -3,13 +3,20 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** audit fixes (v0.1.63.1, save schema 39). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
+**Current stage:** audit fixes (v0.1.69.0, save schema 39). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
 **Live URL:** https://frontierlab.longlight.games/
 **Determinism snapshot:** `19474cc0478135` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-11 — Anonymous play counts (v0.1.69.0)
+- Kelbo asked for PostHog play counts in every Longlight game, the same way Prairie Engine Works does it, to see how the game is really played.
+- **What:** `src/app/analytics.ts` sends `$pageview`, `game_ready {load_s}`, `game_started {how, first}`, `year_closed {year}` and `$pageleave` to PostHog in its cookieless mode: one POST the file builds itself (no SDK, no new dependency), batched 1.5 s after the first note, at most 400 a visit, a beacon when the page is put away, dropped when offline. Nothing is stored for it, no id, no person profiles, no screen recordings. `clean()` lets through numbers, true or false and short plain words only.
+- **Where it's on:** only at frontierlab.longlight.games (never on itch.io, a local copy or a preview), and only while Settings › Help and about › Play counts is On (the default). Off is `frontierlab.analytics` = "off" on this device, in `storage.ts` with the other device keys, never in a save or code.
+- **Hooks:** `main.tsx` (page view, then game_ready once the title is up), `TitleScreen` Continue, `startGame` and the Saves screen's load from the title (game_started), `promptAnnual` in `loop.ts` (year_closed: a week passes every 7 s at 1×, too often to count). The service worker already leaves POSTs and other addresses alone; the game sets no Content-Security-Policy.
+- **Checked:** new `tests/app/analytics.test.ts` (clean, hosts, the switch's key, the POST's shape). Lint, tests and build run in the pull request's checks.
 
 ### 2026-12-10 — A slow save test gets more time (no version change)
 - The main deploy failed on 4 and 8 December with one test, "never refuses a save the game wrote", timing out at vitest's 5 s default. It plays six strategies for two game years each and takes 3.4 to 5.4 s on the CI runner, so it passes or fails by luck. Nothing in the game was wrong; the next push redeployed the site.

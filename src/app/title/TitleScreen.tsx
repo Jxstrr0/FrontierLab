@@ -24,6 +24,7 @@ import { CoverSkyline } from './CoverSkyline';
 import { savePlaces } from '../settings/SavesCard';
 import { savesBack, savesPart } from '../saves/savesNav';
 import { loadTutorialSeen, saveTutorialSeen } from '../saves';
+import { track } from '../analytics';
 import './title.css';
 
 /** The rotation city for this launch: read once per page load, and the next one stored. */
@@ -52,6 +53,7 @@ export function TitleScreen() {
     try {
       setGame(await loadFromSlot(latest.slot));
       screen.value = 'game';
+      track('game_started', { how: 'continue', first: false });
     } catch (e) {
       toast((e as Error).message, 'bad');
     }
