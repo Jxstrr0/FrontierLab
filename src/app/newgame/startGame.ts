@@ -4,9 +4,10 @@
 import { setSettings, setTutorialStep } from '../../sim/commands';
 import { initialTutorialStep } from '../tutorial/controller';
 import { newGame, type NewGameOptions } from '../../sim/newGame';
-import { loadPrefs, saveToSlot } from '../saves';
+import { latestSlot, loadPrefs, saveToSlot } from '../saves';
 import { screen, setGame } from '../store';
 import { reportSaveError } from '../saves/saveError';
+import { track } from '../analytics';
 
 export function startGame(opts: Omit<NewGameOptions, 'version'>): void {
   const state = newGame({ ...opts, version: __APP_VERSION__ });
@@ -15,7 +16,10 @@ export function startGame(opts: Omit<NewGameOptions, 'version'>): void {
   setSettings(state, { ...loadPrefs(), ...(opts.currency ? { currency: opts.currency } : {}) });
   // SCREENS §27: first-timers start the tutorial, returning players are asked.
   setTutorialStep(state, initialTutorialStep());
+  // Before the first autosave: was there any save on this device before this game?
+  const first = latestSlot() === null;
   setGame(state);
   screen.value = 'game';
+  track('game_started', { how: 'new', first });
   void saveToSlot('auto', state).then((err) => err && reportSaveError(err));
 }

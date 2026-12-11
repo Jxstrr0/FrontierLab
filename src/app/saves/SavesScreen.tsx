@@ -5,6 +5,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { GameState } from '../../sim/state';
 import { Confirm, Panel, SectionTitle } from '../components';
+import { track } from '../analytics';
 import { startLoop } from '../loop';
 import { allSlotMeta, deleteSlot, loadFromSlot, saveToSlot, SLOTS, type SlotId } from '../saves';
 import { closePanel, peekGame, screen, setGame, toast } from '../store';
@@ -53,6 +54,8 @@ export function SavesScreen(p: { inGame?: boolean }) {
     // The loop keeps running while the game screen stays up, so restart it
     // against the new game.
     if (inGame) startLoop();
+    // From the title, a loaded or restored game is the way into play.
+    else track('game_started', { how: 'load', first: false });
   };
   /** Loading from the title is safe; in game it replaces unsaved progress. */
   const replaceWith = (state: GameState, what: string, after?: () => void) => {
