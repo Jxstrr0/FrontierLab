@@ -5,7 +5,9 @@ import prettier from 'eslint-config-prettier';
 import globals from 'globals';
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', 'coverage', '.claude'] },
+  // src/sim/save/passportStamp.ts is the Longlight Passport kit, copied unchanged from
+  // Kelbo.Website (passport/kit), so it isn't linted here (src/sim/save/passport.ts).
+  { ignores: ['dist', 'node_modules', 'coverage', '.claude', 'src/sim/save/passportStamp.ts'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

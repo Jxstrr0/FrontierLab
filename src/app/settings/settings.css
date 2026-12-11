@@ -137,3 +137,14 @@
 .saves-anchor {
   scroll-margin-top: var(--space-4);
 }
+/* The Longlight Passport button (PassportSetting.tsx) is a studio piece, so it
+   wears the studio's colours, Clay and Slate, not the game's (CLAUDE.md). */
+.llp-passport-btn {
+  background: #d97757;
+  border: 1px solid #d97757;
+  color: #141413;
+}
+.llp-passport-btn:active:not(:disabled) {
+  background: #faf9f5;
+  border-color: #faf9f5;
+}

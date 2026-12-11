@@ -12,11 +12,19 @@ import type { LogoShape } from '../../data/types';
 import { dateOf } from '../calendar';
 import { coverMetaFor, type CoverMeta } from '../coverMeta';
 import type { GameState, Settings } from '../state';
+import { keepPassportStamp } from './passport';
 import { checksum, deserialize, serialize } from './serialize';
 import { localStore, withSlotStore } from './slotData';
 
 export { keepSaves, savesKept } from './slotData';
 export { loadCloudText, saveCloudText } from './cloudStore';
+export {
+  keepPassportStamp,
+  openPassport,
+  passportSupported,
+  storedPassportStamp,
+  type PassportStamp,
+} from './passport';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const gameDate = (startDate: string, day: number) => {
@@ -73,6 +81,8 @@ function tellWritten(): void {
  * running while the write finishes. Resolves to an error message, or null.
  */
 export function saveToSlot(slot: SlotId, state: GameState): Promise<string | null> {
+  // The Longlight Passport stamp follows every save (passport.ts); it is never part of one.
+  keepPassportStamp(state);
   return writeSlot(slot, compressToUTF16(serialize(state)), slotMetaFor(slot, state));
 }
 

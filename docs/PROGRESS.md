@@ -3,13 +3,22 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** audit fixes (v0.1.69.0, save schema 39). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
+**Current stage:** audit fixes (v0.1.70.0, save schema 39). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
 **Live URL:** https://frontierlab.longlight.games/
 **Determinism snapshot:** `19474cc0478135` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-11 — Longlight Passport stamp (v0.1.70.0)
+- Kelbo asked to fix the setup gaps across his Longlight games; Frontier Lab was the one with no Passport stamp and no bridge page.
+- **What:** after every save (manual, new game and the weekly autosave) the game keeps a stamp in `frontierlab.passport` on this device: Passport id `frontierlab`, the game version, "Year N of the lab, privately held" (or "listed on the exchange") and six numbers: company value, ARR, customers, open sales offices, models trained and milestones reached. No names, no seed, nothing from the save, and it never goes into a save code, backup file or the cloud copy.
+- **Button:** Settings › Help and about › Longlight Passport › Add to Longlight Passport. It keeps the stamp, then opens the Passport in a new tab with the stamp in the link, straight from the tap so the browser allows it. It wears the studio's Clay and Slate, since it's a studio piece.
+- **Bridge page:** `public/passport-stamp.html`, the studio kit's page with only the stamp key changed, served at the site root. The service worker used to answer every page load with the game, which would have answered the Passport's hidden frame with the game too; it now gives the bridge page its own file.
+- **Code:** the kit `src/sim/save/passportStamp.ts` is copied unchanged and sits in `src/sim/save/` because only that folder may touch localStorage; it is left out of ESLint and Prettier so it stays a byte-for-byte copy. `src/sim/save/passport.ts` builds and keeps the stamp. No new dependency.
+- **Still to do:** the `career_complete` flag waits on Kelbo saying what a finished career is here. Once this is live, the studio site's session turns the bridge on (`bridgeUrl` in its `passport/registry.json`).
+- **Checked:** new `tests/sim/passport.test.ts` (a valid stamp, numbers from a played game, nothing personal, the stored key, the bridge page's key and script fingerprint). Lint, tests and build run in the pull request's checks.
 
 ### 2026-12-11 — Anonymous play counts (v0.1.69.0)
 - Kelbo asked for PostHog play counts in every Longlight game, the same way Prairie Engine Works does it, to see how the game is really played.
