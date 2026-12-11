@@ -36,6 +36,7 @@ import { act, bump, closePanel, openPanel, peekGame, rev, screen, toast } from '
 import { SavesCard } from './SavesCard';
 import { TutorialSetting } from './TutorialSetting';
 import { PlayCountsSetting } from './PlayCountsSetting';
+import { PassportSetting } from './PassportSetting';
 import './settings.css';
 import './standalone.css';
 
@@ -259,7 +260,7 @@ export function SettingsScreen(p: { inGame?: boolean }) {
           {fold(
             'help',
             'Help and about',
-            'tutorial, play counts, credits, version',
+            'tutorial, play counts, Passport, credits, version',
             <>
               <SectionTitle>Tutorial</SectionTitle>
               <TutorialSetting inGame={!!game} />
@@ -272,6 +273,7 @@ export function SettingsScreen(p: { inGame?: boolean }) {
                 Credits
               </button>
               <PlayCountsSetting />
+              <PassportSetting game={game} />
               <p class="muted small">
                 Frontier Lab {__APP_VERSION__} · © 2026 Kelbo / Longlight Interactive
               </p>

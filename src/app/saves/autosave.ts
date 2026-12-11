@@ -7,7 +7,7 @@
 import { compressToUTF16 } from 'lz-string';
 import { serialize } from '../../sim/save/serialize';
 import type { GameState } from '../../sim/state';
-import { saveToSlot, slotMetaFor, writeSlot, type SaveMeta } from '../saves';
+import { keepPassportStamp, saveToSlot, slotMetaFor, writeSlot, type SaveMeta } from '../saves';
 
 interface Job {
   json: string;
@@ -65,6 +65,8 @@ export function autosave(state: GameState, onError: (message: string) => void): 
     void saveToSlot('auto', state).then((err) => err && onError(err));
     return;
   }
+  // saveToSlot keeps the Passport stamp on the path above; this one keeps it here.
+  keepPassportStamp(state);
   const id = ++nextId;
   const job: Job = { json: serialize(state), meta: slotMetaFor('auto', state), onError };
   jobs.set(id, job);

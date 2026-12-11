@@ -8,7 +8,8 @@
  * - Install: download every file of this build into a cache named after the
  *   build, so the game loads offline after the first visit.
  * - Fetch: answer the site's own GET requests from that cache first (page loads
- *   get the cached index.html); anything missing is fetched and added.
+ *   get the cached index.html, except the Passport bridge page, which gets its
+ *   own file); anything missing is fetched and added.
  * - Updates: a new deploy has a new version, so its worker installs alongside
  *   the old one and waits. The page asks it to take over (a 'skipWaiting'
  *   message) only while no game is loaded, then reloads (src/app/pwa/register.ts);
@@ -23,6 +24,9 @@ const CACHE = `frontierlab-${VERSION}`;
 const PREFIX = 'frontierlab-';
 const scope = self.registration.scope;
 const INDEX = new URL('./index.html', scope).href;
+// The Longlight Passport's bridge page (public/passport-stamp.html) is opened in
+// a frame, which is a page load too; it must get its own file, not the game.
+const BRIDGE = new URL('./passport-stamp.html', scope).href;
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -53,7 +57,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET' || !req.url.startsWith(scope)) return;
-  if (req.mode === 'navigate') {
+  if (req.mode === 'navigate' && req.url.split(/[?#]/)[0] !== BRIDGE) {
     event.respondWith(fromCache(INDEX).then((hit) => hit || fetch(req)));
     return;
   }

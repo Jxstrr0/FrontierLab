@@ -6,3 +6,5 @@ CLAUDE.md
 README.md
 .claude
 LONGLIGHT-STUDIO.md
+src/sim/save/passportStamp.ts
+public/passport-stamp.html
