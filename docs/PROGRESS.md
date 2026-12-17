@@ -11,9 +11,9 @@ Claude Code updates this at the end of every session. Newest entries go at the t
 
 ## Session log
 
-### 2026-12-17 — Visit counter shared with Scrapline (v0.1.70.1)
+### 2026-12-17 — Visit counter shared with Hull Down (v0.1.70.1)
 - Cloudflare's free plan allows 10 Web Analytics sites, and all 10 were in use. Kelbo chose to give Frontier Lab's spot to Doghouse, so Frontier Lab's own site (and its past visit history) was deleted.
-- The beacon at the end of `index.html` now uses Scrapline's token, the way Late Checkout and Burn Rate already do. Cloudflare counts the visits under Scrapline's site, split by address (`frontierlab.longlight.games`). Nothing else changed.
+- The beacon at the end of `index.html` now uses Hull Down's token, shared with Late Checkout and Burn Rate (the owner's call, 17 Dec 2026: Scrapline gets its own counter back). Cloudflare counts the visits under Hull Down's site, split by address (`frontierlab.longlight.games`). Nothing else changed.
 
 ### 2026-12-11 — Studio catalogue recopied (no version change)
 - The studio catalogue master on the studio site was refreshed (today's lineup, the shared studio services and current versions), so `LONGLIGHT-STUDIO.md` is refreshed from the master. Nothing in the game changed.
