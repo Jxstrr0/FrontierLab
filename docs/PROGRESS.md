@@ -11,6 +11,9 @@ Claude Code updates this at the end of every session. Newest entries go at the t
 
 ## Session log
 
+### 2026-12-17 — Made in Canada (v0.1.70.2)
+- Kelbo asked for a made-in-Canada touch in every Longlight game. The title screen's footer now reads "A Longlight Interactive game, made in Canada" with a small maple leaf (an inline SVG in the text colour, the same leaf as longlight.games and the other games), then the version. `MAPLE_LEAF` in `TitleScreen.tsx`, `.title-leaf` in `title.css`.
+
 ### 2026-12-17 — Visit counter shared with Hull Down (v0.1.70.1)
 - Cloudflare's free plan allows 10 Web Analytics sites, and all 10 were in use. Kelbo chose to give Frontier Lab's spot to Doghouse, so Frontier Lab's own site (and its past visit history) was deleted.
 - The beacon at the end of `index.html` now uses Hull Down's token, shared with Late Checkout and Burn Rate (the owner's call, 17 Dec 2026: Scrapline gets its own counter back). Cloudflare counts the visits under Hull Down's site, split by address (`frontierlab.longlight.games`). Nothing else changed.
