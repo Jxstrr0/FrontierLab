@@ -11,6 +11,9 @@ Claude Code updates this at the end of every session. Newest entries go at the t
 
 ## Session log
 
+### 2026-12-19 — Studio catalogue recopied (no version change)
+- Kelbo put Flare Stack on the studio site's Games page in Bump Stop's place and moved Bump Stop to Supporters (19 December 2026), so `LONGLIGHT-STUDIO.md` is refreshed from the master on the studio site. Nothing in the game changed.
+
 ### 2026-12-17 — Made in Canada (v0.1.70.2)
 - Kelbo asked for a made-in-Canada touch in every Longlight game. The title screen's footer now reads "A Longlight Interactive game, made in Canada" with a small maple leaf (an inline SVG in the text colour, the same leaf as longlight.games and the other games), then the version. `MAPLE_LEAF` in `TitleScreen.tsx`, `.title-leaf` in `title.css`.
 
