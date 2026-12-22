@@ -1,4 +1,4 @@
-// Optional sound (ART_DIRECTION §8): play(name) plays one of four synthesized
+// Optional sound (ART_DIRECTION §8): play(name) plays one of the synthesized
 // sounds, and does nothing while Sound is off in Settings (off by default).
 // iOS only lets a page start audio from a tap, so the AudioContext is created
 // and resumed inside the first tap after Sound is switched on (unlockAudio,
@@ -52,6 +52,9 @@ export function setAudioFactory(f: ContextFactory | null): void {
   voice = null;
   for (const k of Object.keys(lastPlayed)) delete lastPlayed[k as SoundName];
 }
+
+/** Whether sound is on right now (the phone buzz follows it). */
+export const soundOn = (): boolean => isOn();
 
 const isOn = () => soundEnabled(peekGame(), loadPrefs());
 

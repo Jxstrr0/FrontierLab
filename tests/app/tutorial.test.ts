@@ -70,46 +70,7 @@ function playThrough(): { s: GameState; trail: number[] } {
   expect(isDone(memo, look(s))).toBe(true);
   advance(memo);
 
-  // 3. Set the Plus price (on the office's Products tab while HQ doesn't set prices).
-  const panel: PanelRoute = { type: 'branch', branchId, tab: 'products' };
-  memo = enterStep(at('price'), look(s, panel));
-  expect(isDone(memo, look(s, panel))).toBe(false);
-  expect(s.company.applyRatesToAll).toBe(false);
-  const plus = s.branches[branchId]!.offered.plus!.price;
-  expect(cmd.setPrice(s, branchId, 'plus', plus + 2).ok).toBe(true);
-  expect(isDone(memo, look(s, panel))).toBe(true);
-  advance(memo);
-
-  // 4. Turn on the API (new offices open with it off).
-  memo = enterStep(at('api'), look(s, panel));
-  expect(alreadyDone(memo, look(s))).toBe(false);
-  expect(isDone(memo, look(s))).toBe(false);
-  expect(cmd.setOffered(s, branchId, 'api', true).ok).toBe(true);
-  expect(isDone(memo, look(s))).toBe(true);
-  advance(memo);
-
-  // 5. Hire a manager: the guide is the first candidate until someone is hired.
-  memo = enterStep(at('manager'), look(s, panel));
-  expect(alreadyDone(memo, look(s))).toBe(false);
-  const candidate = s.people.managerCandidates.cal![0]!;
-  expect(guideOf(s)?.id).toBe(candidate.id);
-  const second = s.people.managerCandidates.cal![1]!;
-  expect(cmd.hireManager(s, branchId, second.id).ok).toBe(true);
-  expect(isDone(memo, look(s))).toBe(true);
-  expect(guideOf(s)?.id).toBe(second.id);
-  advance(memo);
-
-  // 6. Run a campaign.
-  const marketing: PanelRoute = { type: 'branch', branchId, tab: 'marketing' };
-  memo = enterStep(at('campaign'), look(s, marketing));
-  expect(alreadyDone(memo, look(s, marketing))).toBe(false);
-  expect(isDone(memo, look(s, marketing))).toBe(false);
-  const campaign = Object.keys(CAMPAIGNS)[0]!;
-  expect(cmd.setCampaignLevel(s, branchId, campaign, 1).ok).toBe(true);
-  expect(isDone(memo, look(s, marketing))).toBe(true);
-  advance(memo);
-
-  // 7. Unpause and read the weekly results (done once they have been shown and closed).
+  // 3. Unpause and read the weekly results (done once they have been shown and closed).
   memo = enterStep(at('week'), look(s));
   expect(guidance(memo, look(s)).idle).toMatch(/play/);
   s.clock.speed = 1;
@@ -125,6 +86,45 @@ function playThrough(): { s: GameState; trail: number[] } {
   expect(isDone(memo, look(s))).toBe(true);
   advance(memo);
   s.clock.speed = 0;
+
+  // 4. Set the Plus price (on the office's Products tab while HQ doesn't set prices).
+  const panel: PanelRoute = { type: 'branch', branchId, tab: 'products' };
+  memo = enterStep(at('price'), look(s, panel));
+  expect(isDone(memo, look(s, panel))).toBe(false);
+  expect(s.company.applyRatesToAll).toBe(false);
+  const plus = s.branches[branchId]!.offered.plus!.price;
+  expect(cmd.setPrice(s, branchId, 'plus', plus + 2).ok).toBe(true);
+  expect(isDone(memo, look(s, panel))).toBe(true);
+  advance(memo);
+
+  // 5. Turn on the API (new offices open with it off).
+  memo = enterStep(at('api'), look(s, panel));
+  expect(alreadyDone(memo, look(s))).toBe(false);
+  expect(isDone(memo, look(s))).toBe(false);
+  expect(cmd.setOffered(s, branchId, 'api', true).ok).toBe(true);
+  expect(isDone(memo, look(s))).toBe(true);
+  advance(memo);
+
+  // 6. Hire a manager: the guide is the first candidate until someone is hired.
+  memo = enterStep(at('manager'), look(s, panel));
+  expect(alreadyDone(memo, look(s))).toBe(false);
+  const candidate = s.people.managerCandidates.cal![0]!;
+  expect(guideOf(s)?.id).toBe(candidate.id);
+  const second = s.people.managerCandidates.cal![1]!;
+  expect(cmd.hireManager(s, branchId, second.id).ok).toBe(true);
+  expect(isDone(memo, look(s))).toBe(true);
+  expect(guideOf(s)?.id).toBe(second.id);
+  advance(memo);
+
+  // 7. Run a campaign.
+  const marketing: PanelRoute = { type: 'branch', branchId, tab: 'marketing' };
+  memo = enterStep(at('campaign'), look(s, marketing));
+  expect(alreadyDone(memo, look(s, marketing))).toBe(false);
+  expect(isDone(memo, look(s, marketing))).toBe(false);
+  const campaign = Object.keys(CAMPAIGNS)[0]!;
+  expect(cmd.setCampaignLevel(s, branchId, campaign, 1).ok).toBe(true);
+  expect(isDone(memo, look(s, marketing))).toBe(true);
+  advance(memo);
 
   // 8. Meet the lab: done once the Company summary has been open and is closed.
   memo = enterStep(at('company'), look(s));

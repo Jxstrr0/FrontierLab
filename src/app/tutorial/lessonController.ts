@@ -6,6 +6,7 @@
 // whenever Part 1 is not running.
 import { signal } from '@preact/signals';
 import { CHAPTERS, CHAPTER_COVERS, LESSON_TEXT, type ChapterId } from '../../data/lessons';
+import { GUIDES } from '../../config/balance';
 import * as cmd from '../../sim/commands';
 import type { GameState } from '../../sim/state';
 import { pause } from '../loop';
@@ -38,7 +39,7 @@ export function evaluateLessons(s: GameState): void {
   const chapter = activeChapter(o);
   if (!chapter) {
     if (chapterMemo.peek()) chapterMemo.value = null;
-    const start = chapterToStart(o);
+    const start = s.clock.week >= GUIDES.firstWeek ? chapterToStart(o) : undefined;
     if (start) {
       act(cmd.setLesson, start, 0);
       pause();

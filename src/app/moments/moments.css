@@ -1,0 +1,110 @@
+/* The big-moment card (SCREENS §21c). Colours all come from tokens.css; the
+   stamp's word carries the meaning, so colour is never the only signal. */
+.moment-layer {
+  --moment-ink: var(--jade);
+  position: fixed;
+  inset: 0;
+  z-index: 88;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  /* Sits above the middle, clear of the guide's bar at the foot. */
+  padding-bottom: 32vh;
+  pointer-events: none;
+}
+.moment-layer.is-held {
+  pointer-events: auto;
+}
+.moment-grand {
+  --moment-ink: var(--type-central-bank);
+}
+.moment-bad,
+.moment-over {
+  --moment-ink: var(--oxblood);
+}
+.moment-card {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  width: min(86vw, 340px);
+  padding: var(--space-4);
+  border: 1px solid var(--brass);
+  border-radius: var(--radius-card);
+  outline: 1px solid var(--brass-light);
+  outline-offset: -5px;
+  background: var(--paper);
+  color: var(--ledger-ink);
+  text-align: center;
+  box-shadow: 0 10px 34px rgb(0 0 0 / 40%);
+  animation: moment-in 220ms var(--ease-out);
+}
+.moment-stamp {
+  padding: 2px var(--space-3);
+  border: 3px double var(--moment-ink);
+  color: var(--moment-ink);
+  font-family: var(--font-display);
+  font-size: var(--text-32);
+  font-weight: 700;
+  line-height: 1.15;
+  rotate: -5deg;
+  animation: moment-stamp 260ms 60ms cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+.moment-title {
+  font-size: var(--text-16);
+}
+.moment-line {
+  font-size: var(--text-14);
+}
+.moment-skip {
+  font-size: var(--text-12);
+  opacity: 0.8;
+}
+@keyframes moment-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes moment-stamp {
+  from {
+    opacity: 0;
+    scale: 2.4;
+  }
+  70% {
+    opacity: 1;
+    scale: 0.94;
+  }
+}
+/* The jolt as the stamp lands: a nudge for good news, a real shake for bad. */
+.game:has(.moment-good, .moment-grand) .game-map {
+  animation: moment-nudge 180ms 230ms;
+}
+.game:has(.moment-bad, .moment-over) .game-map {
+  animation: moment-shake 420ms 200ms;
+}
+@keyframes moment-nudge {
+  40% {
+    transform: translateY(4px) scale(1.02);
+  }
+}
+@keyframes moment-shake {
+  15%,
+  55% {
+    transform: translate(-7px, 3px) scale(1.04);
+  }
+  35%,
+  75% {
+    transform: translate(7px, -3px) scale(1.04);
+  }
+}
+html.reduced-motion :is(.moment-card, .moment-stamp),
+html.reduced-motion .game:has(.moment-card) .game-map {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .moment-card,
+  .moment-stamp,
+  .game:has(.moment-card) .game-map {
+    animation: none;
+  }
+}

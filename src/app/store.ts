@@ -149,6 +149,9 @@ export function toast(
   show(text, tone, ms, action);
 }
 
+/** A big moment is up (src/app/moments): the clock waits and a popup stays back until it ends. */
+export const beat = signal(false);
+
 /**
  * A notice from the week's events (loop.ts): it waits while a popup is open, so
  * it isn't hidden behind the weekly results, and queues rather than pushing
@@ -162,11 +165,13 @@ export function notice(
 ): void {
   held.push({ text, tone, ms, action });
   if (held.length > NOTICE_QUEUE_MAX) held.splice(0, held.length - NOTICE_QUEUE_MAX);
-  pumpNotices();
+  // After this update: a week's news comes just before its results open, and
+  // messages on top of them would cover the Continue button.
+  queueMicrotask(pumpNotices);
 }
 
 function pumpNotices(): void {
-  if (modal.value) return;
+  if (modal.value || beat.value) return;
   while (held.length > 0 && toasts.value.length < MAX_TOASTS) {
     const n = held.shift()!;
     show(n.text, n.tone, n.ms, n.action);
@@ -174,6 +179,9 @@ function pumpNotices(): void {
 }
 
 modal.subscribe((v) => {
+  if (!v) pumpNotices();
+});
+beat.subscribe((v) => {
   if (!v) pumpNotices();
 });
 
@@ -199,7 +207,7 @@ export function act<A extends unknown[], R extends CommandResult>(
  * a screen you are reading.
  */
 export function clockHeld(): boolean {
-  return panel.value !== null || sheet.value !== null || modal.value !== null;
+  return beat.value || panel.value !== null || sheet.value !== null || modal.value !== null;
 }
 
 /**

@@ -8,11 +8,11 @@
 // Whenever Part 1 isn't running, Part 2's guides and tips take over
 // (lessonController.ts).
 import { effect, signal } from '@preact/signals';
-import { TUTORIAL, TUTORIAL_TEXT } from '../../data/tutorial';
+import { TUTORIAL, TUTORIAL_TEXT, tutorialStepNumber } from '../../data/tutorial';
 import * as cmd from '../../sim/commands';
-import { pause } from '../loop';
+import { pause, resume } from '../loop';
 import { loadTutorialSeen, saveTutorialSeen } from '../saves';
-import { act, bump, modal, panel, peekGame, rev, sheet, toast } from '../store';
+import { act, bump, closePanel, modal, panel, peekGame, rev, sheet, toast } from '../store';
 import { evaluateLessons, resetLessonView } from './lessonController';
 import { observe } from './observe';
 import {
@@ -30,6 +30,9 @@ import {
 
 /** The current step's memo; null when no step is running. */
 export const tutorialMemo = signal<StepMemo | null>(null);
+
+/** The step that follows the first weekly results. */
+const AFTER_WEEK = tutorialStepNumber('week') + 1;
 
 let scheduled = false;
 /**
@@ -83,7 +86,8 @@ function evaluate(): void {
     memo = enterStep(step, obs);
     tutorialMemo.value = memo;
     // Reading steps start paused; "Open the doors" is where the player starts the clock.
-    if (step === TUTORIAL.first || step === TUTORIAL.loan) pause();
+    // The office steps after it wait too, so results don't pop up mid-lesson.
+    if (step === TUTORIAL.first || step === AFTER_WEEK || step === TUTORIAL.loan) pause();
     if (alreadyDone(memo, obs)) return goTo(nextStep(step));
   }
   memo = updateMemo(memo, obs);
@@ -119,7 +123,13 @@ export function skipTutorial(): void {
 
 /** Closes the finale card, or answers "No thanks" to the offer. */
 export function finishTutorial(): void {
+  const finale = peekGame()?.flags.tutorialStep === TUTORIAL.finale;
   goTo(TUTORIAL.done);
+  // The contract step stopped the clock; "Let's go" means go,
+  // so back to the map as well (an open panel holds the clock).
+  if (!finale) return;
+  closePanel();
+  resume();
 }
 
 /** Settings → Replay tutorial: back to step 1 in the current game. */

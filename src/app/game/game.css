@@ -65,6 +65,7 @@ button.hud-chip {
 .hud-cash-value {
   font-weight: 700;
   font-size: var(--text-16);
+  white-space: nowrap;
 }
 .hud-time {
   padding: 0;
@@ -141,6 +142,16 @@ button.hud-chip {
 .hud-menu {
   font-weight: 600;
   padding: 0 var(--space-5);
+}
+/* A narrow phone: tighter pills, so the cash and the city's name fit whole. */
+@media (max-width: 379px) {
+  .hud-cash-value,
+  .hud-city {
+    font-size: var(--text-14);
+  }
+  .hud-menu {
+    padding: 0 var(--space-3);
+  }
 }
 .hud-menu .icon {
   color: var(--brass-light);

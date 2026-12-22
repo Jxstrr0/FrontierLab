@@ -38,12 +38,17 @@ import { track } from './analytics';
 import { remindToBackUpInGame } from './saves/backupReminder';
 import { reportSaveError } from './saves/saveError';
 import { resolveIncident, setSettings } from '../sim/commands';
-import { bump, clockHeld, modal, notice, peekGame, toast } from './store';
+import { beat, bump, clockHeld, modal, notice, peekGame, toast } from './store';
 import { periodKey, snapshotEndDay } from './weekly/resultsPeriod';
 import { MNA_BAD_EVENTS, MNA_EVENT_TEXT } from './investmentBank/mnaToasts';
 import { VENTURE_BAD_EVENTS, VENTURE_EVENT_TEXT } from './startup/ventureToasts';
 import { AUCTION_BAD_EVENTS, AUCTION_EVENT_TEXT } from './auction/auctionToasts';
 
+import { pickMoment, type WeekNews } from './moments/pick';
+import { showMoment } from './moments/moments';
+
+/** The first quarter ends within this many weeks; then the weekly sheet goes monthly. */
+const WEEKLY_SHEET_WEEKS = 14;
 const FRAME_MS = 50;
 /** A frame longer than this (a stall, a throttled background tab) counts as this much. */
 const MAX_FRAME_MS = 250;
@@ -247,15 +252,24 @@ function afterWeek(s: GameState): void {
   // The first week in the red pauses once: four weeks there with no credit is game over.
   if (s.company.negativeCashWeeks === 1) {
     pause('Cash is below zero');
-    notice('Cash is below zero. Four weeks in the red with no credit ends the game.', 'bad', 6000);
+    // The big card has just said the same thing.
+    if (!beat.value)
+      notice(
+        'Cash is below zero. Four weeks in the red with no credit ends the game.',
+        'bad',
+        6000,
+      );
   }
   const newYear = s.history.yearly.length > shownYears;
-  if (newYear && shownYears === 0 && s.settings.weeklyResults === 'weekly') {
-    // After the first year, results come monthly so the week-by-week sheet stops interrupting.
+  const quarter = isQuarterStart(s.meta.startDate, s.clock.day);
+  const settledIn =
+    (quarter && s.clock.week <= WEEKLY_SHEET_WEEKS) || (newYear && shownYears === 0);
+  if (settledIn && s.settings.weeklyResults === 'weekly') {
+    // After the first quarter (the first year for older saves), results come monthly
+    // so the week-by-week sheet stops interrupting.
     setSettings(s, { weeklyResults: 'monthly' });
     notice('Results now come once a month. Change it in Settings or at the foot of the results.');
   }
-  const quarter = isQuarterStart(s.meta.startDate, s.clock.day);
   showResults(s, newYear);
   promptAnnual(s);
   promptIncidents(s);
@@ -443,9 +457,10 @@ const BAD_EVENTS = new Set([
   ...AUCTION_BAD_EVENTS,
 ]);
 
-/** Toasts the week's new events; returns true when any of them was bad news. */
+/** Shows the week's new events, the biggest as a stamped card and the rest as toasts; returns true when any of them was bad news. */
 function announceEvents(s: GameState): boolean {
   let bad = false;
+  const news: WeekNews[] = [];
   const log = s.events.log;
   // The log drops old weeks every tick, so track the last event announced by
   // identity rather than by index (trimming keeps the same objects).
@@ -456,11 +471,18 @@ function announceEvents(s: GameState): boolean {
   for (const e of log.slice(from)) {
     if (HOME_ONLY.has(e.type) && e.payload.country !== home) continue;
     if (e.type === 'APPRAISAL_DONE' && e.payload.genuine === false) play('stamp');
-    const text = EVENT_TEXT[e.type]?.(e.payload);
-    if (!text) continue;
-    const isBad = BAD_EVENTS.has(e.type);
-    bad ||= isBad;
-    notice(text, isBad ? 'bad' : 'info');
+    news.push({ event: e, text: EVENT_TEXT[e.type]?.(e.payload) ?? '' });
+    bad ||= news.at(-1)!.text !== '' && BAD_EVENTS.has(e.type);
+  }
+  // The week's biggest news gets the stamped card; good news doesn't break into a skip.
+  const big = pickMoment(s, news);
+  const loud = big?.tone === 'bad' || big?.tone === 'over';
+  const shown = big && (loud || !skipping.value) && showMoment(big, true) ? big.event : undefined;
+  for (const n of news) {
+    if (!n.text || n.event === shown) continue;
+    // "First sales office" already says the office is open.
+    if (n.event.type === 'BRANCH_OPENED' && shown?.payload.id === 'first_branch') continue;
+    notice(n.text, BAD_EVENTS.has(n.event.type) ? 'bad' : 'info');
   }
   lastSeen = log.at(-1) ?? lastSeen;
   return bad;

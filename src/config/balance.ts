@@ -2809,6 +2809,8 @@ export const MILESTONE_HQ_DEPTS = [
  * city coverage).
  */
 export const GUIDES = {
+  /** No guide starts before this week: a few weeks of plain play follow the tutorial. */
+  firstWeek: 4,
   wealthCash: 250_000,
   /** The "Cash is running low" guide starts below this many weeks of cash, if you've never raised. */
   runwayWeeks: 12,

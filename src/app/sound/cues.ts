@@ -5,7 +5,7 @@
 // call play('stamp') where they happen.
 import { effect } from '@preact/signals';
 import type { GameState } from '../../sim/state';
-import { modal, panel, peekGame, type ModalRoute, type PanelRoute } from '../store';
+import { beat, modal, panel, peekGame, type ModalRoute, type PanelRoute } from '../store';
 import { installAudioUnlock, play } from './sound';
 
 /** The coin lands just after the Ledger has slid in. */
@@ -39,6 +39,8 @@ export function watchSoundCues(): () => void {
   });
   const stopModal = effect(() => {
     const m = modal.value;
+    // The results wait for a big moment's beat, so their sounds do too.
+    if (beat.value) return;
     if (m?.type === 'weekly' && m !== lastModal) {
       play('paper');
       const s = peekGame();

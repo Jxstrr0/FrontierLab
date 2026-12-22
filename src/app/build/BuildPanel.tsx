@@ -11,6 +11,7 @@ import { defaultBuild, SLOT_LABEL } from './builds';
 import { PartPicker } from './PartPicker';
 import { SlotIcon } from './SlotIcon';
 import './build.css';
+import { play } from '../sound/sound';
 import { BranchHero } from '../branch/BranchHero';
 import { CITIES } from '../../data/cities';
 import { ATTENTION } from '../../config/balance';
@@ -42,6 +43,7 @@ export function BuildPanel(p: { lotId: string }) {
   const doBuild = () => {
     const r = act(cmd.buildBranch, { lotId: p.lotId, build });
     if (!r.ok) return;
+    play('stamp');
     toast('Opening in 1 week', 'good');
     openPanel({ type: 'branch', branchId: r.branchId });
   };
