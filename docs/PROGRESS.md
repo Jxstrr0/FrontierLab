@@ -3,13 +3,21 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** audit fixes (v0.1.72.0, save schema 39). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
+**Current stage:** audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
 **Live URL:** https://frontierlab.longlight.games/
-**Determinism snapshot:** `19474cc0478135` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
+**Determinism snapshot:** `05bc250c5d9b10` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-22 — The angel pays a fair price (v0.1.72.1)
+From the owner's AI playtest: an angel investor took 5% of the lab for $0. It was a real deal, not a display slip.
+- **Cause:** the angel's price divided the company's value by the number of shares twice, so a new lab's cheque came to half a cent. It is now 5% of the lab at 30% under its private value: about $52,000 in a lab's first weeks, more as it grows.
+- **Smallest cheque:** no angel calls while the cheque would be under $10,000 (`FOUNDER_DESK.angelMinCheque`), so a lab worth next to nothing doesn't get a silly offer.
+- **Other funding:** private rounds, the IPO and later share sales were read through and price shares correctly.
+- **Old saves (schema 40):** a $0 offer still waiting is withdrawn, and the angel may call again. A deal already taken stays as it was.
+- **Checks:** three new tests. The determinism snapshot changed only because the save version is part of the hash: with the version held at 39 it is unchanged.
 
 ### 2026-12-22 — City ink (v0.1.72.0)
 The look half of the same pass. Kelbo picked "City ink" from three looks shown on the real game. No rule, balance number or save field changed.
@@ -236,7 +244,7 @@ Two places where the game kept two numbers for one idea now keep one. Old saves 
 
 **Kept on purpose:** agency launch campaigns (your earlier call) stay; they now feed the same single awareness number.
 
-**Checked:** lint, all tests (new `migrateOneAwareness.test.ts` upgrades a schema-38 save and checks the blend; new `productCoins.test.ts` checks the 0.15-per-point lift and the 1–5 clamp), type-check and build pass. Steady, aggressive and stress on seed 42 pass every target. The determinism snapshot moved to `19474cc0478135`: intended, since awareness and coins are worked out differently.
+**Checked:** lint, all tests (new `migrateOneAwareness.test.ts` upgrades a schema-38 save and checks the blend; new `productCoins.test.ts` checks the 0.15-per-point lift and the 1–5 clamp), type-check and build pass. Steady, aggressive and stress on seed 42 pass every target. The determinism snapshot moved to `05bc250c5d9b10`: intended, since awareness and coins are worked out differently.
 
 ### 2026-10-31 — Audit batch C: bank-leftover cleanup (v0.1.60)
 

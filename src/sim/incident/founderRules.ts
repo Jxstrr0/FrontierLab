@@ -92,8 +92,8 @@ const FEATURE_REQUEST: IncidentRule = {
 function angelTerms(state: GameState) {
   const outstanding = state.company.sharesOutstanding;
   const shares = Math.round(outstanding * FOUNDER_DESK.angelPct);
-  const price =
-    (privateValuation(state) / Math.max(1, outstanding)) * (1 - FOUNDER_DESK.angelDiscount);
+  // privateValuation is already per share, so it is not divided by the share count again.
+  const price = privateValuation(state) * (1 - FOUNDER_DESK.angelDiscount);
   return { shares, price, raised: shares * price };
 }
 
@@ -103,7 +103,9 @@ const ANGEL_OFFER: IncidentRule = {
     deskChance(
       state,
       'ANGEL_OFFER',
-      state.stock.status === 'private' && !state.stock.ipo && angelTerms(state).raised > 0,
+      state.stock.status === 'private' &&
+        !state.stock.ipo &&
+        angelTerms(state).raised >= FOUNDER_DESK.angelMinCheque,
     ),
   roll(state, _scope, rng) {
     const { shares, price, raised } = angelTerms(state);

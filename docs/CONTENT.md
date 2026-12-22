@@ -934,7 +934,7 @@ The small cases a young lab gets. Each is a company case that fires **once a gam
 |---|---|---|---|
 | VIRAL_DEMO | A demo clip goes viral | customers > 0 | Push it everywhere ($25k → awareness +0.15 at every office) · Enjoy the moment (awareness +0.06) |
 | FEATURE_REQUEST | A customer asks for a feature | customers > 0 | Fund a quick build ($40k → Products +0.15 for 26 wk) · Promise it for next quarter (Products +0.05 for 8 wk) · Say no politely |
-| ANGEL_OFFER | An angel offers a cheque | private, no IPO under way | Take the cheque (new shares for `angelPct` 5% of the lab at the private valuation less `angelDiscount` 30%; cash in as financing, a `PLACEMENT` event, the investor from the placement pool) · Decline |
+| ANGEL_OFFER | An angel offers a cheque | private, no IPO under way, the cheque at least `angelMinCheque` ($10,000) | Take the cheque (new shares for `angelPct` 5% of the lab at the private valuation less `angelDiscount` 30%; cash in as financing, a `PLACEMENT` event, the investor from the placement pool) · Decline |
 | PRESS_INTERVIEW | A reporter wants an interview | — | Give the interview (awareness +0.08 everywhere; 25%: Overall −0.1 for 4 wk) · Decline |
 | MANAGER_POACHED | A rival wants your office manager | an office with a manager and an active rival (one in that city when there is) | Counter-offer (salary +20%, capped at the manager pay range) · Let them go (the office loses its manager) |
 | CLOUD_OUTAGE | Your GPU cloud goes down | no GPUs of your own, compute demand > 0 | Pay for burst capacity (demand × spot × 0.6, at least $5k) · Ride it out (1 week of compute outage, §13.0; a press angle) |

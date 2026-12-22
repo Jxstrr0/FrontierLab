@@ -17,8 +17,10 @@ import {
   runIncidents,
 } from '../../src/sim/incidents';
 import { hashSeed } from '../../src/sim/rng';
+import { deserialize, serialize } from '../../src/sim/save/serialize';
 import { sharesHeld } from '../../src/sim/shares';
 import type { GameState } from '../../src/sim/state';
+import { privateValuation } from '../../src/sim/valuation';
 import { identityGap } from '../helpers/mergers';
 import { addOpenDataCenter, openBank } from '../helpers/incidents';
 
@@ -116,6 +118,40 @@ describe("the founder's desk cases", () => {
     const { s: listed } = openBank();
     listed.stock.status = 'public';
     expect(incidentChance(listed, 'ANGEL_OFFER', 'company')).toBe(0);
+  });
+
+  it("the angel's cheque is a fair price for the stake, never $0", () => {
+    const { s } = openBank();
+    const worth = privateValuation(s) * s.company.sharesOutstanding;
+    const inc = forceIncident(s, 'ANGEL_OFFER', 'company')!;
+    const { angelPct, angelDiscount } = FOUNDER_DESK;
+    expect(Number(inc.data.raised)).toBeCloseTo(worth * angelPct * (1 - angelDiscount), 0);
+    expect(String(inc.data.text)).not.toMatch(/\$0\b/);
+    expect(inc.options[0]!.effect).not.toMatch(/\$0\b/);
+  });
+
+  it('no angel calls on a lab worth next to nothing', () => {
+    const { s } = openBank();
+    expect(incidentChance(s, 'ANGEL_OFFER', 'company')).toBeGreaterThan(0);
+    // The same lab, overdrawn and with no customers.
+    s.company.cash = -500_000;
+    for (const b of Object.values(s.branches)) b.customers = 0;
+    expect(privateValuation(s) * s.company.sharesOutstanding).toBeLessThan(
+      FOUNDER_DESK.angelMinCheque,
+    );
+    expect(incidentChance(s, 'ANGEL_OFFER', 'company')).toBe(0);
+  });
+
+  it('a $0 offer waiting in an older save is withdrawn and may come again', () => {
+    const { s } = openBank();
+    forceIncident(s, 'VIRAL_DEMO', 'company');
+    forceIncident(s, 'ANGEL_OFFER', 'company');
+    const old = { ...(JSON.parse(serialize(s)) as object), schemaVersion: 39 };
+    const loaded = deserialize(JSON.stringify(old));
+    expect(loaded.incidents.active.map((i) => i.type)).toEqual(['VIRAL_DEMO']);
+    expect(loaded.incidents.cooldowns['ANGEL_OFFER:company']).toBeUndefined();
+    // A save from this version keeps its offer.
+    expect(deserialize(serialize(s)).incidents.active).toHaveLength(2);
   });
 
   it('an interview lifts awareness and sometimes leaves a gaffe', () => {
