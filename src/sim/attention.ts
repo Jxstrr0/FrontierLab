@@ -121,7 +121,7 @@ export function attentionItems(state: GameState): AttentionItem[] {
       weight: 88,
       title: 'Outage: too little compute',
       detail:
-        'Demand has outrun your GPUs for weeks and customers are leaving. Reserve GPUs or build a data center.',
+        'Demand has outrun your GPUs for weeks and customers are leaving. Reserve GPUs or build a data centre.',
       route: computeRoute,
     });
   } else if (c.crunchWeeks > 0) {

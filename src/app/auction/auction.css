@@ -114,7 +114,7 @@
   align-items: center;
 }
 .au-result + .au-result {
-  border-top: 1px solid rgb(184 145 61 / 15%);
+  border-top: 1px solid color-mix(in srgb, var(--brass) 15%, transparent);
 }
 .au-result-price {
   display: flex;

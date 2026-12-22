@@ -59,12 +59,12 @@ function lotPin(s: GameState, map: CityMap, lot: Lot, pending: Record<string, nu
     return {
       ...base,
       kind: 'mine',
-      label: `Your data center, ${dc.name}${dc.status === 'fitout' ? ', fitting out' : ''}`,
+      label: `Your data centre, ${dc.name}${dc.status === 'fitout' ? ', fitting out' : ''}`,
       ink: s.meta.brandInk,
       monogram: s.meta.monogram,
       badge: false,
       dataCenterId: dc.id,
-      tag: dc.status === 'fitout' ? 'Fit-out' : 'Data center',
+      tag: dc.status === 'fitout' ? 'Fit-out' : 'Data centre',
     };
   }
   if (occ?.type === 'player') {

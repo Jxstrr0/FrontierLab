@@ -110,7 +110,7 @@
   height: 10px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
-  background: var(--vault-deep);
+  background: var(--track);
 }
 .hq-meter-fill {
   position: absolute;
@@ -266,7 +266,7 @@
   cursor: default;
 }
 .hq-tab-move:active:not(:disabled) {
-  background: rgb(184 145 61 / 18%);
+  background: color-mix(in srgb, var(--brass) 18%, transparent);
 }
 .hq-tab-reset {
   margin-top: var(--space-2);
@@ -298,7 +298,7 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3) 0;
-  border-bottom: 1px solid rgb(184 145 61 / 15%);
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 15%, transparent);
 }
 .hq-add-text {
   flex: 1;
@@ -336,5 +336,5 @@
   color: var(--brass-light);
 }
 .hq-office-btn:active {
-  background: rgb(184 145 61 / 15%);
+  background: color-mix(in srgb, var(--brass) 15%, transparent);
 }

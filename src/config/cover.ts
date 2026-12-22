@@ -25,8 +25,6 @@ export const COVER_SHOWCASE_INK = '#2C4A7A';
 export const COVER_SIGNATURE_REACH = 520;
 /** Share of the signature landmark's height the camera aims above its base, so the tower sits in frame. */
 export const COVER_SIGNATURE_LIFT = 0.45;
-/** Dots in the caption row (a quiet hint that the city changes). */
-export const COVER_DOTS = 5;
 /** Placeholder guilloche: how many waves, their amplitude and period (CSS px), and their opacity. */
 export const COVER_WAVES = { count: 9, amplitude: 9, period: 64, opacity: 0.1 } as const;
 /** Resizes smaller than this (CSS px) keep the strip already printed. */

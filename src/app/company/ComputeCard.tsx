@@ -51,7 +51,7 @@ export function ComputeCard() {
         endLabel="Now"
       />
       <Row label="GPUs your customers used" value={count(Math.round(c.demandGpus))} />
-      <Row label="GPUs in your data centers" value={count(c.ownedGpus)} />
+      <Row label="GPUs in your data centres" value={count(c.ownedGpus)} />
       {c.rentedGpus > 0 && <Row label="GPUs rented in lots" value={count(c.rentedGpus)} />}
       <Row
         label="Covered by your GPUs"
@@ -82,7 +82,7 @@ export function ComputeCard() {
       )}
       <p class="muted small cap-note">
         Every seat and API call runs on GPUs. Offices are charged today's spot price for what they
-        use; your data centers and reserved GPUs make the real bill cheaper. Clouds only sell so
+        use; your data centres and reserved GPUs make the real bill cheaper. Clouds only sell so
         much at spot: past that you pay for emergency burst, then new customers wait.
       </p>
     </Card>

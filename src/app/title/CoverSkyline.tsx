@@ -1,6 +1,5 @@
 // The title cover's skyline panel, "Living skyline" (docs/COVER_SCREEN.md):
-// a paper panel with the map's frame rules and microprint, showing a faint
-// guilloche until the city strip is printed (coverPrint.ts, its own chunk),
+// map paper showing a faint guilloche until the city strip is printed (coverPrint.ts, its own chunk),
 // then crossfading the city in. CSS pans the printed strip slowly left and
 // right; reduced motion holds it still, and the pan pauses while the page is
 // hidden. Any failure leaves the empty paper panel; the menu never waits on it.
@@ -99,7 +98,6 @@ export function CoverSkyline(p: { choice: CoverChoice }) {
   }, [p.choice, size]);
 
   const ink = city?.ink ?? 'var(--ledger-ink)';
-  const micro = Array.from({ length: 12 }, () => city?.name ?? 'Frontier Lab').join(' · ');
   const style = {
     '--cover-ink': ink,
     '--cover-pan': `${printed?.pan ?? 0}px`,
@@ -129,10 +127,6 @@ export function CoverSkyline(p: { choice: CoverChoice }) {
           </g>
         </svg>
         <div class="cover-strip" ref={hostRef} aria-hidden="true" />
-      </div>
-      <div class="cover-mat" aria-hidden="true">
-        <span class="cover-micro cover-micro-top">{micro}</span>
-        <span class="cover-micro cover-micro-bottom">{micro}</span>
       </div>
     </div>
   );

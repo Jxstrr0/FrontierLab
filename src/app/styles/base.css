@@ -20,6 +20,7 @@ body,
 body {
   background: var(--vault);
   color: var(--ivory);
+  color-scheme: light;
   font-family: var(--font-ui);
   font-size: var(--text-16);
   line-height: var(--line-body);
@@ -49,7 +50,7 @@ button {
   color: inherit;
 }
 
-/* Keyboard focus: a brass ring on everything interactive (ART_DIRECTION §1.1). */
+/* Keyboard focus: an ink ring on everything interactive (ART_DIRECTION §1.1). */
 :focus-visible {
   outline: 2px solid var(--brass);
   outline-offset: 2px;

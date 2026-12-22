@@ -45,7 +45,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  border-bottom: 1px solid rgb(184 145 61 / 15%);
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 15%, transparent);
 }
 .layer-row > .toggle {
   flex: 1;

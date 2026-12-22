@@ -35,7 +35,7 @@ export function BuildDataCenterPanel(p: { lotId?: string; siteId?: string }) {
 
   if (!cityId) {
     return (
-      <Panel title="Build data center" onClose={closePanel}>
+      <Panel title="Build data centre" onClose={closePanel}>
         <p class="muted">That site no longer exists.</p>
       </Panel>
     );
@@ -57,13 +57,13 @@ export function BuildDataCenterPanel(p: { lotId?: string; siteId?: string }) {
   return (
     <>
       <Panel
-        title="Build data center"
+        title="Build data centre"
         subtitle={`${place} · ${CITIES[cityId]?.name ?? ''}`}
         onClose={closePanel}
         advisor={{
           text: energy
             ? 'Power out here costs half what it does in town. Offices within reach still get faster answers.'
-            : 'A data center in town makes your sales office here quicker for customers, and helps nearby cities a little.',
+            : 'A data centre in town makes your sales office here quicker for customers, and helps nearby cities a little.',
         }}
         hero={
           <DataCenterHero

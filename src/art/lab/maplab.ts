@@ -4,7 +4,7 @@
 // &cx=20&cy=20 (tile to centre on) &hud=0 (hide readout) &layout=1 (old saves'
 // shared grid) &sig=latticeTower (draw that signature landmark instead of the
 // city's own) &focus=signature (centre on the signature landmark). Never shipped.
-import '@fontsource/public-sans/600.css';
+import '@fontsource/hanken-grotesk/600.css';
 import { LATEST_LAYOUT } from '../../config/cityGeo';
 import { SIGNATURE_HEIGHT_PX, ZOOM_MAX, ZOOM_MIN } from '../../config/map';
 import { CITIES } from '../../data/cities';

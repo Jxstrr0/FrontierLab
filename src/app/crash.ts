@@ -54,9 +54,9 @@ const CARD_CSS = [
   'align-items:center',
   'justify-content:center',
   'padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom))',
-  'background:#0a1222',
-  'color:#ece8da',
-  "font-family:'Public Sans',system-ui,-apple-system,'Segoe UI',sans-serif",
+  'background:#f1f4ef',
+  'color:#1b2422',
+  "font-family:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif",
   'text-align:center',
 ].join(';');
 const FRAME_CSS = [
@@ -66,16 +66,16 @@ const FRAME_CSS = [
   'gap:14px',
   'width:min(100%,340px)',
   'padding:28px 20px 24px',
-  'border:1px solid rgb(184 145 61 / 40%)',
+  'border:1px solid #1b2422',
 ].join(';');
 const BUTTON_CSS = [
   'min-width:44px',
   'min-height:44px',
   'padding:10px 24px',
-  'border:1px solid #b8913d',
-  'border-radius:999px',
-  'background:#b8913d',
-  'color:#0a1222',
+  'border:1px solid #1b2422',
+  'border-radius:4px',
+  'background:#1b2422',
+  'color:#f1f4ef',
   'font:inherit',
   'font-weight:700',
   'cursor:pointer',
@@ -111,12 +111,12 @@ function showCrash(error: unknown, version: string): void {
     title,
     line('The game hit a problem it could not get past. Your saves are kept as they were.', ''),
     line(
-      'Reload goes back to the title screen. If the same save stops again, tap Load there and pick another slot or a backup.',
-      'color:#b3b5ae',
+      'Reload goes back to the title screen. If the same save stops again, tap Saves there and pick another slot or a backup.',
+      'color:#52605b',
     ),
     button,
     // textContent only: the detail can carry text from a save.
-    line(crashDetail(error, version), 'font-size:11px;color:#8d9099;word-break:break-word'),
+    line(crashDetail(error, version), 'font-size:11px;color:#52605b;word-break:break-word'),
   );
   card.append(frame);
   document.body.append(card);

@@ -26,8 +26,8 @@ export function DataCenterPanel(p: { dataCenterId: string }) {
   const dc = s.dataCenters[p.dataCenterId];
   if (!dc) {
     return (
-      <Panel title="Data center" onClose={closePanel}>
-        <p class="muted">That data center has closed.</p>
+      <Panel title="Data centre" onClose={closePanel}>
+        <p class="muted">That data centre has closed.</p>
       </Panel>
     );
   }
@@ -106,7 +106,7 @@ export function DataCenterPanel(p: { dataCenterId: string }) {
             );
           })}
           <p class="muted small">
-            Power and cooling swap in at once. A bigger hall takes the data center offline for half
+            Power and cooling swap in at once. A bigger hall takes the data centre offline for half
             its fit-out.
           </p>
 
@@ -124,10 +124,10 @@ export function DataCenterPanel(p: { dataCenterId: string }) {
             class="btn btn-secondary btn-block"
             onClick={() => setRenaming(true)}
           >
-            Rename data center
+            Rename data centre
           </button>
           <button type="button" class="btn btn-danger btn-block" onClick={() => setClosing(true)}>
-            Close data center
+            Close data centre
           </button>
         </div>
       </Panel>
@@ -155,8 +155,8 @@ export function DataCenterPanel(p: { dataCenterId: string }) {
       )}
       {renaming && (
         <RenameSheet
-          title="Rename data center"
-          label="Data center name"
+          title="Rename data centre"
+          label="Data centre name"
           name={dc.name}
           onSave={(name) => act(cmd.renameDataCenter, dc.id, name).ok}
           onClose={() => setRenaming(false)}
@@ -165,7 +165,7 @@ export function DataCenterPanel(p: { dataCenterId: string }) {
       {closing && (
         <Confirm
           title={`Close ${dc.name}?`}
-          confirmLabel="Close data center"
+          confirmLabel="Close data centre"
           danger
           body={
             <div class="stack">

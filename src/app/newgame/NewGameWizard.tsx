@@ -5,6 +5,7 @@
 import type { ComponentType } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { screen } from '../store';
+import { setCityInk } from '../styles/cityInk';
 import { initialDraft, randomSeed, type Draft } from './draft';
 import { StepBank } from './StepBank';
 import { StepCity } from './StepCity';
@@ -45,6 +46,8 @@ export function NewGameWizard() {
   const patch = (d: Partial<Draft>) => setDraft((prev) => ({ ...prev, ...d }));
 
   useEffect(() => body.current?.scrollTo({ top: 0 }), [step]);
+  // The wizard prints in the ink of the city you pick.
+  useEffect(() => setCityInk(draft.cityId), [draft.cityId]);
 
   const spec = STEPS[step]!;
   const last = step === STEPS.length - 1;

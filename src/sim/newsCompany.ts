@@ -97,7 +97,7 @@ function fromEvent(ctx: NewsContext, e: GameEvent): Story | undefined {
         priority: P.company,
         tokens: {
           bank,
-          name: str(p.name, 'a data center'),
+          name: str(p.name, 'a data centre'),
           city: cityName(str(p.city)),
           site: str(p.site, 'a new site'),
           weeks: String(num(p.weeks)),
@@ -113,7 +113,7 @@ function fromEvent(ctx: NewsContext, e: GameEvent): Story | undefined {
         priority: P.company,
         tokens: {
           bank,
-          name: str(p.name, 'the data center'),
+          name: str(p.name, 'the data centre'),
           city: cityName(str(p.city)),
           gpus: grouped(num(p.gpus)),
         },
@@ -124,7 +124,7 @@ function fromEvent(ctx: NewsContext, e: GameEvent): Story | undefined {
         subject: str(p.dataCenterId),
         icon: 'facade',
         priority: P.company,
-        tokens: { bank, name: str(p.name, 'a data center'), city: cityName(str(p.city)) },
+        tokens: { bank, name: str(p.name, 'a data centre'), city: cityName(str(p.city)) },
       });
     case 'CONTRACT_WON': {
       if (num(p.value) < DEAL.bigDeal || !p.from) return undefined;
@@ -434,7 +434,7 @@ function bankNamed(ctx: NewsContext, e: GameEvent): Story | undefined {
         subject: name,
         icon: 'alert',
         priority: priority(true),
-        tokens: { ...tokens, name: str(p.name, 'a data center') },
+        tokens: { ...tokens, name: str(p.name, 'a data centre') },
       });
     case 'BANK_RUN':
       return banking({

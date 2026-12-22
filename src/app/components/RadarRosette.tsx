@@ -1,7 +1,7 @@
 // RadarRosette (SCREENS §0.5, ART_DIRECTION §5): a five-axis radar on a
 // guilloche grid — four concentric wave-rings instead of straight polygons —
 // with the data polygon in brass at 25% fill and a 1.5 px stroke, 3 px vertex
-// dots and Public Sans 12 px labels outside the shape. Two sizes: 'full'
+// dots and Hanken Grotesk 12 px labels outside the shape. Two sizes: 'full'
 // (businesses, AI models, startups) and 'compact' (funding lots, Deal Desk
 // cards).
 import type { Pentagon } from '../../data/types';

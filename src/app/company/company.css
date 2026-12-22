@@ -26,7 +26,7 @@
   height: 14px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
-  background: var(--vault-deep);
+  background: var(--track);
 }
 .meter-band {
   display: block;
@@ -50,7 +50,7 @@
 }
 .meter-watch,
 .meter-tight {
-  background: var(--brass);
+  background: var(--amber);
 }
 .meter-adequate,
 .meter-comfortable,
@@ -89,7 +89,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding: 4px 0;
-  border-bottom: 1px solid rgb(184 145 61 / 12%);
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 12%, transparent);
 }
 .meter-legend li:last-child {
   border-bottom: 0;
@@ -124,7 +124,7 @@
   padding: 5px 0;
   font-size: var(--text-14);
   font-variant-numeric: tabular-nums;
-  border-bottom: 1px solid rgb(184 145 61 / 10%);
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 10%, transparent);
 }
 .stmt-row > span:last-child {
   text-align: right;

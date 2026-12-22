@@ -6,10 +6,10 @@
 import '@fontsource/bodoni-moda/500.css';
 import '@fontsource/bodoni-moda/700.css';
 import '@fontsource/bodoni-moda/900.css';
-import '@fontsource/public-sans/400.css';
-import '@fontsource/public-sans/500.css';
-import '@fontsource/public-sans/600.css';
-import '@fontsource/public-sans/700.css';
+import '@fontsource/hanken-grotesk/400.css';
+import '@fontsource/hanken-grotesk/500.css';
+import '@fontsource/hanken-grotesk/600.css';
+import '@fontsource/hanken-grotesk/700.css';
 import './tokens.css';
 import './base.css';
 import './buttons.css';

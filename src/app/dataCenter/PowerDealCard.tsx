@@ -49,7 +49,7 @@ function Offer(p: { site: Site }) {
     <Card class="pt-deal">
       <p class="muted small">
         A long contract for owned capacity and cheaper power: contracted GPUs join your compute
-        pool, and your data centers in this country pay {discountPct}% less for power.
+        pool, and your data centres in this country pay {discountPct}% less for power.
       </p>
       <Row label="Signing fee" value={money(fee, sym)} strong />
       <Row
@@ -100,7 +100,7 @@ function Yours(p: { site: Site; deal: PowerDeal }) {
       <Row label="Weekly bill" value={money(d.gpus * d.price, sym)} />
       <Row label="Price per GPU-week" value={money(d.price, sym)} />
       <p class="muted small">
-        Health rises with a data center of yours in this country and falls with a weak safety tier.
+        Health rises with a data centre of yours in this country and falls with a weak safety tier.
       </p>
       <button
         type="button"

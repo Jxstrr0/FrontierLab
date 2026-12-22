@@ -98,7 +98,7 @@ const GRID_FAILURE: IncidentRule = {
     pushEvent(
       state,
       'GRID_OUTAGE',
-      { bank: state.meta.bankName, name: String(inc.data.name ?? 'a data center') },
+      { bank: state.meta.bankName, name: String(inc.data.name ?? 'a data centre') },
       2,
     );
   },

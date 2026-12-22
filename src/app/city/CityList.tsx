@@ -149,7 +149,7 @@ function LotRow(p: {
         </span>
         <span class="lot-tag">
           <Badge tone={dc.status === 'open' ? 'good' : 'warn'}>
-            {dc.status === 'open' ? 'Data center' : 'Building'}
+            {dc.status === 'open' ? 'Data centre' : 'Building'}
           </Badge>
         </span>
       </button>

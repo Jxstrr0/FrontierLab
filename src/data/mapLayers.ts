@@ -29,7 +29,7 @@ export const MAP_LAYERS: readonly MapLayerSpec[] = [
   // Your sales offices, rival offices and open storefronts ($ pins). Id kept for saved toggles.
   { id: 'branches', label: 'Sales Offices' },
   // Stage C2d: your data centers on storefront lots, and the regional energy sites.
-  { id: 'dataCenters', label: 'Data Centers' },
+  { id: 'dataCenters', label: 'Data Centres' },
   { id: 'offices', label: 'Offices' },
   { id: 'realEstate', label: 'Real Estate' },
   { id: 'creditBureaus', label: 'Data Vendors' },

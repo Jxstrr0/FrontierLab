@@ -80,7 +80,7 @@ export function dataCenterBlocker(
     'siteId' in where &&
     dataCentersAtSite(state, where.siteId).length >= DATA_CENTER.perEnergySite
   ) {
-    return `This energy site already holds ${DATA_CENTER.perEnergySite} data centers.`;
+    return `This energy site already holds ${DATA_CENTER.perEnergySite} data centres.`;
   }
   if (place.cityId !== state.world.currentCityId)
     return "You can only build in the city you're in.";
@@ -99,7 +99,7 @@ export function dataCenterBlocker(
 
 /** "<City> Data Center", numbered when the name is taken. */
 export function defaultDataCenterName(state: GameState, cityId: string): string {
-  const base = `${CITIES[cityId]?.name ?? 'Remote'} Data Center`;
+  const base = `${CITIES[cityId]?.name ?? 'Remote'} Data Centre`;
   const taken = new Set(Object.values(state.dataCenters).map((d) => d.name));
   if (!taken.has(base)) return base;
   for (let n = 2; ; n++) if (!taken.has(`${base} ${n}`)) return `${base} ${n}`;
@@ -180,7 +180,7 @@ export function dcUpgradeBlocker(
   partId: string,
 ): string | undefined {
   const dc = state.dataCenters[dataCenterId];
-  if (!dc) return 'That data center no longer exists.';
+  if (!dc) return 'That data centre no longer exists.';
   const part = DC_PARTS[partId];
   const now = DC_PARTS[dc.build[slot]];
   if (!part || part.slot !== slot || !now) return `Pick a valid ${DC_SLOT_NAMES[slot]} option.`;
@@ -232,7 +232,7 @@ export function renameDataCenter(
 ): CommandResult {
   const dc = state.dataCenters[dataCenterId];
   const clean = name.trim().slice(0, BRANCH_NAME_MAX);
-  if (!dc) return fail('That data center no longer exists.');
+  if (!dc) return fail('That data centre no longer exists.');
   if (!clean) return fail('Give it a name.');
   dc.name = clean;
   return ok();
@@ -254,7 +254,7 @@ export function closeDataCenterQuote(state: GameState, dataCenterId: string) {
 export function closeDataCenter(state: GameState, dataCenterId: string): CommandResult {
   const dc = state.dataCenters[dataCenterId];
   const quote = closeDataCenterQuote(state, dataCenterId);
-  if (!dc || !quote) return fail('That data center no longer exists.');
+  if (!dc || !quote) return fail('That data centre no longer exists.');
   state.company.fixedAssets = state.company.fixedAssets.filter((a) => a.ownerId !== dc.id);
   postCash(state, quote.recovery, 'investing');
   postPnl(state, 'depreciation', quote.book - quote.recovery);

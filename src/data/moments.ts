@@ -52,7 +52,7 @@ export const MOMENT_TEXT = {
   model: { stamp: 'Live', title: 'New model live' },
   tender: { stamp: 'Awarded', title: 'Public contract won' },
   deal: { stamp: 'Closed', title: 'Deal closed' },
-  dataCenter: { stamp: 'Online', title: 'Data center online' },
+  dataCenter: { stamp: 'Online', title: 'Data centre online' },
   outage: { stamp: 'Outage', title: 'Service is down' },
   rumours: { stamp: 'Rumours', title: 'Customers are leaving' },
   licence: { stamp: 'Revoked', title: 'Licence revoked' },

@@ -49,7 +49,7 @@ describe('building a data center', () => {
     const dc = s.dataCenters[r.dataCenterId]!;
     expect(s.company.cash).toBeCloseTo(cash - q.total, 0);
     expect(lot.occupant).toEqual({ type: 'player', id: dc.id });
-    expect(dc.name).toBe('Calgary Data Center');
+    expect(dc.name).toBe('Calgary Data Centre');
     expect(dc.status).toBe('fitout');
     expect(identityGap(s)).toBeLessThan(1);
     // A second free lot can't take the same storefront.
@@ -85,9 +85,9 @@ describe('building a data center', () => {
     const dcs = Object.values(s.dataCenters);
     expect(dcs[0]!.lease.deposit).toBe(0);
     expect(dcs.map((d) => d.name)).toEqual([
-      'Fort McMurray Data Center',
-      'Fort McMurray Data Center 2',
-      'Fort McMurray Data Center 3',
+      'Fort McMurray Data Centre',
+      'Fort McMurray Data Centre 2',
+      'Fort McMurray Data Centre 3',
     ]);
     expect(cmd.dataCenterBlocker(s, { siteId: site.id }, DEFAULT_DC_BUILD)).toMatch(/already/);
     expect(identityGap(s)).toBeLessThan(1);

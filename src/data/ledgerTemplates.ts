@@ -111,7 +111,7 @@ const BANK_TEMPLATES = {
     },
     {
       h: 'Power down at {name}',
-      b: '{bank} is closing its {city} data center and selling the equipment.',
+      b: '{bank} is closing its {city} data centre and selling the equipment.',
     },
   ],
   CONTRACT_ONE: [

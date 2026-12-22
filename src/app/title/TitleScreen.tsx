@@ -1,8 +1,9 @@
 // Title screen (docs/SCREENS.md §1, docs/COVER_SCREEN.md): the "Living skyline"
-// cover (an engraved map of your current city, or a different city each launch
-// for a new player), the wordmark and tagline, the main menu, and a footer with
-// the version and a "Check for updates" button (handy for the home-screen app
-// on iPhone). Two columns on wide screens. A small, dismissible banner nudges a
+// cover fills the screen behind the menu (an engraved map of your current city,
+// or a different city each launch for a new player) and the name and menu are
+// printed over its foot in the same ink. A footer has the version and a "Check
+// for updates" button (handy for the home-screen app on iPhone). On wide screens
+// the menu is a sheet of paper down the left. A small, dismissible banner nudges a
 // player with real progress to save a backup file (saves/backupReminder.ts).
 //
 // One start screen layout in every Longlight game (owner's call, 2026-12-08;
@@ -10,9 +11,8 @@
 // this game's extras, then the row every game shares, Saves (a dot for how
 // safe the game is, the Settings Saves card's count), Settings and Help, in
 // that order, and the studio foot. Frontier Lab is hidden, so no Supporter line.
-import { useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useState } from 'preact/hooks';
 import { CITIES, START_CITIES } from '../../data/cities';
-import { COVER_DOTS } from '../../config/cover';
 import { latestSlot, loadCoverIndex, loadFromSlot, saveCoverIndex } from '../saves';
 import { screen, setGame, toast } from '../store';
 import { ToastHost } from '../components';
@@ -25,6 +25,7 @@ import { savePlaces } from '../settings/SavesCard';
 import { savesBack, savesPart } from '../saves/savesNav';
 import { loadTutorialSeen, saveTutorialSeen } from '../saves';
 import { track } from '../analytics';
+import { setCityInk } from '../styles/cityInk';
 import './title.css';
 
 // The Longlight maple leaf (24 by 24), the same drawing in every Longlight game and on longlight.games.
@@ -44,6 +45,7 @@ function coverIndexThisLaunch(): number {
 export function TitleScreen() {
   const latest = latestSlot();
   const choice = useMemo(() => pickCoverCity(latest, coverIndexThisLaunch(), START_CITIES), []);
+  useEffect(() => setCityInk(choice.cityId), [choice]);
   const [remind, setRemind] = useState(() => takeBackupReminder(latest?.day ?? null));
   const [help, setHelp] = useState(false);
   const places = savePlaces();
@@ -66,14 +68,7 @@ export function TitleScreen() {
     <main class="title">
       <section class="title-cover">
         <CoverSkyline choice={choice} />
-        <div class="title-caption">
-          <Caption choice={choice} />
-          <span class="title-dots" aria-hidden="true">
-            {Array.from({ length: COVER_DOTS }, (_, i) => (
-              <span class={i === 0 ? 'on' : undefined} />
-            ))}
-          </span>
-        </div>
+        <Caption choice={choice} />
       </section>
 
       <div class="title-side">
@@ -195,18 +190,14 @@ export function TitleScreen() {
   );
 }
 
-/** "Now showing Saskatoon", or your bank and its city for a returning player. */
+/** The note's caption over the map: the city and the ink it's printed in. */
 function Caption(p: { choice: CoverChoice }) {
-  const city = CITIES[p.choice.cityId]?.name ?? '';
-  const { bankName, brandInk, cover } = p.choice;
-  if (!bankName) return <span class="title-now">Now showing {city}</span>;
+  const city = CITIES[p.choice.cityId];
+  if (!city) return null;
   return (
-    <span class="title-now">
-      <span class="title-swatch" style={{ background: brandInk }} aria-hidden="true" />
-      <span class="title-now-text">
-        {bankName} · {cover ? city : `Now showing ${city}`}
-      </span>
-    </span>
+    <p class="title-caption">
+      {city.name}, printed in {city.inkName.toLowerCase()}
+    </p>
   );
 }
 
@@ -232,7 +223,7 @@ function HelpSheet(p: { onClose: () => void }) {
             reserve compute.
           </li>
           <li>
-            <b>Expand.</b> Open and grow sales offices, build data centers, hire, and move into new
+            <b>Expand.</b> Open and grow sales offices, build data centres, hire, and move into new
             cities.
           </li>
           <li>
