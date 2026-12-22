@@ -279,6 +279,16 @@ export const migrations: Record<number, (s: RawSave) => RawSave> = {
     migrateOneAwareness(s as unknown as GameState);
     return s;
   },
+  // Schema 40 (the $0 angel): an angel's offer waiting in an older save was priced
+  // at next to nothing. It is withdrawn, and may come again at a fair price.
+  39: (s) => {
+    const { incidents } = s as unknown as GameState;
+    if (incidents?.active?.some((i) => i.type === 'ANGEL_OFFER')) {
+      incidents.active = incidents.active.filter((i) => i.type !== 'ANGEL_OFFER');
+      delete incidents.cooldowns?.['ANGEL_OFFER:company'];
+    }
+    return s;
+  },
 };
 
 /** Upgrades a raw save to the current schema, or throws if it can't. */

@@ -1487,6 +1487,8 @@ export const FOUNDER_DESK = {
   /** The angel's cheque: this share of the lab at this discount to the private valuation. */
   angelPct: 0.05,
   angelDiscount: 0.3,
+  /** No angel calls while the cheque would come to less than this. */
+  angelMinCheque: 10_000,
 } as const;
 /**
  * The veteran's desk (CONTENT §22c, 2026-10-31): once-a-game company cases from

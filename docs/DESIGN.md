@@ -799,3 +799,4 @@ Add one dated line per decision. Never delete entries; supersede them.
 - 2026-12-22: **Weekly results go monthly after the first quarter**, not the first year: 52 popups in a row broke up the first hour.
 - 2026-12-22 (Kelbo's pick of three looks): **"City ink".** The menus are clean paper printed in the current city's ink, replacing navy and brass (too close to On the Record). Looks and words only. Hanken Grotesk replaces Public Sans, which On the Record also uses.
 - 2026-12-22: **Canadian spelling:** "data centre" everywhere players read it. A data centre built before this keeps the name in its save.
+- 2026-12-22: **The angel's cheque is priced from the lab's value per share**, no longer divided by the share count twice (it paid about $0). No angel calls while the cheque would be under $10,000, and a $0 offer waiting in an older save is withdrawn.
