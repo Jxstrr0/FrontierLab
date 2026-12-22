@@ -10,6 +10,8 @@ import { PentagonRosette } from '../../business/PentagonRosette';
 import { Card } from '../../components';
 import { money } from '../../format/format';
 import { act, toast } from '../../store';
+import { MOMENT_TEXT } from '../../../data/moments';
+import { showMoment } from '../../moments/moments';
 import { play } from '../../sound/sound';
 import { DealHead, DiscountStepper } from './dealParts';
 
@@ -27,9 +29,13 @@ export function RfpCard(p: { s: GameState; rfp: Rfp; b: Business; startDiscount:
   const bid = () => {
     const r = act(cmd.bidOnRfp, rfp.id, discount);
     if (!r.ok) return;
+    const line = `${b.name} signed: ${money(value, sym)} a year.`;
+    if (r.won) {
+      if (!showMoment({ tone: 'good', ...MOMENT_TEXT.won, line }, false)) toast(line, 'good');
+      return;
+    }
     play('stamp');
-    if (r.won) toast(`${b.name} signed: ${money(value, sym)} a year.`, 'good');
-    else toast(`${b.name} went with another lab.`, 'info');
+    toast(`${b.name} went with another lab.`, 'info');
   };
 
   return (

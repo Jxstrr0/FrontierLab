@@ -3,13 +3,21 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** audit fixes (v0.1.70.0, save schema 39). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
+**Current stage:** audit fixes (v0.1.71.0, save schema 39). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
 **Live URL:** https://frontierlab.longlight.games/
 **Determinism snapshot:** `19474cc0478135` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-22 — Play pass (v0.1.71.0)
+The owner asked for the same pass the other games got; this half is how it plays (the look is its own session). No rule, balance number or save field changed; the determinism snapshot is the same.
+- **First minutes:** the tutorial starts the clock after two taps on the map and one Build, so the first office opens in week one and the lessons come after it, in shorter lines. "Let's go" at the end closes the panel and starts the clock.
+- **Big moments:** the week's biggest news is a stamped card with a sound, a shake or nudge, an Android buzz and a held beat before the results (`src/app/moments/`, SCREENS §21c). A won contract stamps "Signed"; cash below zero and the end of the lab are marked too.
+- **Sound:** four new sounds made in code (chime, bell, alarm, fall). Sound is on for new labs unless the phone has it off.
+- **Guides:** the next guide (Raising money) waits for week 4 instead of stopping the clock the moment the tutorial ends.
+- **Controls:** messages no longer cover the results' Continue button; weekly results go monthly after the first quarter; the cash figure and the city's name fit whole on a 360 px phone.
 
 ### 2026-12-19 — Studio catalogue recopied (no version change)
 - Kelbo put Flare Stack on the studio site's Games page in Bump Stop's place and moved Bump Stop to Supporters (19 December 2026), so `LONGLIGHT-STUDIO.md` is refreshed from the master on the studio site. Nothing in the game changed.

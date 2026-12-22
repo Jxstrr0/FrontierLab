@@ -38,11 +38,11 @@ export type TutorialStepId =
 export const TUTORIAL_ORDER: readonly TutorialStepId[] = [
   'storefront',
   'build',
+  'week',
   'price',
   'api',
   'manager',
   'campaign',
-  'week',
   'company',
   'contract',
 ];
@@ -86,17 +86,16 @@ export const TUTORIAL_STEPS: Record<TutorialStepId, TutorialStepText> = {
     idle: 'Drag or pinch the map to find a $ storefront, or open Layers and choose List view.',
     lines: {
       'open-lot':
-        "Hi, I'm {guide}. Our seed round just closed: that’s our cash, top left. Let’s put it to work: customers find us through a sales office, so tap any $ storefront on the map.",
+        "Hi, I'm {guide}. Our seed money is in, top left. First we need a sales office: tap any $ on the map.",
     },
   },
   build: {
     title: 'Build a sales office',
     idle: 'Pick a storefront to build on: tap a $ on the map.',
     lines: {
-      'build-confirm':
-        'These five parts set the office’s quality, capacity and security. The starter kit is fine for now: tap Build.',
+      'build-confirm': 'The starter kit is fine for now. Tap Build.',
       'build-branch':
-        'We get one sales office per city, so the spot matters: rent, foot traffic and who lives nearby. This one will do: tap Build sales office.',
+        'One office per city, so check the rent and the foot traffic. This one will do: tap Build sales office.',
       'open-lot': 'Pick a storefront to build on: tap a $ on the map.',
     },
   },
@@ -105,7 +104,7 @@ export const TUTORIAL_STEPS: Record<TutorialStepId, TutorialStepText> = {
     idle: OPEN_OFFICE,
     lines: {
       'price-plus':
-        'Plus is our main subscription, billed every month: that’s recurring revenue, ARR. A lower price wins more subscribers but earns less from each. Nudge it with + or −.',
+        'Plus is our monthly plan. Cheaper wins more subscribers, dearer earns more from each. Nudge it with + or −.',
       'product-category': 'Plus is under Plans. Tap Plans.',
       'tab-products': 'Prices live on the Products tab. Tap it.',
       'my-branch': OPEN_OFFICE,
@@ -115,8 +114,7 @@ export const TUTORIAL_STEPS: Record<TutorialStepId, TutorialStepText> = {
     title: 'Turn on the API',
     idle: OPEN_OFFICE,
     lines: {
-      'offer-api':
-        'Developers pay for every million tokens they use, and the bill grows as they build. Switch on the Standard API.',
+      'offer-api': 'Developers pay for every token they use. Switch on the Standard API.',
       'product-category': 'The Standard API is under API. Tap API.',
       'tab-products': 'API products are on the Products tab. Tap it.',
       'my-branch': OPEN_OFFICE,
@@ -127,9 +125,8 @@ export const TUTORIAL_STEPS: Record<TutorialStepId, TutorialStepText> = {
     idle: OPEN_OFFICE,
     lines: {
       'hire-pick':
-        'People and Product skills matter most. I’m on the list too, but no pressure: tap Hire on whoever you like.',
-      'hire-manager':
-        'A sales office runs better with a manager, and they can take jobs off your hands later. Tap Hire a manager.',
+        'People and Product skills matter most. I’m on the list too. Tap Hire on whoever you like.',
+      'hire-manager': 'An office runs better with a manager. Tap Hire a manager.',
       'tab-service': 'Staff and the manager are on the Service tab. Tap it.',
       'my-branch': OPEN_OFFICE,
     },
@@ -139,18 +136,18 @@ export const TUTORIAL_STEPS: Record<TutorialStepId, TutorialStepText> = {
     idle: OPEN_OFFICE,
     lines: {
       'campaign-level':
-        'Nobody knows our name yet. Campaigns bring people through the door, and each costs a little every week: pick a level on any card.',
+        'Nobody knows our name yet. Pick a level on any card: it costs a little every week and brings people in.',
       'tab-marketing': 'Campaigns are on the Marketing tab. Tap it.',
       'my-branch': OPEN_OFFICE,
     },
   },
   week: {
     title: 'Open the doors',
-    idle: 'The clock is running: one day a second. The week’s results arrive on day seven.',
+    idle: 'Fitting out the office takes a week: one day a second.',
     lines: {
       'weekly-continue':
-        'Every week ends with results and The Weekly Inference: revenue, income and cash flow up top. Tap Continue when you’ve read it.',
-      play: 'We’re ready to open. Tap play to start the clock.',
+        'Every week ends like this. A loss for now: the office only just opened. Tap Continue and we’ll bring more people in.',
+      play: 'The builders need a week. Tap play to start the clock.',
       'panel-close': 'Close this panel so we can start the clock.',
     },
   },
@@ -159,7 +156,7 @@ export const TUTORIAL_STEPS: Record<TutorialStepId, TutorialStepText> = {
     idle: 'Tap your lab’s cash, top left, to open the Company summary.',
     lines: {
       'capital-meter':
-        'This is the lab behind the office. Our safety ratio weighs our Safety & Alignment team against the risk our model carries: keep it out of the red, or sign-ups slow. Below: cash, ARR and the compute bill. Close this when you’re done.',
+        'This is the whole lab. Keep the safety ratio out of the red, or sign-ups slow. Below are cash, yearly revenue (ARR) and the compute bill. Close this when you’re done.',
       'hud-bank': 'Tap your lab’s cash, top left, to open the Company summary.',
       'panel-close': 'Close this panel first.',
     },
@@ -169,7 +166,7 @@ export const TUTORIAL_STEPS: Record<TutorialStepId, TutorialStepText> = {
     idle: 'A local business wants a proposal for its AI work. Tap your sales office on the map.',
     lines: {
       'loan-approve':
-        'Businesses sign yearly contracts. A bigger discount off their AI budget wins more often but earns less. Pick one, then tap Bid. If they go elsewhere, another will ask.',
+        'A bigger discount wins more often but earns less. Pick one, then tap Bid. If they go elsewhere, another will ask.',
       'tab-loandesk': 'A local business has asked for a proposal. Open the Deal Desk tab.',
       'my-branch': 'A local business has asked for a proposal. Tap your sales office to see it.',
     },
@@ -189,7 +186,7 @@ export const TUTORIAL_TEXT = {
   offerYes: 'Show me',
   offerNo: 'No thanks',
   finale:
-    'That’s our first contract signed, and the lab is open for business. As we grow I’ll show you each new part when it opens up: headquarters, compute, safety, training our own model, going public, new cities. Tap the advisor line in any panel for tips.',
+    'Our first contract. The lab is yours now, boss. I’ll be back whenever something new opens up. Let’s start the clock.',
   finaleDone: 'Let’s go',
   /** A modal the step doesn't need (an incident, the board) is open. */
   waitModal: 'Deal with this first. I’ll wait.',

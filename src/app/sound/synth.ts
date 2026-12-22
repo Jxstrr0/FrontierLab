@@ -1,12 +1,16 @@
-// The four sounds (ART_DIRECTION §8), synthesized with the Web Audio API at
+// The sounds (ART_DIRECTION §8), synthesized with the Web Audio API at
 // play time: no audio files to download. Each recipe schedules a few short
 // oscillator and filtered-noise notes from time `t` into `out`.
 //   coin   two bright inharmonic pings, like a coin landing on a counter
 //   paper  a soft band-passed noise sweep, a sheet sliding across a desk
 //   stamp  a low thump with a muffled slap, a rubber stamp
 //   latch  two metallic clicks with a dull clunk, a vault door's latch
+//   chime  three rising notes, good news
+//   bell   a struck bell with a long ring, the big milestones
+//   alarm  two low pulses, trouble
+//   fall   three falling notes into a thud, the end of the lab
 
-export type SoundName = 'coin' | 'paper' | 'stamp' | 'latch';
+export type SoundName = 'coin' | 'paper' | 'stamp' | 'latch' | 'chime' | 'bell' | 'alarm' | 'fall';
 
 export interface Voice {
   ctx: BaseAudioContext;
@@ -26,6 +30,14 @@ const COIN_HITS: [number, number][] = [
   [0, 2350],
   [0.085, 2790],
 ];
+/** Partials of a struck brass bell: [frequency ratio, level, decay seconds]. */
+const BELL_PARTIALS: [number, number, number][] = [
+  [1, 0.3, 1.3],
+  [2, 0.16, 0.9],
+  [2.4, 0.12, 0.7],
+  [4.5, 0.05, 0.35],
+];
+const BELL_HZ = 587;
 const SILENT = 0.0001;
 
 export const RECIPES: Record<SoundName, (v: Voice, t: number) => void> = {
@@ -50,6 +62,30 @@ export const RECIPES: Record<SoundName, (v: Voice, t: number) => void> = {
     tone(v, t, { freq: 430, to: 260, level: 0.16, decay: 0.07, type: 'triangle' });
     noise(v, t + 0.075, { dur: 0.035, level: 0.3, attack: 0.001, type: 'bandpass', freq: 1800 });
     tone(v, t + 0.075, { freq: 180, to: 110, level: 0.22, decay: 0.11, type: 'triangle' });
+  },
+  chime(v, t) {
+    [523, 659, 784].forEach((freq, i) => {
+      tone(v, t + i * 0.09, { freq, level: 0.26, decay: 0.4, type: 'triangle' });
+    });
+  },
+  bell(v, t) {
+    for (const strike of [0, 0.32]) {
+      for (const [ratio, level, decay] of BELL_PARTIALS) {
+        tone(v, t + strike, { freq: BELL_HZ * ratio, level, decay, type: 'sine' });
+      }
+    }
+  },
+  alarm(v, t) {
+    for (const at of [0, 0.22]) {
+      tone(v, t + at, { freq: 196, to: 165, level: 0.4, decay: 0.2, type: 'triangle' });
+      tone(v, t + at, { freq: 208, to: 174, level: 0.22, decay: 0.2, type: 'triangle' });
+    }
+  },
+  fall(v, t) {
+    [330, 262, 196].forEach((freq, i) => {
+      tone(v, t + i * 0.28, { freq, level: 0.3, decay: 0.5, type: 'triangle' });
+    });
+    tone(v, t + 0.9, { freq: 90, to: 40, level: 0.6, decay: 0.5, type: 'sine' });
   },
 };
 

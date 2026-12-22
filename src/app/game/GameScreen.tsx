@@ -34,7 +34,8 @@ import { OfficePanel } from '../office/OfficePanel';
 import { SavesScreen } from '../saves/SavesScreen';
 import { SettingsScreen } from '../settings/SettingsScreen';
 import { SitePanel } from '../sites/SitePanel';
-import { modal, panel, sheet } from '../store';
+import { beat, modal, panel, sheet } from '../store';
+import { MomentHost } from '../moments/MomentHost';
 import { StorefrontPanel } from '../storefront/StorefrontPanel';
 import { GameOverModal } from '../weekly/GameOverModal';
 import { AnnualReport } from '../weekly/AnnualReport';
@@ -79,6 +80,7 @@ export function GameScreen() {
       <ModalHost />
       <TutorialOverlay />
       <FlightOverlay />
+      <MomentHost />
       <ToastHost />
     </div>
   );
@@ -164,7 +166,8 @@ function PanelHost() {
 
 function ModalHost() {
   const m = modal.value;
-  if (!m) return null;
+  // A big moment plays out before the popup it leads into.
+  if (!m || beat.value) return null;
   if (m.type === 'weekly') return <WeeklyResults week={m.week} period={m.period} />;
   if (m.type === 'incident') return <IncidentModal />;
   if (m.type === 'boardMeeting') return <BoardMeetingModal />;

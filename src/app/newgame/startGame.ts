@@ -13,7 +13,13 @@ export function startGame(opts: Omit<NewGameOptions, 'version'>): void {
   const state = newGame({ ...opts, version: __APP_VERSION__ });
   // Preferences were checked when saved, but storage can be edited by hand.
   // The wizard's currency choice wins over the saved preference.
-  setSettings(state, { ...loadPrefs(), ...(opts.currency ? { currency: opts.currency } : {}) });
+  // A new lab starts with sound on unless this phone has said otherwise (every
+  // other Longlight game does); saved games keep the setting they have.
+  setSettings(state, {
+    sound: true,
+    ...loadPrefs(),
+    ...(opts.currency ? { currency: opts.currency } : {}),
+  });
   // SCREENS §27: first-timers start the tutorial, returning players are asked.
   setTutorialStep(state, initialTutorialStep());
   // Before the first autosave: was there any save on this device before this game?

@@ -539,9 +539,15 @@ Opened by tapping a business pin on the map (the **Businesses** layer, which als
 - **Earlier this month / quarter** (roll-ups only): a card listing each earlier issue's date and lead headline; the archive in the menu has the full issues.
 - When Finance is short-staffed, the figures read "Delayed".
 - Under **Continue**, a "Show results" row (Weekly / Monthly / Quarterly / Off) changes the results setting on the spot.
-- After the first year, a game still on Weekly switches to Monthly once, with a notice saying so.
+- After the first quarter (or, in older saves, the first year), a game still on Weekly switches to Monthly, with a notice saying so.
 - A quarter's results are skipped at a year end that opens the annual report, which covers the same weeks.
 - Close resumes the game.
+
+### 21c. Big moments (card over the map)
+The week's biggest news gets a stamped card instead of a passing message (`src/app/moments/`, words and timings in `src/data/moments.ts`): a word on a rubber stamp, a title and one line, with a stamp sound and a second sound by tone, a nudge or shake of the map, and a phone buzz (Android, Sound on). It holds the clock for about two seconds, keeps the results popup back until it ends, and a tap ends it sooner.
+- One a week at most. The end of the lab beats cash going below zero, then trouble (outage, rumours, licence revoked), then a milestone, a new model, a public contract, a closed deal, a data center, then the first week in profit. The rest stay messages.
+- Winning a contract on the Deal Desk shows one over the panel; that one never holds anything or takes taps.
+- During Skip only bad news shows a card. Reduced motion: no movement, no buzz.
 
 ### 21b. Annual report (modal)
 
@@ -626,21 +632,21 @@ Opens on the first tick of a new year, after the results modal closes (before an
 Led by your first office manager in a bar with their portrait, name, step and line; each step lights its target with a brass ring and moves on when you do the thing, never on a timer. When the ring's target is low on the screen the bar docks at the top, under an open panel's header so its Close button stays reachable.
 
 ### 27.1 Part 1: Seed to first contract
-Runs from the seed round (your starting cash) to the first enterprise contract, about five to eight minutes for a new player. Steps, in `TUTORIAL_ORDER` (each skipped when there's nothing to do, e.g. every sales office already has a manager):
+Runs from the seed round (your starting cash) to the first enterprise contract, about two minutes for a new player. Steps, in `TUTORIAL_ORDER` (each skipped when there's nothing to do, e.g. every sales office already has a manager):
 1. Find a storefront (the seed round is your cash, top left; tap a $)
 2. Build a sales office (one per city)
-3. Set the Plus price (the office's Products tab → Plans; monthly plans are ARR)
-4. Turn on the API (Products tab → API → Standard API; new offices open with it off)
-5. Hire a manager (Service tab)
-6. Run a campaign (Marketing tab: any campaign above Off; skipped where the manager runs marketing)
-7. Open the doors (tap play, read the first weekly results, Continue)
+3. Open the doors (close the panel, tap play, fit-out takes the week; the "Open" card, then the first weekly results, Continue)
+4. Set the Plus price (the office's Products tab → Plans; monthly plans are ARR)
+5. Turn on the API (Products tab → API → Standard API; new offices open with it off)
+6. Hire a manager (Service tab)
+7. Run a campaign (Marketing tab: any campaign above Off; skipped where the manager runs marketing)
 8. Meet the lab (open the Company summary from your cash, top left: the safety ratio and tier, then cash, ARR and compute; done when you close it)
 9. Win your first contract (Deal Desk tab: bid on the proposal request the tutorial asks a local business for; a lost or declined bid brings another request at once; done when a contract is won)
 
-The first step and the contract step start paused. Then a closing card that says the guides will return as the lab grows. "Skip tutorial" sits in the bar; Settings → Replay tutorial starts it again.
+The clock starts at step 3, so the first office opens within a minute. The first step, the step after the results and the contract step start paused. Then a closing card that says the guides will return as the lab grows; "Let's go" closes the panel and starts the clock. "Skip tutorial" sits in the bar; Settings → Replay tutorial starts it again.
 
 ### 27.2 Part 2: Growing the lab
-After Part 1 is finished or skipped, with Settings → Guides on (the default):
+After Part 1 is finished or skipped, with Settings → Guides on (the default), and from week 4 (`GUIDES.firstWeek`), so a few weeks of plain play come first:
 - **Guides** start on the map, one at a time in this order, when a mechanic opens up, and pause the clock. Each has a "Skip guide" button and a step count; a step that ends on reading shows "Got it".
 
   | Guide | Starts when | Steps |
