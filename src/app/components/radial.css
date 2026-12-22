@@ -45,15 +45,15 @@
 }
 
 /* ─── Donut ────────────────────────────────────────────────────────────── */
-/* A palette derived from the city inks (ART_DIRECTION §1.1), lifted toward
-   ivory so each reads on navy. */
+/* A palette derived from the city inks (ART_DIRECTION §1.1), a touch
+   lighter so the engraving lines show. */
 :root {
-  --donut-ochre: color-mix(in srgb, #8a6a2c 55%, var(--ivory));
-  --donut-green: color-mix(in srgb, #2e5e4e 50%, var(--ivory));
-  --donut-plum: color-mix(in srgb, #5b3b66 45%, var(--ivory));
-  --donut-coral: color-mix(in srgb, #a65a45 55%, var(--ivory));
-  --donut-blue: color-mix(in srgb, #2f5d8a 45%, var(--ivory));
-  --donut-teal: color-mix(in srgb, #2c6e7f 45%, var(--ivory));
+  --donut-ochre: color-mix(in srgb, #8a6a2c 82%, var(--vault));
+  --donut-green: color-mix(in srgb, #2e5e4e 82%, var(--vault));
+  --donut-plum: color-mix(in srgb, #5b3b66 82%, var(--vault));
+  --donut-coral: color-mix(in srgb, #a65a45 82%, var(--vault));
+  --donut-blue: color-mix(in srgb, #2f5d8a 82%, var(--vault));
+  --donut-teal: color-mix(in srgb, #2c6e7f 82%, var(--vault));
 }
 .inv-donut {
   display: flex;

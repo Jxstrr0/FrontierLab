@@ -49,7 +49,7 @@ export function DataCenterArt(p: {
   // The yard stands on the left, so the hero's toggle (bottom right) covers only pavement.
   const x0 = 62;
   const x1 = x0 + w;
-  const label = `A long, low data center hall${p.energySite ? ' at an energy site' : ''}${p.fitout ? ', fitting out' : ''}`;
+  const label = `A long, low data centre hall${p.energySite ? ' at an energy site' : ''}${p.fitout ? ', fitting out' : ''}`;
   return (
     <Vignette label={label} ink={p.ink} class="in-alive">
       <path d={`M0 ${G}h320`} class="art-line" />

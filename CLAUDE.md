@@ -1,6 +1,6 @@
 # CLAUDE.md — Build brief for Frontier Lab
 
-You are building **Frontier Lab**, a browser tycoon game where the player founds an AI lab and grows it into a global company. It is a conversion of our bank tycoon *Vault Street* (itself a faithful, system-for-system remake of the mobile tycoon *Coffee Inc 2*), reusing as much of its code as possible: the same original "Banknote Deco" art direction, the same core mechanics and the same feel. All names stay fictional: no real AI companies, models or people.
+You are building **Frontier Lab**, a browser tycoon game where the player founds an AI lab and grows it into a global company. It is a conversion of our bank tycoon *Vault Street* (itself a faithful, system-for-system remake of the mobile tycoon *Coffee Inc 2*), reusing as much of its code as possible: the same engraved art (since 22 December 2026 in its own "City ink" look, `docs/ART_DIRECTION.md`), the same core mechanics and the same feel. All names stay fictional: no real AI companies, models or people.
 
 **Conversion done (2026-10-27).** Stages C0–C8 turned the bank game into the AI-lab game, and the docs now describe it in AI terms. The record of the mapping is in `docs/archive/CONVERSION_PLAN.md`. Some code identifiers keep bank names (`branch`, `bankName`, `capitalRatio`); the docs give their AI meaning.
 
@@ -46,7 +46,7 @@ When docs disagree, DESIGN wins for intent, SIMULATION for numbers and formulas,
 - Plain CSS with custom-property tokens: one `tokens.css` plus co-located component CSS
 - Vitest for tests, ESLint + Prettier
 - lz-string for export/import save codes
-- @fontsource packages: `bodoni-moda`, `public-sans`
+- @fontsource packages: `bodoni-moda`, `hanken-grotesk`
 
 Don't add other runtime dependencies without a clear reason. Log every addition, and why, in PROGRESS.md.
 

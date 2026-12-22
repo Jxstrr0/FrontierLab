@@ -32,7 +32,7 @@
    call 2026-12-08). Frontier Lab's own vault blue, brass and ivory. */
 .msv {
   border: 1px solid var(--hairline);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   background: var(--vault-raised);
   overflow: hidden;
 }
@@ -54,7 +54,7 @@
   font-weight: 600;
   padding: 4px 10px;
   border: 1.5px solid currentColor;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 .msv-badge.is-ok {
   color: var(--jade-text);
@@ -106,7 +106,7 @@
 }
 .mfold {
   border: 1px solid var(--hairline);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   background: var(--vault-raised);
 }
 .mfold-head b {

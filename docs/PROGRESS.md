@@ -3,13 +3,22 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** audit fixes (v0.1.71.0, save schema 39). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
+**Current stage:** audit fixes (v0.1.72.0, save schema 39). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
 **Live URL:** https://frontierlab.longlight.games/
 **Determinism snapshot:** `19474cc0478135` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-22 — City ink (v0.1.72.0)
+The look half of the same pass. Kelbo picked "City ink" from three looks shown on the real game. No rule, balance number or save field changed.
+- **Look:** every menu is clean paper printed in the current city's ink (`tokens.css`, `cityInk.ts`), so the interface changes colour as you travel. ART_DIRECTION §1 has the tokens. A test holds every city's ink to 4.5:1.
+- **Start screen:** the engraved city fills it, with the name printed over its foot; checked from 320×568 to desktop and sideways.
+- **Icon and link preview:** new app icon (`scripts/icons.ts`); the page had no link-preview tags or picture, now it does (`public/og.jpg`, `scripts/shareImage.ts`).
+- **Font:** `@fontsource/hanken-grotesk` replaces `@fontsource/public-sans` (On the Record uses Public Sans; each game has its own).
+- **Words:** "data centre"; the last em-dashes in sentences are gone; the crash card names the right button.
+- **Small fixes found on the way:** paired cards on the HQ Finance floor line up, and "Build data centre" on an empty storefront looks like a button.
 
 ### 2026-12-22 — Play pass (v0.1.71.0)
 The owner asked for the same pass the other games got; this half is how it plays (the look is its own session). No rule, balance number or save field changed; the determinism snapshot is the same.

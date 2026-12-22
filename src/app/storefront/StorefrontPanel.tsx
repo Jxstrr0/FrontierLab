@@ -57,7 +57,7 @@ export function StorefrontPanel(p: { lotId: string }) {
         <div class="stack">
           {blocker && <p class="storefront-blocker small">{blocker}</p>}
           {dcBlocker && dcBlocker !== blocker && (
-            <p class="storefront-blocker small">Data center: {dcBlocker}</p>
+            <p class="storefront-blocker small">Data centre: {dcBlocker}</p>
           )}
           <button
             type="button"
@@ -70,11 +70,11 @@ export function StorefrontPanel(p: { lotId: string }) {
           </button>
           <button
             type="button"
-            class="btn btn-block"
+            class="btn btn-secondary btn-block"
             disabled={!!dcBlocker}
             onClick={() => openPanel({ type: 'buildDataCenter', lotId: lot.id })}
           >
-            Build data center
+            Build data centre
           </button>
         </div>
       }

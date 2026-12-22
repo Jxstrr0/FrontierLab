@@ -43,8 +43,8 @@ export const MILESTONES: MilestoneSpec[] = [
   },
   {
     id: 'first_data_center',
-    title: 'First data center',
-    goal: 'Build a data center and switch it on.',
+    title: 'First data centre',
+    goal: 'Build a data centre and switch it on.',
     line: '{bank} runs its own GPUs now.',
     news: false,
   },
@@ -78,9 +78,9 @@ export const MILESTONES: MilestoneSpec[] = [
   },
   {
     id: 'three_data_centers',
-    title: 'Three data centers',
-    goal: 'Run three data centers.',
-    line: '{bank} now runs three data centers.',
+    title: 'Three data centres',
+    goal: 'Run three data centres.',
+    line: '{bank} now runs three data centres.',
     news: true,
   },
   {

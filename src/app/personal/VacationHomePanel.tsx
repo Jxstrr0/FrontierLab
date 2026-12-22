@@ -42,13 +42,13 @@ export function VacationHomePanel(p: { siteId: string }) {
       subtitle={`${site.address} · ${CITIES[spec.cityId]?.name ?? ''}`}
       icon={<LayerMedallion id="vacationHomes" size={32} />}
       onClose={closePanel}
-      advisor={{ text: 'A place to get away from it all — bought with your own money.' }}
+      advisor={{ text: 'A place to get away from it all, bought with your own money.' }}
       hero={<VacationHomeArt rebuilt={(home?.rebuilds ?? 0) > 0} />}
     >
       <div class="stack">
         <Card>
           <p class="pw-blurb">{spec.blurb}</p>
-          <p class="muted small pw-personal">Personal purchase — not a rental property</p>
+          <p class="muted small pw-personal">A personal purchase, not a rental property</p>
         </Card>
         {home ? <Owned home={home} /> : <ForSale site={site} spec={spec} />}
       </div>

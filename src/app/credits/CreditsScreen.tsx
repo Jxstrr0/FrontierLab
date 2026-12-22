@@ -16,7 +16,7 @@ const LIBRARIES = [
 
 const TYPEFACES = [
   { name: 'Bodoni Moda', use: 'titles and headline numbers' },
-  { name: 'Public Sans', use: 'everything else' },
+  { name: 'Hanken Grotesk', use: 'everything else' },
 ];
 
 export function CreditsScreen(p: { inGame?: boolean }) {

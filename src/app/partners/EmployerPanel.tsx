@@ -39,7 +39,7 @@ export function EmployerPanel(p: { siteId: string }) {
       onClose={closePanel}
       advisor={{
         text: energy
-          ? `${count(e.employees)} people work here, on a site with power to spare for a data center.`
+          ? `${count(e.employees)} people work here, on a site with power to spare for a data centre.`
           : `${count(e.employees)} people work here. Their AI budget is on the Deal Desk.`,
       }}
       hero={<PartnerArt type={e.type} />}

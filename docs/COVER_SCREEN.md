@@ -4,6 +4,9 @@
 **From:** Kelbo (owner), via a design session on 26 Oct 2026
 **Status:** design approved (pitch 3 of 6). Build it.
 
+
+**Update, 22 December 2026 ("City ink"):** the city now fills the start screen behind the menu; the framed panel, microprint and dots in §3 are gone. ART_DIRECTION §2.2 and SCREENS §1 are current; the printing and data parts below still hold.
+
 ---
 
 ## 0. Paste this into the Claude Code session

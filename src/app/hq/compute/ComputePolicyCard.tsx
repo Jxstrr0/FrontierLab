@@ -15,7 +15,7 @@ export function ComputeBanner() {
     return (
       <div class="tr-banner" role="alert">
         <strong>Outage.</strong> Demand has outrun your GPUs for weeks, and customers are leaving
-        faster than usual. Reserve GPUs below or build a data center to end it.
+        faster than usual. Reserve GPUs below or build a data centre to end it.
       </div>
     );
   }

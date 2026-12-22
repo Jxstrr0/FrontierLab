@@ -14,7 +14,7 @@ export function EnergySiteCard(p: { siteId: string }) {
     <>
       <SectionTitle>Energy site</SectionTitle>
       <p class="muted small">
-        Power here costs half the city rate. Room for {DATA_CENTER.perEnergySite} data centers.
+        Power here costs half the city rate. Room for {DATA_CENTER.perEnergySite} data centres.
       </p>
       {here.map((dc) => (
         <Card onClick={() => openPanel({ type: 'dataCenter', dataCenterId: dc.id })}>
@@ -28,7 +28,7 @@ export function EnergySiteCard(p: { siteId: string }) {
         disabled={!!blocker}
         onClick={() => openPanel({ type: 'buildDataCenter', siteId: p.siteId })}
       >
-        Build data center
+        Build data centre
       </button>
     </>
   );

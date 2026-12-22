@@ -65,7 +65,7 @@ export const SIZE_WORD: Record<CitySize, string> = {
 
 export const CITY_FLAVOUR: Record<string, string> = {
   sas: 'A small prairie tech town with the cheapest rents on the map. Few rival labs, so a lean team gets noticed.',
-  cal: 'Oil-patch money turning to data centers, with cheap power, modest rents and room to find your feet.',
+  cal: 'Oil-patch money turning to data centres, with cheap power, modest rents and room to find your feet.',
   van: 'Harbour-view offices and a deep bench of ML graduates, but pricey corners and picky customers.',
   tor: 'A research hub with famous labs of its own: deep talent, and rivals watching every launch.',
   mtl: 'A bilingual research city with loyal neighbourhoods, a strong academic pipeline and moderate rents.',

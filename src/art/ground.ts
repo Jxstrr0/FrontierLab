@@ -165,7 +165,7 @@ function ring(e: Engraver, map: CityMap, r: Rect, cityName: string): void {
   // Name text runs left to right along each edge, centred between the rules.
   const mid = (d0 + d1) / 2;
   const unit = `${cityName.toUpperCase()} · `;
-  c.font = `600 ${GROUND.ringFontPx}px "Public Sans", system-ui, sans-serif`;
+  c.font = `600 ${GROUND.ringFontPx}px "Hanken Grotesk", system-ui, sans-serif`;
   c.textBaseline = 'middle';
   c.fillStyle = e.inks.inkA(GROUND.ringAlpha);
   const unitW = c.measureText(unit).width;

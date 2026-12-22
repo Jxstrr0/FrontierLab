@@ -8,6 +8,7 @@ import { lazy, whenIdle } from './lazy';
 import { loadPrefs } from './saves';
 import { applyDisplay } from './settings/display';
 import { peekGame, rev, screen } from './store';
+import { setCityInk } from './styles/cityInk';
 import { TitleScreen } from './title/TitleScreen';
 import './components';
 
@@ -38,7 +39,7 @@ export function App() {
 }
 
 /**
- * Keeps text size and reduced motion in step with the loaded game, or with the
+ * Keeps text size, reduced motion and the city's ink in step with the loaded game, or with the
  * saved preferences on the title screens. Renders nothing; its own component so
  * the game's per-day updates don't re-render the whole screen tree.
  */
@@ -49,6 +50,11 @@ function DisplaySync() {
     ...loadPrefs(),
   };
   useEffect(() => applyDisplay({ textScale, reducedMotion }), [textScale, reducedMotion]);
+  // The menus wear the ink of the city you're in (the title and New Game set their own).
+  const cityId = screen.value === 'game' ? peekGame()?.world.currentCityId : undefined;
+  useEffect(() => {
+    if (cityId) setCityInk(cityId);
+  }, [cityId]);
   return null;
 }
 

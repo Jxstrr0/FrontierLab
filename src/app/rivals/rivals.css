@@ -42,7 +42,7 @@
   gap: var(--space-2);
   padding: 6px 0;
   font-size: var(--text-14);
-  border-bottom: 1px solid rgb(184 145 61 / 12%);
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 12%, transparent);
 }
 .rv-sheet-head.rv-two,
 .rv-sheet-row.rv-two {

@@ -3,7 +3,7 @@
   margin: calc(var(--space-2) * -1) 0 0;
 }
 .office-depts .office-dept + .office-dept {
-  border-top: 1px solid rgb(184 145 61 / 15%);
+  border-top: 1px solid color-mix(in srgb, var(--brass) 15%, transparent);
 }
 .office-dept .toggle {
   padding: var(--space-2) 0;

@@ -161,7 +161,7 @@ function DataCenterList() {
   if (dcs.length === 0) return null;
   return (
     <div class="stack co-stack">
-      <SectionTitle>Data centers · {dcs.length}</SectionTitle>
+      <SectionTitle>Data centres · {dcs.length}</SectionTitle>
       {dcs.map((dc) => (
         <Card
           key={dc.id}

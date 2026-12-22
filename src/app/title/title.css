@@ -1,36 +1,31 @@
-/* Title screen, "Living skyline" (docs/COVER_SCREEN.md §3). Phone portrait first
-   (390×844): the skyline panel on top, then the wordmark, menu and footer.
-   Two columns from 900px; landscape phones stack only when very short. */
+/* Title screen, "Living skyline" printed in the city's ink (docs/COVER_SCREEN.md,
+   ART_DIRECTION §2.2). The engraved map fills the screen; on a phone it fades
+   into clean paper behind the name and menu. On wide and sideways
+   screens the menu is a sheet of paper down the left. */
 .title {
+  position: relative;
+  overflow: clip;
   min-height: 100%;
   display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-  padding: calc(var(--space-4) + var(--safe-top)) calc(var(--space-4) + var(--safe-right))
-    calc(var(--space-4) + var(--safe-bottom)) calc(var(--space-4) + var(--safe-left));
   background: var(--vault);
 }
 
+/* ---- The engraved city ---- */
 .title-cover {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 72%;
 }
-
-/* ---- Skyline panel ---- */
 .cover {
   position: relative;
-  height: clamp(300px, 50svh, 440px);
-  border-radius: var(--radius-card);
+  height: 100%;
   background: var(--paper);
   color: var(--cover-ink);
   overflow: hidden;
 }
-
-/* The art sits inside the inner rule; the band outside it is the paper mat. */
 .cover-window {
   position: absolute;
-  inset: 18px;
+  inset: 0;
   overflow: hidden;
 }
 
@@ -70,51 +65,6 @@
   }
 }
 
-/* Frame rules like the map's microprint border: 1px outer, a hairline inner. */
-.cover-mat {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.cover-mat::before,
-.cover-mat::after {
-  content: '';
-  position: absolute;
-  border: 1px solid var(--cover-ink);
-  border-radius: 2px;
-}
-.cover-mat::before {
-  inset: 6px;
-}
-.cover-mat::after {
-  inset: 17.5px;
-  border-width: 0.5px;
-  border-radius: 0;
-}
-
-.cover-micro {
-  position: absolute;
-  left: 7px;
-  right: 7px;
-  height: 11px;
-  overflow: hidden;
-  white-space: nowrap;
-  text-align: center;
-  font-family: var(--font-ui);
-  font-weight: 600;
-  font-size: 5.5px;
-  line-height: 11px;
-  letter-spacing: 1.3px;
-  text-transform: uppercase;
-  color: var(--cover-ink);
-}
-.cover-micro-top {
-  top: 7px;
-}
-.cover-micro-bottom {
-  bottom: 7px;
-}
-
 /* Reduced motion (system or in-game setting): the strip holds still, centred,
    and fades in quickly. */
 .reduced-motion .cover-strip {
@@ -132,89 +82,70 @@
   }
 }
 
-/* ---- Caption ---- */
+/* ---- Caption: a small paper tab in the map's corner ---- */
 .title-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  position: absolute;
+  top: calc(var(--safe-top) + var(--space-3));
+  left: calc(var(--safe-left) + var(--space-4));
+  margin: 0;
+  padding: 3px var(--space-2);
+  border: 1px solid var(--hairline);
+  background: var(--vault-raised);
+  color: var(--ivory);
   font-size: var(--text-12);
-  color: var(--ivory-dim);
-}
-.title-now {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.title-now-text {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.title-swatch {
-  flex: none;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px var(--hairline);
-}
-.title-dots {
-  display: inline-flex;
-  flex: none;
-  gap: 5px;
-}
-.title-dots span {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  border: 1px solid var(--brass);
-}
-.title-dots .on {
-  background: var(--brass);
 }
 
 /* ---- Words, menu, footer ---- */
 .title-side {
+  position: relative;
+  isolation: isolate;
   flex: 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-5);
+  justify-content: flex-end;
+  gap: var(--space-4);
+  /* Room for the map above the words, so a tall menu scrolls instead of covering it. */
+  padding: calc(var(--safe-top) + 96px) calc(var(--space-4) + var(--safe-right))
+    calc(var(--space-3) + var(--safe-bottom)) calc(var(--space-4) + var(--safe-left));
 }
 
+/* The map fades into paper just above the name, however tall the menu is. */
 .title-words {
-  text-align: center;
+  position: relative;
+}
+.title-words::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -90px -100vw -100vh;
+  background: linear-gradient(
+    transparent,
+    color-mix(in srgb, var(--vault) 80%, transparent) 110px,
+    var(--vault) 190px
+  );
 }
 
-/* The engraved logotype is the one place all caps are allowed (ART_DIRECTION §1.2). */
 .title-wordmark {
   margin: 0;
+  max-width: 5em;
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: 38px;
-  line-height: 1;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--ivory);
+  font-size: min(19.5vw, 92px);
+  line-height: 0.84;
+  letter-spacing: -0.01em;
+  color: var(--brass);
 }
 
 .title-tagline {
-  margin: var(--space-2) 0 0;
-  font-size: var(--text-14);
-  color: var(--ivory-dim);
+  margin: var(--space-3) 0 0;
+  color: var(--ivory);
 }
 
 .title-menu {
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-.title-main {
-  min-height: 48px;
 }
 .title-row {
   display: grid;
@@ -235,7 +166,7 @@
   border: 1px solid var(--hairline);
   border-left: 3px solid var(--brass);
   border-radius: var(--radius-card);
-  background: var(--vault-deep);
+  background: var(--vault-raised);
   font-size: var(--text-14);
   color: var(--ivory);
 }
@@ -248,7 +179,6 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  margin-top: auto;
   font-size: var(--text-12);
   color: var(--ivory-dim);
 }
@@ -265,82 +195,58 @@
   flex: none;
   min-height: var(--tap-min);
   padding: 0 var(--space-2);
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-pill);
+  border: 0;
   background: transparent;
   color: var(--brass-light);
   font: inherit;
   font-size: var(--text-12);
   font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
   cursor: pointer;
 }
 .title-update:active {
-  background: rgb(184 145 61 / 15%);
+  background: color-mix(in srgb, var(--brass) 15%, transparent);
 }
 .title-update:disabled {
   color: var(--ivory-dim);
   cursor: default;
 }
 
-/* Narrow phones: the wordmark steps down so it stays on one line (360 px wide included). */
-@media (max-width: 380px) {
-  .title-wordmark {
-    font-size: 32px;
-  }
-}
-
-/* Wide screens, and landscape phones that aren't too short: two columns. */
-@media (min-width: 900px), (orientation: landscape) and (min-height: 500px) {
-  .title {
-    flex-direction: row;
-    align-items: stretch;
-    justify-content: center;
-    gap: var(--space-6);
-  }
-  .title-cover {
-    width: min(60vw, 760px);
-  }
-  .cover {
-    flex: 1;
-    height: auto;
-    min-height: 300px;
-  }
-  .title-side {
-    flex: none;
-    width: min(100%, 360px);
-    justify-content: center;
-  }
-  .title-footer {
-    margin-top: var(--space-3);
-  }
-}
-
-/* Short landscape phones: stacked, the panel at 45% of the height. */
-@media (orientation: landscape) and (max-height: 499px) {
-  .cover {
-    height: 45svh;
-    min-height: 0;
-  }
-}
-
 /* ---- The shared start-screen layout (owner's call, 2026-12-08): one big button with a
    where-you-are line, this game's extras, then Saves · Settings · Help (same order and icons in
-   every Longlight game), icon over label, 56 px tall. ---- */
+   every Longlight game), one ruled strip, 56 px tall. ---- */
 .title-big {
-  display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
   gap: 2px;
-  min-height: 60px;
+  min-height: 64px;
+  padding: 0 var(--space-4);
+  /* A second rule round the main button, like the double rule on a banknote. */
+  outline: 1px solid var(--brass);
+  outline-offset: 3px;
+}
+.title-big:focus-visible {
+  outline-width: 3px;
+}
+.title-big span {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
 }
 .title-big small {
-  font-size: var(--text-12);
+  font-size: var(--text-14);
   font-weight: 500;
-  opacity: 0.85;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+.title-extras .btn {
+  background: var(--vault-raised);
+  border-color: var(--hairline);
 }
 .title-extras {
   grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
@@ -348,24 +254,30 @@
 .title-shared {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--vault-raised);
 }
 .title-sharedbtn {
   position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: 6px;
   min-height: 56px;
   padding: 6px 4px;
-  border: 1px solid var(--hairline);
-  border-radius: var(--radius-card);
+  border: 0;
   background: transparent;
   color: var(--ivory);
   font: inherit;
   font-size: var(--text-14);
   cursor: pointer;
+}
+.title-sharedbtn + .title-sharedbtn {
+  border-left: 1px solid var(--hairline);
+}
+.title-sharedbtn:active {
+  background: var(--vault-pressed);
 }
 .title-sharedbtn svg {
   width: 20px;
@@ -380,13 +292,13 @@
    this device (the Settings Saves badge's colours; the button's name says it in words). */
 .title-dot {
   position: absolute;
-  top: 7px;
-  right: calc(50% - 18px);
+  top: 8px;
+  right: 10px;
   width: 9px;
   height: 9px;
   border-radius: 50%;
   background: var(--oxblood-text);
-  box-shadow: 0 0 0 2px var(--vault-deep);
+  box-shadow: 0 0 0 2px var(--vault-raised);
 }
 .title-dot.is-ok {
   background: var(--jade-text);
@@ -398,7 +310,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background: rgba(0, 0, 0, 0.55);
+  background: rgb(20 28 26 / 55%);
 }
 .title-help {
   width: min(100%, 480px);
@@ -406,8 +318,8 @@
   overflow-y: auto;
   padding: var(--space-4) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom));
   border: 1px solid var(--hairline);
-  border-radius: var(--radius-card) var(--radius-card) 0 0;
-  background: var(--vault-deep);
+  border-top: 3px double var(--brass);
+  background: var(--vault);
   color: var(--ivory);
 }
 .title-help-head {
@@ -431,23 +343,65 @@
   font-size: var(--text-14);
 }
 
-/* Short portrait phones (an iPhone SE, 360×640): a shorter skyline and tighter gaps, so the
-   whole menu, Saves · Settings · Help included, fits without scrolling. */
+/* Short portrait phones (an iPhone SE, 360×640): tighter, so the whole menu fits. */
 @media (orientation: portrait) and (max-height: 700px) {
-  .title {
-    gap: var(--space-3);
-  }
-  .cover {
-    height: 32svh;
-    min-height: 0;
-  }
   .title-side {
     gap: var(--space-3);
+    padding-top: calc(var(--safe-top) + 48px);
   }
-  .title-menu {
-    gap: 8px;
+  .title-wordmark {
+    font-size: min(17vw, 64px);
   }
-  .title-extras .btn {
+  .title-tagline {
+    margin-top: var(--space-2);
+  }
+}
+
+/* Wide screens and sideways phones: the city everywhere, the menu a sheet on the left. */
+@media (min-width: 900px), (orientation: landscape) {
+  .title-cover {
+    left: min(46vw, 440px);
+    height: auto;
+    bottom: 0;
+  }
+  .title-words::before {
+    display: none;
+  }
+  .title-side {
+    flex: none;
+    width: min(46vw, 440px);
+    justify-content: center;
+    padding: calc(var(--safe-top) + var(--space-5)) var(--space-6)
+      calc(var(--safe-bottom) + var(--space-4)) calc(var(--space-6) + var(--safe-left));
+    border-right: 3px double var(--brass);
+  }
+  .title-caption {
+    left: var(--space-4);
+  }
+  .title-wordmark {
+    font-size: min(9vw, 86px);
+  }
+}
+@media (orientation: landscape) and (max-height: 499px) {
+  .title-side {
+    gap: var(--space-2);
+    padding: calc(var(--safe-top) + var(--space-2)) var(--space-4)
+      calc(var(--safe-bottom) + var(--space-1)) calc(var(--space-4) + var(--safe-left));
+  }
+  .title-wordmark {
+    max-width: none;
+    font-size: min(5.6vw, 44px);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .title-tagline {
+    margin-top: 0;
+    font-size: var(--text-14);
+  }
+  .title-big {
+    min-height: 56px;
+  }
+  .title-sharedbtn {
     min-height: 44px;
   }
 }

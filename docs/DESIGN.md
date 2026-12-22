@@ -797,3 +797,5 @@ Add one dated line per decision. Never delete entries; supersede them.
 - 2026-12-22: **Big moments get a stamped card** (SCREENS §21c), one a week at most, with a held beat. Looks and sound only: the rules, balance and saves never read it.
 - 2026-12-22: **Sound starts on for a new lab** unless this phone has switched it off. Saved games keep their setting.
 - 2026-12-22: **Weekly results go monthly after the first quarter**, not the first year: 52 popups in a row broke up the first hour.
+- 2026-12-22 (Kelbo's pick of three looks): **"City ink".** The menus are clean paper printed in the current city's ink, replacing navy and brass (too close to On the Record). Looks and words only. Hanken Grotesk replaces Public Sans, which On the Record also uses.
+- 2026-12-22: **Canadian spelling:** "data centre" everywhere players read it. A data centre built before this keeps the name in its save.

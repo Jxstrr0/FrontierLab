@@ -10,7 +10,7 @@
 }
 .coin-empty {
   fill: none;
-  stroke: rgb(184 145 61 / 35%);
+  stroke: color-mix(in srgb, var(--brass) 35%, transparent);
   stroke-width: 1.2;
 }
 .coin-full {
@@ -58,7 +58,7 @@
 .statbar-track {
   height: 6px;
   border-radius: 3px;
-  background: var(--vault-deep);
+  background: var(--track);
   overflow: hidden;
 }
 .statbar-fill {
@@ -78,15 +78,11 @@
   align-items: center;
   gap: var(--space-1);
 }
-/* RingGauge (ART_DIRECTION §5): a 6 px brass ring on a 6 px raised track; on a
-   raised card the track drops to vault-deep so it still shows. */
+/* RingGauge (ART_DIRECTION §5): a 6 px ink ring on a 6 px pale track. */
 .ring-track {
   fill: none;
-  stroke: var(--vault-raised);
+  stroke: var(--track);
   stroke-width: 6;
-}
-.card .ring-track {
-  stroke: var(--vault-deep);
 }
 .ring-fill {
   fill: none;

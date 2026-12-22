@@ -31,7 +31,7 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3) 0;
-  border-bottom: 1px solid rgb(184 145 61 / 15%);
+  border-bottom: 1px solid color-mix(in srgb, var(--brass) 15%, transparent);
 }
 .pf-model-item-text {
   flex: 1;
@@ -52,7 +52,7 @@
 }
 .pf-open-confirm {
   padding: var(--space-3);
-  border: 1px solid rgb(184 145 61 / 35%);
+  border: 1px solid color-mix(in srgb, var(--brass) 35%, transparent);
   border-radius: var(--radius-card);
   display: grid;
   gap: var(--space-3);
@@ -105,13 +105,13 @@
 .pf-range::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: var(--radius-pill);
-  background: var(--vault-deep);
+  background: var(--track);
   border: 1px solid var(--hairline);
 }
 .pf-range::-moz-range-track {
   height: 6px;
   border-radius: var(--radius-pill);
-  background: var(--vault-deep);
+  background: var(--track);
   border: 1px solid var(--hairline);
 }
 .pf-range::-webkit-slider-thumb {
@@ -242,7 +242,7 @@
 .pf-odds-track {
   height: 8px;
   border-radius: var(--radius-pill);
-  background: var(--vault-deep);
+  background: var(--track);
   border: 1px solid var(--hairline);
   overflow: hidden;
 }
@@ -284,7 +284,7 @@
   height: 10px;
   border: 1px solid var(--hairline);
   border-radius: var(--radius-pill);
-  background: var(--vault-deep);
+  background: var(--track);
   overflow: hidden;
 }
 .pf-progress-fill {

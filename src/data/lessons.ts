@@ -75,9 +75,9 @@ const OPEN_MENU = 'Open the menu, top right.';
 const SAFETY_FIXES =
   'The regulator weighs our Safety & Alignment team against the risk our model carries. Below Adequate it slows our sign-ups, and long in Critical it orders a pause. These are the ways back up. Close this when you’ve read them.';
 const COMPUTE_FLOOR =
-  'Demand has outgrown our compute. Clouds only sell so much at spot: past that we pay an emergency premium, then new customers wait and outages follow. Reserve GPUs in the GPU market below, or build a data center. Close HQ when you’re ready.';
+  'Demand has outgrown our compute. Clouds only sell so much at spot: past that we pay an emergency premium, then new customers wait and outages follow. Reserve GPUs in the GPU market below, or build a data centre. Close HQ when you’re ready.';
 const COMPUTE_NO_FLOOR =
-  'Demand has outgrown our compute. Clouds only sell so much at spot: past that we pay an emergency premium, then new customers wait and outages follow. For a lasting fix, add a Compute floor at HQ to reserve GPUs, or build a data center on a storefront. Close this when you’ve read it.';
+  'Demand has outgrown our compute. Clouds only sell so much at spot: past that we pay an emergency premium, then new customers wait and outages follow. For a lasting fix, add a Compute floor at HQ to reserve GPUs, or build a data centre on a storefront. Close this when you’ve read it.';
 const TRAINING_HERE =
   'Training starts from the model we use now and lifts every measure, most of all the focus you pick. A longer run, a bigger budget and a skilled research team make a great result likelier. Start a run, or close HQ to wait.';
 const IPO_HERE =
@@ -417,7 +417,7 @@ export const PLACE_TIPS: Record<string, TipText> = {
     line: 'A local business and its AI budget. Ones without a vendor ask our sales office for proposals on the Deal Desk; ones with a rival come up at the quarter’s renewal season.',
   },
   dataCenter: {
-    title: 'Data center',
+    title: 'Data centre',
     line: 'Our own GPUs: they serve customers before anything bought at spot, and cost less. Cheap power at an energy site keeps the bill down, and a power deal fixes the price for years.',
   },
   university: {

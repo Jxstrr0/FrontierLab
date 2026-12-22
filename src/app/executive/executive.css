@@ -131,7 +131,7 @@ button.exec-seat:active {
 .exec-vest {
   height: 6px;
   border-radius: 3px;
-  background: var(--vault-deep);
+  background: var(--track);
   overflow: hidden;
 }
 .exec-vest-fill {
@@ -177,7 +177,7 @@ button.exec-seat:active {
   margin: var(--space-2) 0 0;
   padding: var(--space-2) var(--space-3);
   border-left: 3px solid var(--oxblood);
-  background: rgb(15 24 40 / 40%);
+  background: var(--vault-band);
   color: var(--ivory);
 }
 .exec-tally {
@@ -196,7 +196,7 @@ button.exec-seat:active {
   height: 14px;
   border-radius: 7px;
   overflow: hidden;
-  background: var(--vault-deep);
+  background: var(--track);
 }
 .exec-tally-for {
   background: var(--jade);

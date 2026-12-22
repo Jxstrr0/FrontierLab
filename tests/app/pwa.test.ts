@@ -18,15 +18,15 @@ describe('precacheList', () => {
       'manifest.webmanifest',
       'assets/index-abc.js',
       'assets/index-abc.js.map',
-      'assets/public-sans-latin-400-normal-x.woff2',
-      'assets/public-sans-latin-400-normal-y.woff',
+      'assets/hanken-grotesk-latin-400-normal-x.woff2',
+      'assets/hanken-grotesk-latin-400-normal-y.woff',
       'icons/icon-512.png',
       'icons/icon-maskable-512.png',
       'icons/apple-touch-icon.png',
     ]);
     expect(list).toEqual([
+      './assets/hanken-grotesk-latin-400-normal-x.woff2',
       './assets/index-abc.js',
-      './assets/public-sans-latin-400-normal-x.woff2',
       './icons/apple-touch-icon.png',
       './index.html',
       './manifest.webmanifest',

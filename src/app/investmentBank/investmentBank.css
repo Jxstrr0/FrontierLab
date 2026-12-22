@@ -142,13 +142,13 @@
 .ib-range::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: var(--radius-pill);
-  background: var(--vault-deep);
+  background: var(--track);
   border: 1px solid var(--hairline);
 }
 .ib-range::-moz-range-track {
   height: 6px;
   border-radius: var(--radius-pill);
-  background: var(--vault-deep);
+  background: var(--track);
   border: 1px solid var(--hairline);
 }
 .ib-range::-webkit-slider-thumb {

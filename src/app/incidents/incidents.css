@@ -55,7 +55,7 @@
   content: '';
   position: absolute;
   inset: 3px;
-  border: 1px solid rgb(184 145 61 / 22%);
+  border: 1px solid color-mix(in srgb, var(--brass) 22%, transparent);
   border-radius: 4px;
   pointer-events: none;
 }
@@ -104,7 +104,7 @@
   cursor: pointer;
 }
 .inc-option:active:not(:disabled) {
-  background: rgb(184 145 61 / 15%);
+  background: color-mix(in srgb, var(--brass) 15%, transparent);
 }
 .inc-option:disabled {
   border-color: var(--hairline);

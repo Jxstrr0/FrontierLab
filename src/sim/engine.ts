@@ -102,7 +102,7 @@ export function weeklyTick(state: GameState): void {
   updateRivalPrices(state); // 3 (before references so m(p) is this week's)
   updateMarketRefs(state); // 2
   runRivals(state); // 3 (books, financials, expansion, price wars)
-  runDataCenters(state); // 4 (data centers, C2c: before the offices they lift)
+  runDataCenters(state); // 4 (data centres, C2c: before the offices they lift)
   runTenders(state); // 4 (public tenders, §11.7: awards, ends, cancellations)
   const deals = dealIndex(state);
   for (const branch of Object.values(state.branches)) {

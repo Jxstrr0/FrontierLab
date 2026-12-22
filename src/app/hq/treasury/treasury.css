@@ -112,13 +112,13 @@
 .amount-slider-body input[type='range']::-webkit-slider-runnable-track {
   height: 6px;
   border-radius: var(--radius-pill);
-  background: var(--vault-deep);
+  background: var(--track);
   border: 1px solid var(--hairline);
 }
 .amount-slider-body input[type='range']::-moz-range-track {
   height: 6px;
   border-radius: var(--radius-pill);
-  background: var(--vault-deep);
+  background: var(--track);
   border: 1px solid var(--hairline);
 }
 .amount-slider-body input[type='range']::-webkit-slider-thumb {

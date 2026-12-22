@@ -1,8 +1,8 @@
-# Art Direction — "Banknote Deco"
+# Art Direction: "City ink"
 
-**One idea:** the world is engraved like currency, and the interface is a quiet deco vault.
+**One idea:** the world is engraved like currency, and the menus are part of the same printed note.
 
-Spend the boldness on the map and the illustrations, the way a banknote's engraving is the memorable part. Keep the UI disciplined around it. Nothing in this look borrows from the original game's palette, iconography or panel styling.
+Kelbo picked this look on 22 December 2026 (it replaces "Banknote Deco", navy panels with brass). The interface is clean security paper, printed in the ink of the city you're in: green in New York, rose in Paris, ochre in Saskatoon. When you fly somewhere, the menus change ink with the map. Nothing in this look borrows from the original game's palette, iconography or panel styling.
 
 ---
 
@@ -10,25 +10,26 @@ Spend the boldness on the map and the illustrations, the way a banknote's engrav
 
 ### 1.1 Colour
 
-**UI:**
+Every UI colour is a token in `src/app/styles/tokens.css`. The names are older than the look: `--vault…` are the papers, `--ivory…` the words on them, `--brass…` the city's ink.
 
-| Token | Hex | Use |
+| Token | Value | Use |
 |---|---|---|
-| `--vault` | #131D33 | App background, panel base (a deeper ink-navy since C8c) |
-| `--vault-deep` | #0A1222 | Headers, tab bar, modal scrim base |
-| `--vault-raised` | #1C2943 | Cards on navy |
-| `--vault-band` | #182540 | The advisor bar's band |
-| `--vault-pressed` | #263655 | A card or row being pressed |
-| `--ivory` | #ECE8DA | Primary text on navy; newspaper paper |
-| `--ivory-dim` | #B3B5AE | Secondary text |
-| `--brass` | #B8913D | Accent: buttons, coins, active tab, focus ring |
-| `--brass-light` | #D9BE7A | Hover/pressed, highlights, chart income bars |
-| `--jade` | #3E8A73 | Positive deltas, healthy states |
-| `--oxblood` | #9E3D3D | Negative deltas, warnings, counterfeit stamp |
-| `--jade-text` / `--oxblood-text` | #6CC3A6 / #E07A7A | Jade and oxblood as text on navy |
-| `--signal` | #3AAFBF | The AI accent (C8c): live compute only, as a fill or line (rack and status lights, glowing screens, info badges). Small and sparing; brass stays the lead |
-| `--signal-text` | #6FD0DB | The signal as text on navy |
-| `--paper` | #DFE7E7 | Map paper (pale blue-grey security paper, cooler since C8c) |
+| `--city-ink` | set by `src/app/styles/cityInk.ts` | The current city's ink (table below); everything marked "ink" derives from it |
+| `--vault` | #F1F4EF | Page and panel paper |
+| `--vault-deep` | #FAFBF8 | Headers, tab bars, HUD, fields; words on an ink button |
+| `--vault-raised` | #FCFDFB | Cards |
+| `--vault-band` / `--vault-pressed` | 10% / 16% ink on paper | The advisor bar; something being pressed |
+| `--track` | 18% ink on paper | The empty part of a bar, ring or slider |
+| `--ivory` / `--ivory-dim` | #1B2422 / #52605B | Main and secondary words |
+| `--brass`, `--brass-light` | 76% ink with near-black | Buttons, picks, links, rules, chart lines |
+| `--hairline` | 45% ink | Fine rules |
+| `--jade-text` / `--oxblood-text` / `--amber` | #1C6549 / #A3252C / #8A5200 | Good, bad and watch, always with a word or sign too |
+| `--signal` / `--signal-text` | #3AAFBF / #17636F | Live compute only |
+| `--paper` | #DFE7E7 | Map paper |
+
+Words and buttons in the ink reach at least 4.5:1 on their paper in every city (`tests/app/cityInk.test.ts`): a new city's ink must pass it.
+
+**Drawn things keep fixed colours:** building scenes, portraits, medallions, map pins and the dark departures board re-declare their own paper, gold and dark ink at the foot of `tokens.css`, so they look the same in every city. The newspaper is on newsprint.
 
 **City inks.** Each city's map is printed in its own ink, like a banknote denomination. Use the ink for linework, with 3 hatch densities derived from it.
 
@@ -60,18 +61,18 @@ Spend the boldness on the map and the illustrations, the way a banknote's engrav
 
 The brand ink is the sixth wash: awning stripes, the tympanum of the Classic Columns pediment, the canopy of the Modern Glass front and the spandrels and crown of the Deco tower take it, so your colour shows on the building itself and not only on the flag and the door.
 
-**Contrast:** text on `--vault` must reach WCAG AA. Measured on #131D33: `--ivory` 13.7:1, `--ivory-dim` 8.1:1, `--brass` 5.7:1, `--jade-text` 8.0:1, `--oxblood-text` 5.8:1, `--signal-text` 9.4:1; brass on `--vault-raised` 4.9:1 and `--vault-deep` on a brass button 6.4:1. `--ivory-dim` is for ≥ 14 px text only. UI CSS takes every colour from these tokens; no hex values in component styles.
+**Contrast:** all text reaches WCAG AA (4.5:1). UI CSS takes every colour from these tokens; no hex values in component styles.
 
 ### 1.2 Type
 - **Display:** Bodoni Moda (@fontsource/bodoni-moda), weights 500/700/900. Used for panel titles, big hero numbers (≥ 28 px), the Ledger masthead and headlines, and the title logo. It uses lining figures.
-- **UI:** Public Sans (@fontsource/public-sans), weights 400/500/600/700. Used for everything else. Numbers use `font-variant-numeric: tabular-nums`.
+- **UI:** Hanken Grotesk (@fontsource/hanken-grotesk), weights 400/500/600/700. Used for everything else. Numbers use `font-variant-numeric: tabular-nums`.
 - **Scale (px):** 12 · 14 · 16 · 20 · 24 · 32 · 44. Body 16 / 1.45.
-- **Case:** sentence case everywhere, with no all-caps labels. The only exceptions are tickers (SLVS) and the engraved logotype.
+- **Case:** sentence case everywhere, with no all-caps labels. The only exception is tickers (SLVS). The name is set as "Frontier Lab" in Bodoni Moda 900, tight, in the city's ink.
 
 ### 1.3 Shape, line and depth
-- **Cards:** "certificate" style — a 1 px `--brass` hairline at 40% opacity, an inner second hairline 3 px inside, and small SVG corner rosettes. Radius 6 px.
-- **Pills and buttons:** radius 999. The primary button is a brass fill with `--vault-deep` text; the secondary is a brass outline.
-- **Depth:** no drop shadows. Use the double rule, a paper-grain overlay (2% noise) on ivory surfaces, and a 1 px top highlight on raised cards.
+- **Cards:** "certificate" style: a hairline in the ink and a second one 3 px inside. Corners 3 px.
+- **Buttons, tabs and badges:** 4 px corners, no pills. The primary button is solid ink with paper words; the secondary is an ink outline. One primary button per screen; the start screen's has a second rule round it.
+- **Depth:** no drop shadows on panels or cards. Sheets have a double rule along the top.
 - **Dividers:** a thin brass rule with a centered diamond ◆ on section breaks only.
 
 ### 1.4 Motion
@@ -147,9 +148,9 @@ Every city has its own look (`src/data/cityLooks.ts`), so no two maps read alike
 The title screen leads with the map, the game's boldest art ("Living skyline", docs/COVER_SCREEN.md, SCREENS §1):
 
 - **What it shows:** a strip of a real city printed by the map renderer, untouched: its ink, tint underprint, water, vernacular and signature landmark. A returning player sees the city they're in with their own roof flags (the usual `LotOccupant` flags, no new art); a new player sees a different city each launch.
-- **Framing:** the panel is flat map paper on navy with no shadow or gradient, a 1 px outer rule and a hairline inner rule in the city ink, and the city name as all-caps microprint between them (the microprint and the logotype are the only all-caps text on the screen).
+- **Framing:** the map fills the screen and fades into paper just above the name, which is printed in the same ink. A small paper tab names the city and its ink. On wide and sideways screens the menu is a sheet of paper down the left with a double rule.
 - **Motion:** a slow sideways drift of the printed strip (CSS only, nothing redraws). It's ambient motion, not a second signature moment; the Ledger press keeps that title. Reduced motion holds the strip still.
-- **Before it prints:** paper, the rules and a faint guilloche in the city ink, then a 400 ms crossfade to the city.
+- **Before it prints:** paper and a faint guilloche in the city ink, then a 400 ms crossfade to the city.
 
 ### 2.3 City life
 
@@ -233,7 +234,7 @@ The engraving is still art, so the map gets a little life on top of it and a few
   - The pentagon grid is drawn as 4 concentric guilloche wave-rings, not straight polygons.
   - The data polygon is filled with brass at 25% and stroked in brass at 1.5 px.
   - Vertex dots are 3 px.
-  - Labels are Public Sans 12 px, outside the shape.
+  - Labels are Hanken Grotesk 12 px, outside the shape.
 - **CoinRating:** five 18 px brass coins with a tiny star emboss. Partial fill uses a clip-path. Empty coins are a brass outline at 35% opacity.
 - **Bars:** revenue in ivory, income in brass. Rounded tops of 2 px. Show values on tap.
 - **RingGauge:** a 6 px brass ring on a 6 px `--vault-raised` track, with the % in Bodoni 20 px in the center.
@@ -247,11 +248,11 @@ The engraving is still art, so the map gets a little life on top of it and a few
 - **Articles:**
   - two columns separated by a hairline
   - a small single-ink vignette icon per article type (bank façade, dome for central banks, chart line, gavel, trophy…)
-  - headlines in Bodoni 20 px; body in Public Sans 14 px on ivory with dark ink text #22252B
+  - headlines in Bodoni 20 px; body in Hanken Grotesk 14 px on ivory with dark ink text #22252B
 
 ## 7. Icons
 
-- **Style:** custom set on a 24 px grid, 1.5 px stroke, rounded caps and joins. Drawn in brass on navy and ink on ivory, and ivory on the type inks in map pins (§2).
+- **Style:** custom set on a 24 px grid, 1.5 px stroke, rounded caps and joins. Drawn in the city's ink on paper, and ivory on the type inks in map pins (§2).
 - **Distinct at a glance:** no two glyphs share a silhouette at 20 px (data vendor = database cylinder, rival lab = shopfront with a beacon mast, lobbying firm = podium with microphone, convention = lanyard badge, vacation home = palm on an island).
 - **AI re-skin (C8c), ids kept:** `branch` is a shopfront with a scalloped awning (sales office), `bureau` a database (data vendor), `bank` a rival lab with a beacon mast, `vault` a lockable rack cabinet, `atm` a kiosk with a chat screen, `teller` a counter with a person. New: `gpu` (a chip with pins; the Compute floor tab) and `model` (a radar rosette; the Products floor tab).
 - **Starter list:** gpu, model, branch, office, real estate, bureau, bank, investment bank, agency, convention, lobby, stadium, car, gavel, university, employer, airport, plane, coin, vault, ATM, teller, chart, shield, warning, person, people, settings, save, menu, layers, close, pause, play, fast, trade, handshake, key, leaf.

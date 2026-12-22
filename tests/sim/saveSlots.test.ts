@@ -63,7 +63,7 @@ describe('save slots', () => {
   it('asks the player to export when storage is full', async () => {
     vi.stubGlobal('window', { localStorage: fakeStorage(10) });
     expect(await saveToSlot('3', runScript(5))).toBe(STORAGE_FULL);
-    expect(STORAGE_FULL).toMatch(/^Storage full — export your save/);
+    expect(STORAGE_FULL).toMatch(/^Storage full\. Export your save/);
   });
 });
 

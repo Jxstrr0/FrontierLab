@@ -45,7 +45,7 @@
   flex: 1;
   height: 4px;
   border-radius: 2px;
-  background: var(--vault-raised);
+  background: var(--track);
 }
 .steps-dot.is-done {
   background: var(--brass);
@@ -142,7 +142,7 @@
 }
 .ink.is-active {
   border-color: var(--brass);
-  background: rgb(184 145 61 / 12%);
+  background: color-mix(in srgb, var(--brass) 12%, transparent);
 }
 .ink.is-active .ink-name {
   color: var(--ivory);
@@ -177,7 +177,7 @@
   min-height: 44px;
   padding: 0 var(--space-3);
   border: 1px solid var(--hairline);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--ivory-dim);
   font: 600 var(--text-14) / 1 var(--font-ui);
@@ -185,7 +185,7 @@
 }
 .style-chip.is-active {
   border-color: var(--brass);
-  background: rgb(184 145 61 / 12%);
+  background: color-mix(in srgb, var(--brass) 12%, transparent);
   color: var(--ivory);
 }
 

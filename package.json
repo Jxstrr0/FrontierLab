@@ -2,7 +2,7 @@
   "name": "frontier-lab",
   "private": true,
   "version": "0.1.62",
-  "gameVersion": "0.1.71.0",
+  "gameVersion": "0.1.72.0",
   "description": "An AI-lab tycoon for the browser, by Longlight Interactive.",
   "type": "module",
   "engines": {
@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@fontsource/bodoni-moda": "^5.3.0",
-    "@fontsource/public-sans": "^5.3.0",
+    "@fontsource/hanken-grotesk": "^5.3.1",
     "@preact/signals": "^2.11.4",
     "lz-string": "^1.5.0",
     "preact": "^10.29.8"

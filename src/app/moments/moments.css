@@ -35,7 +35,7 @@
   background: var(--paper);
   color: var(--ledger-ink);
   text-align: center;
-  box-shadow: 0 10px 34px rgb(0 0 0 / 40%);
+  box-shadow: 0 8px 24px rgb(20 28 26 / 28%);
   animation: moment-in 220ms var(--ease-out);
 }
 .moment-stamp {

@@ -41,7 +41,7 @@ const systemReducedMotion = () =>
  */
 const counterZoom = (scale: number) => (scale === 1 ? undefined : { zoom: String(1 / scale) });
 
-/** The microprint ring is drawn with Public Sans; repaint once web fonts have loaded. */
+/** The microprint ring is drawn with Hanken Grotesk; repaint once web fonts have loaded. */
 const fontsLoaded = () => typeof document === 'undefined' || document.fonts?.status === 'loaded';
 
 export function MapView() {
