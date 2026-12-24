@@ -1,0 +1,120 @@
+// The race baseline (docs/RACE_HANDOFF.md, R0 and R4): one scripted player over
+// many seeds, boiled down to the medians the race targets are written against.
+//   npm run baseline -- idle 1-20 15
+//   npm run baseline -- idle,turtle,steady,aggressive,stress 1-20 15
+// Prints a year-by-year median table in markdown and a summary line per strategy.
+import { companyArr } from '../src/sim/arr';
+import { balanceSheet } from '../src/sim/balanceSheet';
+import { advanceWeeks } from '../src/sim/engine';
+import { newGame } from '../src/sim/newGame';
+import { bestRivalModel } from '../src/sim/rivalModels';
+import { activeModel, modelQuality } from '../src/sim/underwriting';
+import { STRATEGIES } from './strategies';
+
+interface Year {
+  arr: number;
+  equity: number;
+  cash: number;
+  quality: number;
+  rival: number;
+  safety: number;
+  incidents: number;
+}
+
+interface Run {
+  years: Year[];
+  /** Year the run went under, or undefined. */
+  failed?: number;
+  peakYear: number;
+  /** Share of ARR lost between the peak and the end of the run. */
+  fall: number;
+  /** Year-ends spent with the best model of any lab. */
+  yearsLeading: number;
+}
+
+function play(name: string, seed: number, years: number): Run {
+  const strategy = STRATEGIES[name];
+  if (!strategy) throw new Error(`Unknown strategy ${name}`);
+  const state = newGame({ seed, cityId: 'cal', difficulty: 'normal' });
+  strategy.setup(state);
+  const out: Year[] = [];
+  let failed: number | undefined;
+  const seen = new Set<string>();
+  let incidents = 0;
+  for (let w = 1; w <= years * 52; w++) {
+    advanceWeeks(state, 1);
+    for (const i of state.incidents.active) {
+      if (seen.has(i.id)) continue;
+      seen.add(i.id);
+      incidents += 1;
+    }
+    strategy.weekly(state);
+    if (state.flags.gameOver && failed === undefined) failed = Math.ceil(w / 52);
+    if (w % 52 !== 0) continue;
+    out.push({
+      arr: failed ? 0 : companyArr(state),
+      equity: balanceSheet(state).equity,
+      cash: state.company.cash,
+      quality: modelQuality(activeModel(state)),
+      rival: bestRivalModel(state),
+      safety: state.company.safetyRatio,
+      incidents,
+    });
+    incidents = 0;
+  }
+  const arr = out.map((y) => y.arr);
+  const peak = Math.max(...arr);
+  return {
+    years: out,
+    failed,
+    peakYear: arr.indexOf(peak) + 1,
+    fall: peak > 0 ? 1 - arr.at(-1)! / peak : 0,
+    yearsLeading: out.filter((y) => y.quality >= y.rival).length,
+  };
+}
+
+const median = (xs: number[]) => {
+  const s = [...xs].sort((a, b) => a - b);
+  const mid = s.length >> 1;
+  return s.length % 2 ? s[mid]! : (s[mid - 1]! + s[mid]!) / 2;
+};
+const M = (x: number) => `$${(x / 1e6).toFixed(1)}M`;
+const P = (x: number) => `${(x * 100).toFixed(0)}%`;
+
+function report(name: string, runs: Run[], years: number): string {
+  const lines = [`#### ${name}`, ''];
+  lines.push('| Year | ARR | Equity | Cash | Model | Best rival | Safety | Incidents |');
+  lines.push('| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |');
+  for (let y = 0; y < years; y++) {
+    const at = (f: (r: Year) => number) => median(runs.map((r) => f(r.years[y]!)));
+    const cells = [
+      M(at((r) => r.arr)),
+      M(at((r) => r.equity)),
+      M(at((r) => r.cash)),
+      at((r) => r.quality).toFixed(1),
+      at((r) => r.rival).toFixed(1),
+      P(at((r) => r.safety)),
+      at((r) => r.incidents).toFixed(1),
+    ];
+    lines.push(`| ${y + 1} | ${cells.join(' | ')} |`);
+  }
+  const failed = runs.filter((r) => r.failed !== undefined);
+  const when = failed.length ? ` (median year ${median(failed.map((r) => r.failed!))})` : '';
+  const peak = median(runs.map((r) => r.peakYear));
+  const fall = P(median(runs.map((r) => r.fall)));
+  const led = median(runs.map((r) => r.yearsLeading));
+  lines.push(
+    '',
+    `Bankrupt: ${failed.length} of ${runs.length}${when}. ARR peaks in year ${peak} and ends ${fall} below the peak. Year-ends with the best model: ${led} of ${years}.`,
+    '',
+  );
+  return lines.join('\n');
+}
+
+const [names = 'steady', seeds = '1-20', span = '15'] = process.argv.slice(2);
+const [from = 1, to = from] = seeds.split('-').map(Number);
+for (const name of names.split(',')) {
+  const runs: Run[] = [];
+  for (let seed = from; seed <= to; seed++) runs.push(play(name, seed, Number(span)));
+  console.log(report(name, runs, Number(span)));
+}
