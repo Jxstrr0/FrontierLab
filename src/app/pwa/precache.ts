@@ -12,8 +12,9 @@ export interface BuiltFile {
 // Not precached: the worker itself, source maps, the .woff font fallbacks
 // (every browser with service workers uses the .woff2 files), and the large
 // install icons, which the OS fetches once when the game is added to a home screen, and
-// the link-preview picture, which only other apps fetch.
-const SKIP = [/^sw\.js$/, /\.map$/, /\.woff$/, /^icons\/icon-.*\.png$/, /^og\.jpg$/];
+// the link-preview picture, which only other apps fetch, and the newsreader's clips,
+// which are kept the first time each is heard.
+const SKIP = [/^sw\.js$/, /\.map$/, /\.woff$/, /^icons\/icon-.*\.png$/, /^og\.jpg$/, /^voice\//];
 
 /** The dist/ files to download on install, as URLs relative to the worker. */
 export function precacheList(paths: string[]): string[] {

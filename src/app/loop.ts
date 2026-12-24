@@ -48,9 +48,12 @@ import { AUCTION_BAD_EVENTS, AUCTION_EVENT_TEXT } from './auction/auctionToasts'
 
 import { pickMoment, type WeekNews } from './moments/pick';
 import { showMoment } from './moments/moments';
+import { readNews } from './sound/newsreader';
 
 /** The first quarter ends within this many weeks; then the weekly sheet goes monthly. */
 const WEEKLY_SHEET_WEEKS = 14;
+/** The newsreader waits for the stamp and its bell. */
+const NEWS_AFTER_STAMP_S = 0.9;
 const FRAME_MS = 50;
 /** A frame longer than this (a stall, a throttled background tab) counts as this much. */
 const MAX_FRAME_MS = 250;
@@ -546,6 +549,7 @@ function announceEvents(s: GameState): boolean {
   const big = pickMoment(s, news);
   const loud = big?.tone === 'bad' || big?.tone === 'over';
   const shown = big && (loud || !skipping.value) && showMoment(big, true) ? big.event : undefined;
+  if (shown && big?.news) void readNews(big.news, NEWS_AFTER_STAMP_S);
   for (const n of news) {
     if (!n.text || n.event === shown) continue;
     // "First sales office" already says the office is open.

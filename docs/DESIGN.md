@@ -816,3 +816,4 @@ Add one dated line per decision. Never delete entries; supersede them.
 - 2026-12-24 (race R4): **A risky final run can slip.** Rushing is still quicker on average, but no longer a sure win.
 - 2026-12-24 (race R4): **The board leaves the project slot free once you can start on the Threshold.** Otherwise a delegated lab could lock itself out of the finish line for a year.
 - 2026-12-24 (race R5): **Several endings, and play can go on after all but Absorbed** (owner's call). Bankruptcy keeps its own page and is not an ending.
+- 2026-12-24: **A recorded newsreader reads the endings and the race's big news** (owner's call, first recorded sound in the game). It follows the Sound setting, an ending's words show as they are read, and the other lines only repeat news the stamped card already gives.

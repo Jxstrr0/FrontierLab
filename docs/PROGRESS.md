@@ -3,13 +3,22 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.0.0.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below) and the owner's choice about a newsreader's voice. Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
+**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.1.0.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below). Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
 **Live URL:** https://frontierlab.longlight.games/
 **Determinism snapshot:** `1dc06dec22c1e3` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-24 — A newsreader for the race's big news (v1.1.0.0, no schema change)
+The owner approved the spend and picked the voice from three samples.
+- **Read aloud:** each of the six endings, the three race milestones, and the start of a final run (yours or a rival's). Eleven lines in all.
+- **On an ending's page** it starts by itself with Sound on, and the words show under the headline. "Hear it read" plays it again, even with Sound off. Closing the page stops it.
+- **On a milestone or final run** it starts just after the stamp lands.
+- **Load:** the clips (1.5 MB) are not in the first download or the offline set. Each is fetched when first heard and kept after that. Offline, one not heard before is silent.
+- **Voice:** ElevenLabs, eleven_v4, "Chris D", 2 takes a line, 2,145 credits including the three samples. The words are in `src/data/newsreader.ts`. A changed line needs a quote, the owner's yes and a new file name.
+- **Checked:** every take was transcribed and matches the script. Takes were chosen by level and pacing, not by ear, so the owner's ear is the last check.
 
 ### 2026-12-24 — Race update R7: version 1.0 (v1.0.0.0, no schema change)
 The race is now what the game says it is about, and new players are shown it.

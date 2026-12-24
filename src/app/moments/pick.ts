@@ -8,6 +8,7 @@ import {
   type MomentText,
 } from '../../data/moments';
 import { RACE_MILESTONES } from '../../data/raceWorld';
+import type { NewsId } from '../../data/newsreader';
 import { MILESTONES } from '../../data/milestones';
 import type { GameEvent, GameState } from '../../sim/state';
 import { money } from '../format/format';
@@ -41,6 +42,8 @@ export interface WeekNews {
 }
 
 export interface Picked extends MomentText {
+  /** What the newsreader says with it. */
+  news?: NewsId;
   /** The event the card replaces, so its message isn't shown twice. */
   event?: GameEvent;
 }
@@ -81,6 +84,15 @@ function cardFor(s: GameState, n: WeekNews): MomentText | undefined {
   return n.text ? EVENTS[e.type]?.(n.text) : undefined;
 }
 
+/** The race's biggest news is read out too. */
+function newsFor(e: GameEvent): NewsId | undefined {
+  if (e.type === 'RIVAL_FINAL_STARTED') return 'finalTheirs';
+  if (e.type === 'FINAL_RUN_STARTED') return 'finalYours';
+  return e.type === 'RACE_MILESTONE'
+    ? RACE_MILESTONES.find((m) => m.id === e.payload.id)?.id
+    : undefined;
+}
+
 /** The first week on record that made money, on the week it closes. */
 function firstProfit(s: GameState): MomentText | undefined {
   const last = s.history.weekly.at(-1);
@@ -116,7 +128,7 @@ export function pickMoment(s: GameState, news: WeekNews[]): Picked | undefined {
         : RANK[card.tone] + (n.event.type === 'MILESTONE' ? MILESTONE_BONUS : 0);
     if (rank > top) {
       top = rank;
-      best = { ...card, event: n.event };
+      best = { ...card, event: n.event, news: newsFor(n.event) };
     }
   }
   return best ?? firstProfit(s);
