@@ -57,7 +57,11 @@ export function ScenarioModal() {
         <p class={`replay-verdict is-medal-${now.medal}`}>
           <b>{now.medal ? `${MEDAL_NAME[now.medal]} medal` : 'No medal this time'}</b>
           <span>
-            {s.flags.gameOver ? 'The lab ran out of cash' : scoreText(measure, now.score, sym)}
+            {s.flags.gameOver === 'absorbed'
+              ? 'You sold the lab'
+              : s.flags.gameOver
+                ? 'The lab ran out of cash'
+                : scoreText(measure, now.score, sym)}
           </span>
         </p>
       ) : (
