@@ -81,6 +81,8 @@ function tellWritten(): void {
  * running while the write finishes. Resolves to an error message, or null.
  */
 export function saveToSlot(slot: SlotId, state: GameState): Promise<string | null> {
+  // A daily challenge run is not a career: it saves itself elsewhere (dailyStore.ts).
+  if (state.scenario?.daily) return Promise.resolve('A daily run saves itself.');
   // The Longlight Passport stamp follows every save (passport.ts); it is never part of one.
   keepPassportStamp(state);
   return writeSlot(slot, compressToUTF16(serialize(state)), slotMetaFor(slot, state));

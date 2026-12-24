@@ -3080,3 +3080,43 @@ export const IMPORT_LIST_CAPS: Readonly<Record<string, number>> = {
   'conventions.runs': 200,
   'rivals.*.branches': 500,
 };
+
+// ─── SCENARIOS AND THE DAILY CHALLENGE (SIMULATION §27, race update R6) ──────
+export const SCENARIO = {
+  /** Weeks from the first day to the goal's deadline in a career scenario. */
+  weeks: 260,
+  /** Two years behind: the field's head start, in years of its usual pace. */
+  behindYears: 2,
+  /** Rescue a failing lab: how long the last owner ran it, and what they left. */
+  rescue: { weeks: 26, cash: 350_000, loan: 1_800_000, rate: 0.11, loanWeeks: 208, rating: 2.4 },
+  /** Start in a recession: weeks before a recovery can begin, and the seed money you could raise. */
+  recession: { weeks: 104, startCash: 1_000_000 },
+  /** Weeks from the deadline when the goal starts showing on the map. */
+  chipWeeks: 52,
+  /** What each goal is judged on, and what bronze, silver and gold take (measured with the
+   *  scripted players: idle misses, a steady one lands on silver). */
+  goals: {
+    recession: { measure: 'arr', medals: [50e6, 250e6, 800e6] },
+    rescue: { measure: 'arr', medals: [10e6, 100e6, 400e6] },
+    behind: { measure: 'lead', medals: [-1.5, -0.7, 0.1] },
+    open: { measure: 'quality', medals: [8, 9, 9.8] },
+  },
+} as const;
+
+export const DAILY = {
+  /** Challenge #1, the day it shipped. */
+  firstDay: '2026-12-24',
+  /** A daily run is two years: about ten minutes at 4×. */
+  weeks: 104,
+  /** Seed money, enough that a training run is within reach (a recession still halves it). */
+  startCash: 2_500_000,
+  /** ARR for bronze, silver and gold after two years. */
+  medals: {
+    recession: [6e6, 12e6, 20e6],
+    rescue: [3e6, 6e6, 12e6],
+    behind: [7e6, 18e6, 30e6],
+    open: [7e6, 18e6, 30e6],
+  },
+  /** How long the phone keeps each day's result. */
+  keepDays: 120,
+} as const;

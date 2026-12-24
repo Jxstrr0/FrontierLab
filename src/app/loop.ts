@@ -31,9 +31,9 @@ import { boardDue, quarterLabel } from '../sim/governance';
 import type { GameEvent, GameState } from '../sim/state';
 import { homeCountry } from '../sim/homeCountry';
 import { CAPITAL_BUFFER_POLICY } from '../data/newsWorld';
-import { saveToSlot } from './saves';
 import { hasCrashed } from './crash';
 import { play } from './sound/sound';
+import { isDaily, keepDaily, saveCurrent, settleScenario } from './replay/replay';
 import { autosave } from './saves/autosave';
 import { track } from './analytics';
 import { remindToBackUpInGame } from './saves/backupReminder';
@@ -234,17 +234,33 @@ export function elapse(dt: number): void {
   if (changed) bump();
 }
 
+/** The last page of a lab that went under: a daily run's card, or the front page. */
+export function showGameOver(s: GameState): void {
+  if (settleScenario(s)) return;
+  void saveCurrent(s);
+  modal.value = { type: 'gameover' };
+}
+
 function afterWeek(s: GameState): void {
   const bad = announceEvents(s);
   if (s.flags.gameOver) {
     s.clock.speed = 0;
     skipping.value = false;
-    void saveToSlot('auto', s);
-    modal.value = { type: 'gameover' };
+    showGameOver(s);
     return;
   }
-  autosave(s, reportSaveError);
-  remindToBackUpInGame(s.clock.day);
+  const settled = settleScenario(s);
+  if (isDaily(s)) void keepDaily(s);
+  else {
+    autosave(s, reportSaveError);
+    remindToBackUpInGame(s.clock.day);
+  }
+  if (settled) {
+    // The verdict stands alone; the week's results are a tap away in The Inference.
+    s.clock.speed = 0;
+    skipping.value = false;
+    return;
+  }
 
   if (s.settings.autoPauseApplications && expiringRfps(s) > 0) {
     pause('Proposal requests expire this week');

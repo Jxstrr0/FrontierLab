@@ -72,6 +72,8 @@ export type ModalRoute =
   | { type: 'boardMeeting' }
   /** The annual report (SCREENS §21b); `year` absent = the latest. */
   | { type: 'annual'; year?: number }
+  /** A scenario's or daily challenge's goal, and its result once judged. */
+  | { type: 'scenario' }
   | { type: 'gameover' };
 
 export interface Toast {

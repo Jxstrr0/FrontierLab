@@ -11,6 +11,7 @@ import { boardChipQuarter, pause, resume, setSpeed, skipAhead, skipping, stepWee
 import { boardDue, quarterLabel } from '../../sim/governance';
 import { FAILURE } from '../../config/balance';
 import { CasesChip } from '../incidents/CasesChip';
+import { GoalChip } from '../replay/GoalChip';
 import { RaceChip } from '../race/RaceChip';
 import { LayerIcon } from '../map/LayerIcon';
 import { clockHeld, modal, openPanel, sheet, useGame } from '../store';
@@ -43,6 +44,7 @@ export function Hud() {
             </span>
           </button>
           <RaceChip />
+          <GoalChip />
         </div>
         <div class="hud-right">
           <div class={`hud-chip hud-time${held ? ' is-paused' : ''}`}>
