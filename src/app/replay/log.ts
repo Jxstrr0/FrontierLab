@@ -2,7 +2,7 @@
 // Apart from replay.ts so the title's first download leaves the simulation out.
 import { WEEKS_PER_YEAR } from '../../config/balance';
 import { tidyLog, type DailyLog } from '../../sim/daily';
-import { loadDailyRaw } from '../../sim/save/dailyStore';
+import { loadDailyRaw } from '../../sim/save/dailyLogStore';
 import type { ScenarioMeasure } from '../../sim/scenarioTypes';
 import { money } from '../format/format';
 

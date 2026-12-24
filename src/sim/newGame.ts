@@ -1,6 +1,7 @@
 // Creates a fresh GameState (SIMULATION §26 START constants): the start city
 // (worldGen.ts; other cities are made on first visit), every country's macro,
 // and the chosen seed money as corporate cash.
+import { DEFAULT_SETTINGS } from './defaultSettings';
 import {
   COMPETITORS,
   DEFAULT_LAUNCH_POSTURE,
@@ -69,22 +70,6 @@ export interface NewGameOptions {
   /** The start city's street layout (cityGeo.ts); tests use 1 to check old saves' layout. */
   layout?: LayoutVersion;
 }
-
-export const DEFAULT_SETTINGS: Settings = {
-  currency: '$',
-  units: 'km',
-  weeklyResults: 'weekly',
-  defaultSpeed: 1,
-  autoPauseIncidents: true,
-  autoPauseApplications: false,
-  sound: false,
-  reducedMotion: false,
-  textScale: 1,
-  layers: {},
-  hqTabOrder: [],
-  guides: true,
-  annualReport: true,
-};
 
 const DEFAULT_AVATAR: AvatarSpec = {
   head: 0,

@@ -3,7 +3,7 @@
 // separate chunks, fetched in the background once the title is up.
 import { OverlayRoot } from './components/Overlays';
 import { useEffect } from 'preact/hooks';
-import { DEFAULT_SETTINGS } from '../sim/newGame';
+import { DEFAULT_SETTINGS } from '../sim/defaultSettings';
 import { lazy, whenIdle } from './lazy';
 import { loadPrefs } from './saves';
 import { applyDisplay } from './settings/display';

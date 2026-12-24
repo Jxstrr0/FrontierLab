@@ -24,7 +24,7 @@ import {
   setFounderAvatar,
   setSettings,
 } from '../../sim/commands';
-import { DEFAULT_SETTINGS } from '../../sim/newGame';
+import { DEFAULT_SETTINGS } from '../../sim/defaultSettings';
 import type { Settings } from '../../sim/state';
 import { Panel, Row, SectionTitle, Segmented, Sheet, Toggle } from '../components';
 import { AvatarPicker } from '../newgame/AvatarPicker';

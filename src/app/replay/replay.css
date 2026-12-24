@@ -9,7 +9,7 @@
 }
 .replay-row small {
   font-size: 12px;
-  opacity: 0.8;
+  opacity: 0.9;
 }
 .replay-name {
   margin: var(--space-2) 0 0;

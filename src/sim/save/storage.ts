@@ -6,25 +6,18 @@
 // also carries a checksum of the stored save so a damaged slot is caught on load
 // instead of half-loading. Key names never change, so old saves keep loading.
 // This is the only module allowed to touch browser storage (CLAUDE.md); the
-// simulation itself never calls it.
-import { compressToUTF16, decompressFromUTF16 } from 'lz-string';
+// simulation itself never calls it. The start screen loads this file, so it
+// imports nothing that brings the simulation with it: saving is in saveSlot.ts.
+import { decompressFromUTF16 } from 'lz-string';
 import type { LogoShape } from '../../data/types';
 import { dateOf } from '../calendar';
 import { coverMetaFor, type CoverMeta } from '../coverMeta';
 import type { GameState, Settings } from '../state';
-import { keepPassportStamp } from './passport';
-import { checksum, deserialize, serialize } from './serialize';
+import { checksum } from './checksum';
 import { localStore, withSlotStore } from './slotData';
 
 export { keepSaves, savesKept } from './slotData';
 export { loadCloudText, saveCloudText } from './cloudStore';
-export {
-  keepPassportStamp,
-  openPassport,
-  passportSupported,
-  storedPassportStamp,
-  type PassportStamp,
-} from './passport';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const gameDate = (startDate: string, day: number) => {
@@ -74,18 +67,6 @@ function tellWritten(): void {
       // A listener's trouble never fails a save.
     }
   }
-}
-
-/**
- * Writes a game to a slot. The game is captured at once, so it can keep
- * running while the write finishes. Resolves to an error message, or null.
- */
-export function saveToSlot(slot: SlotId, state: GameState): Promise<string | null> {
-  // A daily challenge run is not a career: it saves itself elsewhere (dailyStore.ts).
-  if (state.scenario?.daily) return Promise.resolve('A daily run saves itself.');
-  // The Longlight Passport stamp follows every save (passport.ts); it is never part of one.
-  keepPassportStamp(state);
-  return writeSlot(slot, compressToUTF16(serialize(state)), slotMetaFor(slot, state));
 }
 
 /** The slot card record for a game as it is now. */
@@ -157,6 +138,8 @@ export async function loadFromSlot(slot: SlotId): Promise<GameState> {
   if (expected !== undefined && checksum(raw) !== expected) throw new Error(SAVE_DAMAGED);
   const json = decompressFromUTF16(raw);
   if (!json) throw new Error(SAVE_DAMAGED);
+  // The simulation comes only now, so listing the slots never waits for it.
+  const { deserialize } = await import('./serialize');
   return deserialize(json);
 }
 

@@ -181,7 +181,10 @@ export function Modal(p: {
               </button>
             )}
           </header>
-          <div class="modal-content">{p.children}</div>
+          {/* Focusable, so a keyboard can scroll a page with nothing to press on it. */}
+          <div class="modal-content" tabIndex={0}>
+            {p.children}
+          </div>
           {p.footer && <div class="modal-footer">{p.footer}</div>}
         </div>
       </div>
