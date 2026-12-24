@@ -5,7 +5,7 @@
 // runs short (compute.ts, C4c), and train new models (training.ts, C6b).
 import { manageCompute } from './compute';
 import { manageProjects } from './projects';
-import { manageTraining } from './training';
+import { manageTraining, type TrainingHabits } from './training';
 import { maybeBuildDataCenter } from './dataCenter';
 import { forceRecession } from './stress';
 import {
@@ -31,9 +31,19 @@ const AGGRESSIVE_RESERVE_WEEKS = 3;
 const STEADY_RESERVE_WEEKS = 2;
 /** Weeks of running costs turtle keeps back before it grows its office (C8f). */
 const TURTLE_RESERVE_WEEKS = 26;
-/** Share of cash a week each strategy spends on a training run (C6b). */
-const STEADY_TRAINING_SHARE = 0.01;
-const AGGRESSIVE_TRAINING_SHARE = 0.015;
+/** How each strategy trains (C6b, race R1): steady tests first, aggressive ships and hopes. */
+const STEADY_TRAINING: TrainingHabits = {
+  cashShare: 0.01,
+  bet: 'recipe',
+  tests: true,
+  fixes: ['high'],
+};
+const AGGRESSIVE_TRAINING: TrainingHabits = {
+  cashShare: 0.015,
+  bet: 'architecture',
+  tests: false,
+  fixes: [],
+};
 
 const DELEGATE_OPS = { staffing: true, loans: true, marketing: true, products: false };
 
@@ -111,7 +121,7 @@ export const steady: Strategy = {
     expand(s, 2, 6, true, { reserveWeeks: STEADY_RESERVE_WEEKS });
     maybeBuildDataCenter(s, 4);
     manageCompute(s);
-    manageTraining(s, STEADY_TRAINING_SHARE);
+    manageTraining(s, STEADY_TRAINING);
     manageProjects(s);
   },
 };
@@ -156,12 +166,12 @@ export const aggressive: Strategy = {
   },
   weekly: (s) => {
     // Cheapest prices: savers get 0.5pp more, borrowers pay 0.5pp less.
-    followDefaults(s, 0.005, -0.005);
+    followDefaults(s, 0.005, -0.005, 'bold');
     manageHq(s);
     expand(s, 1.2, 3, true, { growRunway: 2, reserveWeeks: AGGRESSIVE_RESERVE_WEEKS });
     maybeBuildDataCenter(s, 3);
     manageCompute(s);
-    manageTraining(s, AGGRESSIVE_TRAINING_SHARE);
+    manageTraining(s, AGGRESSIVE_TRAINING);
     manageProjects(s);
   },
 };

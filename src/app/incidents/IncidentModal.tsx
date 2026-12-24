@@ -4,11 +4,13 @@
 import { useEffect, useState } from 'preact/hooks';
 import { avatarFromSeed } from '../../art/portraits';
 import { INCIDENT_SPECS } from '../../data/incidents';
+import { trainingEventOf } from '../../data/incidentsTraining';
 import * as cmd from '../../sim/commands';
 import { optionBlocker, troublesDelegated } from '../../sim/incidents';
 import type { GameState, Incident } from '../../sim/state';
 import { LabMedallion, Modal, Portrait } from '../components';
 import { gameDate, localizeMoney, money } from '../format/format';
+import { LossCurve } from '../hq/products/LossCurve';
 import { act, modal, openPanel, toast, useGame } from '../store';
 import './incidents.css';
 
@@ -25,6 +27,8 @@ export function IncidentModal() {
   const i = Math.min(index, cases.length - 1);
   const inc = cases[i]!;
   const spec = INCIDENT_SPECS[inc.type];
+  const run = trainingEventOf(inc.type) ? s.training.run : undefined;
+  const title = String(inc.data.title ?? spec?.title ?? inc.type);
   const where = scopeLabel(s, inc);
 
   const choose = (optionId: string) => {
@@ -38,7 +42,7 @@ export function IncidentModal() {
 
   return (
     <Modal
-      title="Incident"
+      title={run ? 'Training run' : 'Incident'}
       class="incident-modal"
       onClose={close}
       icon={<LabMedallion meta={s.meta} size={30} />}
@@ -65,11 +69,12 @@ export function IncidentModal() {
         <div class="inc-teller">
           <Portrait avatar={tellerAvatar(s, inc)} size={44} />
           <div>
-            <h3 class="inc-title">{spec?.title ?? inc.type}</h3>
+            <h3 class="inc-title">{title}</h3>
             <div class="inc-teller-name">{tellerName(s, inc)}</div>
           </div>
         </div>
         <p class="inc-text">{String(inc.data.text ?? '')}</p>
+        {run && <LossCurve run={run} />}
       </section>
       <div class="inc-options">
         {inc.options.map((o) => {
@@ -147,6 +152,8 @@ function scopeLabel(s: GameState, inc: Incident): string {
 }
 
 function tellerName(s: GameState, inc: Incident): string {
+  if (trainingEventOf(inc.type))
+    return s.executives.seats.cpo?.name ?? String(inc.data.researcher ?? 'Head of training');
   if (inc.scopeKind !== 'branch') return 'Your chief of staff';
   const b = s.branches[inc.scope];
   const mgr = b?.managerId ? s.people.managers[b.managerId] : undefined;

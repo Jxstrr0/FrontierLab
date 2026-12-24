@@ -5,6 +5,8 @@ import { REFERENCE_BUILDS, type BuildSpec } from '../../src/data/equipment';
 import { PRODUCTS } from '../../src/data/products';
 import * as cmd from '../../src/sim/commands';
 import { roundToStep } from '../../src/sim/math';
+import { trainingEventOf } from '../../src/data/incidentsTraining';
+import { leaningChoice, type TrainingLean } from '../../src/sim/incident/trainingRules';
 import { managerChoice, optionBlocker } from '../../src/sim/incidents';
 import { countryOfCity, defaultPrice } from '../../src/sim/rates';
 import type { GameState, Lot } from '../../src/sim/state';
@@ -111,8 +113,17 @@ const avgSkill = (m: { skills: Record<string, number> }) =>
  * (falling back to the first affordable one).
  * `fixed` names an option by incident type that the strategy always takes when it can.
  */
-export function handleIncidents(state: GameState, fixed: Record<string, string> = {}): void {
+export function handleIncidents(
+  state: GameState,
+  fixed: Record<string, string> = {},
+  lean: TrainingLean = 'steady',
+): void {
   for (const inc of [...state.incidents.active]) {
+    const training = trainingEventOf(inc.type);
+    if (training) {
+      cmd.resolveIncident(state, inc.id, leaningChoice(state, inc, training, lean));
+      continue;
+    }
     const own = fixed[inc.type];
     const pick =
       own && !optionBlocker(state, inc, own)
@@ -148,8 +159,13 @@ export function rehireManagers(state: GameState): void {
   }
 }
 
-export function followDefaults(state: GameState, depositOffset = 0, loanOffset = 0): void {
-  handleIncidents(state);
+export function followDefaults(
+  state: GameState,
+  depositOffset = 0,
+  loanOffset = 0,
+  lean: TrainingLean = 'steady',
+): void {
+  handleIncidents(state, {}, lean);
   rehireManagers(state);
   for (const b of Object.values(state.branches)) {
     if (b.delegation.products) continue;

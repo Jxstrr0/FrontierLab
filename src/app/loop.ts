@@ -24,6 +24,7 @@ import {
 import { CITIES } from '../data/cities';
 import { BOARD_LINES, boardLine } from '../data/boardLines';
 import { INCIDENT_SPECS } from '../data/incidents';
+import { trainingEventOf } from '../data/incidentsTraining';
 import { dateOf, isQuarterStart } from '../sim/calendar';
 import { advanceDay } from '../sim/engine';
 import { boardDue, quarterLabel } from '../sim/governance';
@@ -392,7 +393,22 @@ const EVENT_TEXT: Record<string, (p: Record<string, unknown>) => string> = {
     p.policyId === CAPITAL_BUFFER_POLICY
       ? `Lawmakers passed an AI safety buffer: every safety tier line rises by ${Math.round(CAPITAL_BUFFER_PP * SAFETY.bufferPerPp * 100)} points for a year.`
       : '',
+  MODEL_TRAINED: (p) =>
+    `${String(p.name)} is trained: ${Number(p.stars)} of 5 stars. Test it or ship it on the Products floor.`,
+  MODEL_TESTED: (p) =>
+    p.band === 'low'
+      ? `${String(p.name)} came through its tests: hidden risk is low.`
+      : `${String(p.name)} is tested: hidden risk is ${p.band === 'high' ? 'high' : 'there'}. Decide on the Products floor.`,
+  MODEL_FIXED: (p) => `${String(p.name)} is fixed and ready to ship.`,
   INCIDENT_RESOLVED: (p) => {
+    // A choice in a training run (R1): the CPO's or the clock's, not the COO's.
+    const event = trainingEventOf(String(p.type));
+    if (event)
+      return p.by === 'executive'
+        ? `Training: your CPO chose “${String(p.option)}”.`
+        : p.by === 'deadline'
+          ? `Training: no answer in time, so the team chose “${String(p.option)}”.`
+          : '';
     const spec = INCIDENT_SPECS[String(p.type)];
     const title = spec?.title.toLowerCase() ?? 'incident';
     if (p.by === 'manager')

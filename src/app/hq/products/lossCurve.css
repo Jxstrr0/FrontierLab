@@ -1,0 +1,137 @@
+/* The loss curve: one engraved line on ruled paper, in the city's ink. */
+.lc {
+  margin: 0;
+}
+.lc-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--vault-deep);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+}
+.lc-rule {
+  stroke: var(--hairline);
+  stroke-width: 0.5;
+  opacity: 0.5;
+}
+.lc-base {
+  stroke: var(--brass);
+  stroke-width: 1;
+}
+.lc-plan {
+  fill: none;
+  stroke: var(--ivory-dim);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 4;
+}
+.lc-line {
+  fill: none;
+  stroke: var(--brass);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.lc-wash {
+  fill: var(--brass);
+  opacity: 0.1;
+}
+.lc-mark circle {
+  fill: var(--vault-deep);
+  stroke: var(--brass);
+  stroke-width: 1.4;
+}
+.lc-mark text {
+  font: 700 9.5px var(--font-ui);
+  text-anchor: middle;
+  fill: var(--brass);
+}
+.lc-mark.is-open circle {
+  fill: var(--oxblood);
+  stroke: var(--oxblood);
+}
+.lc-mark.is-open text {
+  fill: var(--vault-deep);
+}
+.lc-tip {
+  fill: var(--brass);
+}
+.lc-label {
+  font: 500 9.5px var(--font-ui);
+  fill: var(--ivory-dim);
+}
+.lc-label.is-end {
+  text-anchor: end;
+}
+.lc-reading {
+  margin-top: var(--space-2);
+  color: var(--ivory-dim);
+}
+.lc-reading strong {
+  color: var(--ivory);
+}
+.lc-key {
+  display: inline-block;
+  width: 18px;
+  margin-right: 2px;
+  border-top: 1.5px dashed var(--ivory-dim);
+  vertical-align: middle;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lc-tip {
+    animation: lc-tip 1.6s ease-in-out infinite;
+  }
+}
+@keyframes lc-tip {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* What happened, under the curve and on the evaluation card. */
+.lc-story {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.lc-story li {
+  display: grid;
+  grid-template-columns: 1.4em 1fr;
+  gap: var(--space-1);
+}
+.lc-story b {
+  color: var(--brass);
+}
+.lc-bets {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+.lc-bet {
+  padding: var(--space-2) var(--space-3);
+  min-height: 44px;
+  text-align: left;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: var(--ivory);
+  font: inherit;
+}
+.lc-bet.is-active {
+  border-color: var(--brass);
+  background: var(--vault-deep);
+  box-shadow: inset 0 0 0 1px var(--brass);
+}
+.lc-bet-name {
+  display: block;
+  font-weight: 700;
+}
+.lc-risk {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
