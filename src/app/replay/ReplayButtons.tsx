@@ -2,7 +2,7 @@
 // the scenarios, each opening a small sheet.
 import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
-import { DAILY, SCENARIO, WEEKS_PER_YEAR } from '../../config/balance';
+import { DAILY, SCENARIO } from '../../config/balance';
 import { CITIES } from '../../data/cities';
 import { GOAL_TEXT, MEDAL_NAME, SCENARIOS } from '../../data/scenarios';
 import { dailyLab, dailyNumber, dailyStreak } from '../../sim/daily';
@@ -11,7 +11,7 @@ import { Confirm } from '../components';
 import { randomSeed } from '../newgame/draft';
 import { latestSlot } from '../saves';
 import { toast } from '../store';
-import { loadLog, scoreText, todayKey } from './log';
+import { loadLog, scoreText, todayKey, yearsText } from './log';
 import { ShareButton } from './ShareButton';
 import './replay.css';
 
@@ -133,7 +133,7 @@ function ScenarioSheet(p: { onClose: () => void }) {
     <TitleSheet title="Scenarios" onClose={p.onClose}>
       <p>
         A new lab in {CITIES.cal!.name} with a harder start and a goal to reach in{' '}
-        {SCENARIO.weeks / WEEKS_PER_YEAR} years. Play on after that for as long as you like.
+        {yearsText(SCENARIO.weeks)}. Play on after that for as long as you like.
       </p>
       <ul class="replay-list">
         {SCENARIO_IDS.map((id) => (
@@ -147,7 +147,7 @@ function ScenarioSheet(p: { onClose: () => void }) {
               <b>{SCENARIOS[id].name}</b>
               {medals[id] ? <em>{MEDAL_NAME[medals[id]]}</em> : null}
               <span>{SCENARIOS[id].blurb}</span>
-              <span>Goal: {GOAL_TEXT[SCENARIO.goals[id].measure].toLowerCase()}.</span>
+              <span>{GOAL_TEXT[SCENARIO.goals[id].measure]}.</span>
             </button>
           </li>
         ))}

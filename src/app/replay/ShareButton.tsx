@@ -1,7 +1,7 @@
 // Shares a daily result as a few lines of text.
 import { shareText } from '../../sim/daily';
 import { toast } from '../store';
-import { loadLog, scoreText, todayKey } from './log';
+import { loadLog, scoreText } from './log';
 
 /** The share sheet where there is one, else the clipboard. */
 export function ShareButton(p: { day: string; name: string; score: number }) {
@@ -20,7 +20,7 @@ export function ShareButton(p: { day: string; name: string; score: number }) {
   };
   return (
     <button type="button" class="btn btn-primary" onClick={() => void share()}>
-      {p.day === todayKey() ? "Share today's result" : 'Share result'}
+      Share result
     </button>
   );
 }

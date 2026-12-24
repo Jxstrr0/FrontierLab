@@ -3110,12 +3110,12 @@ export const DAILY = {
   weeks: 104,
   /** Seed money, enough that a training run is within reach (a recession still halves it). */
   startCash: 2_500_000,
-  /** ARR for bronze, silver and gold after two years. */
+  /** ARR for bronze, silver and gold after two years (check with scripts/dailyBaseline.ts). */
   medals: {
-    recession: [6e6, 12e6, 20e6],
-    rescue: [3e6, 6e6, 12e6],
-    behind: [7e6, 18e6, 30e6],
-    open: [7e6, 18e6, 30e6],
+    recession: [6.5e6, 14e6, 30e6],
+    rescue: [4e6, 5.5e6, 9e6],
+    behind: [9e6, 40e6, 90e6],
+    open: [9e6, 40e6, 90e6],
   },
   /** How long the phone keeps each day's result. */
   keepDays: 120,

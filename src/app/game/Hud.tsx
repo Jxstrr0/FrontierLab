@@ -43,8 +43,7 @@ export function Hud() {
               </span>
             </span>
           </button>
-          <RaceChip />
-          <GoalChip />
+          <GoalChip fallback={<RaceChip />} />
         </div>
         <div class="hud-right">
           <div class={`hud-chip hud-time${held ? ' is-paused' : ''}`}>

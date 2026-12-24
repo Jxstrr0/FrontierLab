@@ -2,14 +2,13 @@
 // when opened from the menu, and the verdict once the deadline passes. A daily
 // run ends on its verdict, with the streak and a text to share; a career
 // scenario carries on.
-import { DAILY, WEEKS_PER_YEAR } from '../../config/balance';
 import { CITIES } from '../../data/cities';
 import { GOAL_TEXT, MEDAL_NAME, SCENARIOS } from '../../data/scenarios';
 import { dailyNumber, dailyStreak, weekSquares } from '../../sim/daily';
 import { scenarioGoal, scenarioStanding } from '../../sim/scenarioGoal';
 import { Modal } from '../components';
 import { modal, screen, setGame, useGame } from '../store';
-import { loadLog, scoreText } from './log';
+import { loadLog, scoreText, yearsText } from './log';
 import { lastCounted } from './replay';
 import { ShareButton } from './ShareButton';
 import './replay.css';
@@ -70,7 +69,7 @@ export function ScenarioModal() {
           )}
           <p>{SCENARIOS[sc.id].blurb}</p>
           <p>
-            <b>{GOAL_TEXT[measure]}</b> in {years(sc.endWeek - sc.startWeek)}.
+            <b>{GOAL_TEXT[measure]}</b> in {yearsText(sc.endWeek - sc.startWeek)}.
             {!fresh && ` ${left} weeks left.`}
           </p>
         </>
@@ -103,11 +102,6 @@ export function ScenarioModal() {
     </Modal>
   );
 }
-
-const years = (weeks: number): string => {
-  const n = Math.round(weeks / WEEKS_PER_YEAR);
-  return n === DAILY.weeks / WEEKS_PER_YEAR ? 'two years' : n === 5 ? 'five years' : `${n} years`;
-};
 
 function DailyFoot(p: { day: string }) {
   if (!lastCounted)

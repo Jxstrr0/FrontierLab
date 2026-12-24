@@ -1,7 +1,4 @@
 /* Scenarios and the daily lab (race update R6). */
-.replay-row {
-  margin-top: 10px;
-}
 .replay-row .btn {
   display: flex;
   flex-direction: column;

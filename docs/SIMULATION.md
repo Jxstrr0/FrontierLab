@@ -1283,3 +1283,19 @@ The main groups, with the defaults shown above. Names marked (legacy) belong to 
 - **ANNUAL_REPORT** (§22a): `doubled: 1`, `hardYear: 0`, `decadeYears: 10`, `safetyTiers: ['restricted', 'critical']`, `milestonesShown: 3`, `spreeDeals: 3`, `recordMargin: 1.5`.
 - **PERSONAL:** `PERSONAL_TAX = 0`, `TRAVEL_KM_PER_WEEK = 24_140`, `FLIGHT_FARE = 80_000` (× destination costIndex), `EARTH_RADIUS_KM = 6_371`, `JET = { upkeepRate: 0.08, depreciation: 0.06, resaleHaircut: 0.1 }`, `HOMES_CFG`, `CARS_CFG`, `COLLECTIBLES_CFG`, `AUCTIONS`, `FRANCHISE`, `RICH_LIST`, `INSIDER`
 - **FEATURES:** an empty record today; a flag goes here only while a system is partly built (ROADMAP)
+
+## 27. Scenarios and the daily lab (race R6)
+
+`newScenario` (`src/sim/scenarios.ts`) makes a new game and changes its first day. `state.scenario` holds the id, the start and end weeks, the day of a daily run and, once judged, the result. It is absent in an ordinary game, which plays exactly as before.
+
+| Scenario | First day | Judged on (career, 260 weeks) |
+|---|---|---|
+| Start in a recession | every country at the recession's targets (§5) with no recovery for `recession.weeks` (104), seed money $1M | ARR |
+| Rescue a failing lab | a mid-size office in Midtown run for 26 weeks, then cash $350K, a $1.8M loan at 11% over 4 years, app rating 2.4 | ARR |
+| Two years behind | every rival model `behindYears × RIVAL_MODEL.perYear` better; the race's pace line starts there too | points clear of the best other model |
+| Open weights only | nothing; each trained model is published (§16.16) the week it launches | your model's quality |
+
+- **Verdict** (`scenarioGoal.ts`, tick step 15): at the end week, or the week the lab goes under (no medal). Medals are the highest of three thresholds reached (`SCENARIO.goals`, `DAILY.medals`).
+- **The day** (`daily.ts`): #1 is `DAILY.firstDay`. The seed and the city come from a hash of the date; the scenarios come in shuffled blocks of four, so each turns up once in every four days. 104 weeks, always judged on ARR, with $2.5M seed money ($1M in a recession).
+- **The log:** the first finished run of a day counts. The streak is the days in a row with a finished run, medal or not; today unplayed doesn't break it.
+- A daily run in a save code loses its day and becomes an ordinary scenario.

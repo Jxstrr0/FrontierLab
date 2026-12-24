@@ -1,5 +1,6 @@
 // The daily log and the small helpers the start screen needs (race update R6).
 // Apart from replay.ts so the title's first download leaves the simulation out.
+import { WEEKS_PER_YEAR } from '../../config/balance';
 import { tidyLog, type DailyLog } from '../../sim/daily';
 import { loadDailyRaw } from '../../sim/save/dailyStore';
 import type { ScenarioMeasure } from '../../sim/scenarioTypes';
@@ -20,4 +21,11 @@ export function scoreText(measure: ScenarioMeasure, score: number, sym = '$'): s
   const gap = Math.abs(score).toFixed(1);
   if (gap === '0.0') return 'level';
   return `${gap} ${score > 0 ? 'ahead' : 'behind'}`;
+}
+
+const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
+/** A goal's length in words: "two years". */
+export function yearsText(weeks: number): string {
+  const n = Math.round(weeks / WEEKS_PER_YEAR);
+  return `${NUMBER_WORDS[n] ?? n} year${n === 1 ? '' : 's'}`;
 }
