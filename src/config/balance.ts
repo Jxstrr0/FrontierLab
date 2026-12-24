@@ -3151,9 +3151,9 @@ export const SCENARIO = {
   /** What each goal is judged on, and what bronze, silver and gold take (measured with the
    *  scripted players: idle misses, a steady one lands on silver). */
   goals: {
-    recession: { measure: 'arr', medals: [50e6, 250e6, 800e6] },
-    rescue: { measure: 'arr', medals: [10e6, 100e6, 400e6] },
-    behind: { measure: 'lead', medals: [-1.5, -0.7, 0.1] },
+    recession: { measure: 'arr', medals: [50e6, 400e6, 1e9] },
+    rescue: { measure: 'arr', medals: [10e6, 40e6, 150e6] },
+    behind: { measure: 'lead', medals: [-1.5, -0.7, 0.3] },
     open: { measure: 'quality', medals: [8, 9, 9.8] },
   },
 } as const;
@@ -3165,10 +3165,10 @@ export const DAILY = {
   weeks: 104,
   /** Seed money, enough that a training run is within reach (a recession still halves it). */
   startCash: 2_500_000,
-  /** ARR for bronze, silver and gold after two years (check with scripts/dailyBaseline.ts). */
+  /** ARR for bronze, silver and gold after two years (check with scripts/scenarioBaseline.ts). */
   medals: {
-    recession: [6.5e6, 14e6, 30e6],
-    rescue: [4e6, 5.5e6, 9e6],
+    recession: [8.5e6, 15e6, 30e6],
+    rescue: [4e6, 5e6, 8e6],
     behind: [9e6, 40e6, 90e6],
     open: [9e6, 40e6, 90e6],
   },
