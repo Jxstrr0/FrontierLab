@@ -804,3 +804,5 @@ Add one dated line per decision. Never delete entries; supersede them.
 - 2026-12-24 (Kelbo): **D1 to D5 confirmed** as in the handoff: several endings with play carrying on, "The Threshold", years 10 to 14, a refusable buyout offer, and up to 2 training questions in a short run and 4 in a long one. **D6 changed:** he wants a price for new voice or music before anything is made.
 - 2026-12-24 (race R1): **A training run's result is drawn the week it starts and only revealed at the end.** Choices move the odds around it, so the loss curve can hint honestly at what's coming, and reloading a save doesn't reroll it.
 - 2026-12-24 (race R1): **Training questions reuse the incident sheet** (deadline, delegation, pager) under their own heading, so there is one place for "something needs an answer".
+- 2026-12-24 (race R2): **Rivals no longer wait for your breakthroughs.** Their models can climb to 14 on their own; before, a player who never built one capped every lab at 10.
+- 2026-12-24 (race R2): **A rival's leader is its CEO**, so a resignation changes the face in the race. The lab keeps its style and its feelings about you.

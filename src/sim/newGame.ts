@@ -33,6 +33,7 @@ import {
   initMarket,
 } from './marketInit';
 import { emptyCorporateDebt } from './corporateDebt';
+import { seedRace } from './raceRecord';
 import { seedRivalModels } from './rivalModels';
 import { seedResearchers } from './talent';
 import type { LayoutVersion } from '../config/cityGeo';
@@ -185,6 +186,7 @@ export function newGame(opts: NewGameOptions): GameState {
     },
     products: { catalog: {}, developments: [] },
     underwriting: { activeModelId: model.id, models: { [model.id]: model }, loansBooked: 0 },
+    race: {},
     training: { generation: 0, frontierBase: 0 },
     talent: { researchers: {} },
     projects: { done: [] },
@@ -235,6 +237,7 @@ export function newGame(opts: NewGameOptions): GameState {
   initCountries(state, city.country);
   generateCity(state, city.id, { layout: opts.layout });
   seedRivalModels(state);
+  seedRace(state);
   seedResearchers(state);
 
   const safety = safetySnapshot(state);

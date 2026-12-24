@@ -719,7 +719,7 @@ The Finance floor's 1–5 dial (code `company.riskAppetite`, set by `setRiskAppe
 - **Hidden risk** (`TRAINING_RISK`, 0–1): 0.2 + the plan's + the term's (4 weeks +0.12, 8 +0.05, 48 −0.05) + choices, × (1 + 0.25 × (1 − 2 × Safety cover)) + normal(0, 0.05) at the end. Low under 0.25, High from 0.5. While the model serves, jailbreaks, hallucination suits and weight leaks come at × (0.5 + 2 × risk): 0.25 is neutral. Models trained before schema 41 have none and count as neutral.
 - **Judging a model** (`MODEL_EVAL`, `src/sim/modelEval.ts`): tests take 3 weeks and 8% of what the run cost and show the risk; a fix (after tests, once) takes 4 weeks and 20%, keeps 35% of the risk and takes 0.08 off every axis but Safety. It can't launch meanwhile. The CPO's Models delegation ships untested on Quantity, tests and fixes High on Balanced, and tests and fixes anything but Low on Quality.
 - **Rival models.** Every rival lab has a model (`RivalBank.model`) starting at `5.8 + U(−0.5, 0.1)`, generation 2. A lab that appears later starts `lateGap` (0.3) under the best rival model.
-  - Each quarter start, every active rival releases a new generation with chance 0.2, gaining `max(0.05, normal(0.18, 0.12)) + 0.005 × its researchers' stars` (§16.13; cap 10). A release that takes the lead is a bigger Ledger story.
+  - Each quarter start, every active rival may release a new generation, how often and how far by its race style (§16.17), plus 0.005 × its researchers' stars (§16.13). Cap 14, whatever your own ceiling is. A release that takes the lead is a bigger Ledger story.
 - **The frontier.** `frontierRise = max(0, best rival model − frontierBase)`, where `frontierBase` is the best rival model at the start (or at migration). `qualityBar = 5.8 + MODEL_EFFECTS.frontierWeight (0.5) × frontierRise` is the reference in price headroom, contract chances, the Products rating and the safety ratio's exposure, so a model that stands still slowly loses pricing power and deals.
 - **Leaderboard:** every active lab's model by quality (your active model included).
 - **Balance check (seed 42, steady):** the strategy trains from its Products floor (~week 130) at 1% of cash a week (capped at $150k); by week 260 it is on generation 5 at quality 8.0 against the best rival's 8.3.
@@ -764,6 +764,20 @@ A trained model's first switch-on (`activateModel`, by you, the CPO or a strateg
 
 ### 16.16 Open weights
 `openWeights(modelId)` (trained models, once each, `OPEN_WEIGHTS`): awareness + 0.08 at every open sales office, and API sign-ups × 1.3 for 26 weeks (a company `takeup` effect on `api`). From then on usage products lose `drag = 0.12 × (1 − gap / 1.5)` of headroom, where `gap` = your AI model's quality − the open model's (floored at 0) for the closest open model, and 0 once `gap ≥ 1.5`. Plans keep their headroom. Story: `WEIGHTS_OPENED`.
+
+### 16.17 The race: rivals with a face (race R2)
+Every rival has a **race record** (`RivalBank.race`, `src/sim/raceRecord.ts`): a style, the hidden risk in its model and how its leader feels about you (`regard`, −1 to 1, × 0.9 a quarter). Its leader is its CEO, whose portrait is drawn from the name. Numbers in `RACE_STYLE_NUMBERS`, `RACE` and `RACE_ASKS`; words in `src/data/raceStyles.ts`. RNG stream `race`.
+| Style | From strategy | Ships a quarter | Gain | Hidden risk |
+|---|---|---|---|---|
+| Reckless | disruptor 80%, premium 30% | 42% | normal(0.20, 0.14) | 0.60 |
+| Careful | premium 70%, incumbent 50%, community 15% | 20% | normal(0.42, 0.12) | 0.10 |
+| Open | community 85% | 30% | normal(0.26, 0.12) | 0.25 |
+| Copycat | incumbent 50%, disruptor 20% | 30% | normal(0.12, 0.08), or half its gap to the best model if more | 0.35 |
+- **Rushing:** a reckless lab 0.5 or more behind the best model (yours counts) ships 25 points likelier, × 1.5 gain, +0.25 risk.
+- **Each quarter, after releases** (`raceQuarter`): a lab **blows up** with chance risk × 0.25: −0.3 quality, a star off its reviews, risk back to 0.1. Otherwise it may **build on a better open-weights model of yours** (once per model, 40/15/50/80% by style), landing 0.25 short of it and taking on its risk. Within 13 weeks of your launch, a reckless or copycat lab **leaks** its numbers with chance 0.2: 40% of the launch hype goes.
+- **The lead** (`runRace`, weekly): when it passes between you and a rival, their leader says something and it makes the front page. Only once you have trained a model.
+- **They remember:** hiring a rival's researcher moves its regard by −0.12 a star. At −0.2 it is a grudge. Bids for your people come up to 80% more often, and a sore lab is up to 5 times likelier to be the one bidding.
+- **What they ask** (from week 104, once a year at most, 35% a quarter, never the COO's to answer): a careful lab asks for a **pause** of 10 weeks (your runs wait, every lab but the reckless holds its releases, Safety coverage +0.15 for 26 weeks); you can sign and train on, with a 45% chance it comes out when the pause ends (Overall −0.3 for 12 weeks, regard −0.6 with every lab that waited). An open lab offers a **truce** for 52 weeks: no hiring from each other, your new runs start with 0.05 less hidden risk, and it gains 0.1 quality.
 
 ## 17. People AI
 

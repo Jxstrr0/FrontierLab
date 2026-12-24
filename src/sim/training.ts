@@ -80,11 +80,15 @@ export function trainingWeeksLeft(state: GameState, run: TrainingRun): number {
   return Math.ceil((run.weeks - run.progress) / devSpeed(state));
 }
 
+/** You signed a pause with the other labs and are keeping to it (§16.17). */
+export const pausedByPact = (state: GameState): boolean =>
+  (state.race.pauseUntil ?? -1) > state.clock.week && !state.race.cheating;
+
 /** Tick step 7: the run pays for the progress it makes and finishes at its term. Pauses without a Products floor. */
 export function runTraining(state: GameState): void {
   const run = state.training.run;
   // No Products floor, or a mandated pause (C7a): the run waits.
-  if (!run || !state.departments.products || isPaused(state)) return;
+  if (!run || !state.departments.products || isPaused(state) || pausedByPact(state)) return;
   const step = Math.min(devSpeed(state), run.weeks - run.progress);
   const cost = run.weeklyBudget * step;
   spend(state, 'development', cost);

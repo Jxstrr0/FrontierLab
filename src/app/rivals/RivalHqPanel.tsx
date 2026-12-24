@@ -2,6 +2,8 @@
 // offices, cities, listing, ARR and growth, cash and runway band, model,
 // researchers, CEO, recent quarters). Rival labs do not lend to you; corporate
 // borrowing lives on the investment bank Debt tab (SIMULATION §19.9).
+import { RACE_STYLE_NAMES } from '../../data/raceStyles';
+import { LeaderPortrait, moodText, styleName } from './RaceLeader';
 import { CITIES } from '../../data/cities';
 import { DISTRICT_SPECS } from '../../data/districts';
 import { RIVAL_BENCH_LABEL } from '../../data/rivals';
@@ -86,8 +88,26 @@ function Overview(p: { s: GameState; bank: RivalBank }) {
   const researchers = rivalResearchers(s, bank.id);
   const recent = bank.quarters.slice(-4);
   const labels = quarterLabels(s, recent.length);
+  const said = bank.race?.said;
   return (
     <>
+      {active && bank.race && (
+        <Card>
+          <div class="rv-head">
+            <LeaderPortrait rival={bank} size={56} />
+            <div>
+              <div class="rv-strategy">{bank.ceo}</div>
+              <div class="muted small">
+                {['Chief executive', styleName(bank), moodText(s, bank)]
+                  .filter(Boolean)
+                  .join(' · ')}
+              </div>
+              <div class="small">{RACE_STYLE_NAMES[bank.race.style].line}</div>
+            </div>
+          </div>
+          {said && <p class="small rv-said">“{said.text}”</p>}
+        </Card>
+      )}
       <Card>
         <div class="rv-head">
           <Medallion ink={bank.ink} monogram={bank.monogram} size={44} />
@@ -140,7 +160,6 @@ function Overview(p: { s: GameState; bank: RivalBank }) {
               : `${researchers.length} · ${researchers.reduce((n, r) => n + r.stars, 0)} stars in total`
           }
         />
-        <Row label="Chief executive" value={bank.ceo || '—'} />
         {bank.execs.map((e) => (
           <Row key={e.title} label={RIVAL_BENCH_LABEL[e.title] ?? e.title} value={e.name || '—'} />
         ))}

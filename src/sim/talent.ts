@@ -6,7 +6,7 @@
 // new graduates join the market. Hiring and releasing are commands in
 // commands/talent.ts. Also the CPO's lift on training odds (the Chief
 // Scientist's until schema 22).
-import { CPO_TRAINING, RESEARCHERS, WEEKS_PER_YEAR } from '../config/balance';
+import { CPO_TRAINING, RACE, RESEARCHERS, WEEKS_PER_YEAR } from '../config/balance';
 import { CITIES } from '../data/cities';
 import { frontierPoints } from './frontier';
 import { raiseIncident } from './incidents';
@@ -128,6 +128,9 @@ export function runTalent(state: GameState): void {
   if (pay > 0) spend(state, 'hqStaff', pay);
 }
 
+/** How sore a rival is with you, 0 to 1 (§16.17). */
+const grudge = (r: RivalBank): number => Math.max(0, -(r.race?.regard ?? 0));
+
 /** §16.13: the quarterly chance a rival bids for one of your researchers. */
 export function poachChance(state: GameState, r: Researcher): number {
   const ratio = researcherMarketSalary(state, r.stars) / Math.max(1, r.salary);
@@ -152,9 +155,14 @@ export function talentQuarter(state: GameState): void {
     }
   }
   if (rivals.length === 0) return;
+  // §16.17: a lab with a grudge bids more, and is likelier to be the one; a truce keeps a lab out.
+  const bidders = rivals
+    .filter((x) => !((x.race?.truceUntil ?? -1) > state.clock.week))
+    .map((item) => ({ item, weight: 1 + RACE.grudgePull * grudge(item) }));
+  const heat = 1 + RACE.grudgeBids * Math.max(0, ...bidders.map((b) => grudge(b.item)));
   for (const r of yourResearchers(state)) {
-    if (!rng.chance(poachChance(state, r))) continue;
-    const rival = rng.pick(rivals);
+    if (!rng.chance(Math.min(1, poachChance(state, r) * heat)) || bidders.length === 0) continue;
+    const rival = rng.pickWeighted(bidders);
     raiseIncident(state, 'RESEARCHER_POACHED', 'company', r.id, {
       researcherId: r.id,
       name: r.name,

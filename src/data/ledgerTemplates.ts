@@ -24,6 +24,7 @@ import { INCIDENT_TEMPLATES } from './ledgerTemplatesIncidents';
 import { CALENDAR_TEMPLATES } from './ledgerTemplatesCalendar';
 import { GLOBE_TEMPLATES } from './ledgerTemplatesGlobe';
 import { GLOBE_MORE_TEMPLATES } from './ledgerTemplatesGlobeMore';
+import { RACE_TEMPLATES } from './ledgerTemplatesRace';
 import { RIVAL_TEMPLATES } from './ledgerTemplatesRivals';
 import { WORLD_TEMPLATES } from './ledgerTemplatesWorld';
 
@@ -652,6 +653,7 @@ const BANK_TEMPLATES = {
 export const LEDGER_TEMPLATES = withExtras({
   ...BANK_TEMPLATES,
   ...RIVAL_TEMPLATES,
+  ...RACE_TEMPLATES,
   ...WORLD_TEMPLATES,
   ...GOVERNANCE_TEMPLATES,
   ...MARKETS_TEMPLATES,

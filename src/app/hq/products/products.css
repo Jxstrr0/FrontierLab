@@ -388,6 +388,10 @@
 .pf-board-lab {
   font-weight: 600;
 }
+.pf-board-said {
+  margin-top: 2px;
+  font-style: italic;
+}
 .pf-board-q {
   font-variant-numeric: tabular-nums;
   font-weight: 700;

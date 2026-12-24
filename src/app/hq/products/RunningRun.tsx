@@ -4,7 +4,7 @@ import { useState } from 'preact/hooks';
 import { TRAINING_BETS } from '../../../data/trainingBets';
 import * as cmd from '../../../sim/commands';
 import type { TrainingRun } from '../../../sim/state';
-import { trainingWeeksLeft } from '../../../sim/training';
+import { pausedByPact, trainingWeeksLeft } from '../../../sim/training';
 import { Confirm, Row } from '../../components';
 import { moneyFull } from '../../format/format';
 import { act, useGame } from '../../store';
@@ -20,7 +20,7 @@ export function RunningRun(p: { run: TrainingRun }) {
   const r = p.run;
   const share = r.weeks > 0 ? r.progress / r.weeks : 0;
   const left = trainingWeeksLeft(s, r);
-  const paused = !s.departments.products;
+  const paused = pausedByPact(s) ? 'Waiting out the pause' : !s.departments.products;
   return (
     <>
       <div class="pf-dev-title">

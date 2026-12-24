@@ -3,13 +3,15 @@
 // rival model is the frontier, and how far it has risen since the game began
 // raises the bar your own model is judged against (price headroom, the Model
 // rating, contract chances). The benchmark leaderboard ranks every lab.
-import { RIVAL_MODEL } from '../config/balance';
+import { RACE, RACE_STYLE_NUMBERS, RIVAL_MODEL } from '../config/balance';
 import { MODEL_FAMILIES, RIVAL_START_GENERATION } from '../data/modelNames';
 import { pushEvent } from './events';
-import { modelCeiling } from './projects';
+import { clamp } from './math';
+import { raceOf, waitsOutPause } from './raceRecord';
 import { stream, type Rng } from './rng';
 import { rivalResearchGain } from './talent';
 import type { GameState, RivalBank } from './state';
+import { activeModel, modelQuality } from './underwriting';
 
 const byId = (a: RivalBank, b: RivalBank) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 
@@ -67,23 +69,34 @@ export function seedRivalModels(state: GameState): void {
 /** Tick step 13, a quarter start: rivals without a model get one; some release a new generation. */
 export function rivalModelsQuarter(state: GameState): void {
   const rng = stream(state, 'rivalModels');
+  const mine = modelQuality(activeModel(state));
   for (const r of activeRivals(state)) {
     if (!r.model) {
       seedRivalModel(state, rng, r, true);
       continue;
     }
-    if (!rng.chance(RIVAL_MODEL.releaseQuarterly)) continue;
+    const race = raceOf(state, r);
+    const style = RACE_STYLE_NUMBERS[race.style];
     const before = bestRivalModel(state) ?? 0;
+    const gap = Math.max(before, mine) - r.model.quality;
+    // §16.17: a reckless lab that has fallen behind rushes.
+    const rush = race.style === 'reckless' && gap >= RACE.rushGap;
+    const ships = rng.chance(style.ships + (rush ? RACE.rushShips : 0));
+    const step = rng.normal(style.gain, style.sigma) * (rush ? RACE.rushGain : 1);
+    if (!ships || waitsOutPause(state, race)) continue;
     // §16.13 (C6c): the rival's researchers make each release bigger.
     const gain =
-      Math.max(RIVAL_MODEL.minGain, rng.normal(RIVAL_MODEL.gainMean, RIVAL_MODEL.gainSigma)) +
-      rivalResearchGain(state, r.id);
+      Math.max(RIVAL_MODEL.minGain, step, style.chases * gap) + rivalResearchGain(state, r.id);
     const m = r.model;
     m.generation += 1;
     m.name = `${m.name.replace(/ \d+$/, '')} ${m.generation}`;
-    // Your breakthroughs (§16.14) raise every lab's ceiling: the ideas spread.
-    m.quality = Math.min(modelCeiling(state), m.quality + gain);
+    m.quality = Math.min(RIVAL_MODEL.ceiling, m.quality + gain);
     m.releasedWeek = state.clock.week;
+    race.risk = clamp(
+      style.risk + (rush ? RACE.rushRisk : 0) + rng.normal(0, RACE.riskSigma),
+      0,
+      1,
+    );
     pushEvent(
       state,
       'RIVAL_MODEL_RELEASED',
@@ -93,6 +106,7 @@ export function rivalModelsQuarter(state: GameState): void {
         model: m.name,
         quality: m.quality,
         leads: m.quality > before,
+        rushed: rush,
       },
       m.quality > before ? 2 : 3,
     );

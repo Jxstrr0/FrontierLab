@@ -43,6 +43,7 @@ import { commodityStories, moveCommodities } from './newsCommodities';
 import { corporateStory, moverStories } from './newsCompanyDesk';
 import { electionStories } from './newsElections';
 import { driftPolls, politicsStories, pollStory, runPolitics } from './newsPolitics';
+import { raceStories } from './newsRace';
 import { rateWatchStory, rivalStories } from './newsRivals';
 import { runSports } from './newsSports';
 import { newsContext, type Story } from './newsStory';
@@ -108,6 +109,7 @@ export function composeNews(state: GameState): void {
     ...closeStories(ctx),
     ...centralBankStories(ctx),
     ...rivalStories(ctx),
+    ...raceStories(ctx),
     ...governanceStories(ctx),
     ...marketsStories(ctx),
     ...mergersStories(ctx),
