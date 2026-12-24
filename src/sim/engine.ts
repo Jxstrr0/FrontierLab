@@ -58,6 +58,7 @@ import type { Branch, GameState } from './state';
 import { closeWeek, depreciate, quarterEnd } from './statements';
 import { renewalSeason, runContracts } from './contracts';
 import { updateModels } from './underwriting';
+import { runModelEvals } from './modelEval';
 import { runTraining } from './training';
 import { runProjects } from './projects';
 import { runRegions } from './regions';
@@ -118,6 +119,7 @@ export function weeklyTick(state: GameState): void {
   runHq(state); // 7
   runDevelopments(state);
   runTraining(state); // 7 (training runs, C6b)
+  runModelEvals(state); // 7 (tests and fixes on trained models, §16.12)
   runProjects(state); // 7 (frontier projects, §16.14)
   updateModels(state);
   updateAppRating(state);

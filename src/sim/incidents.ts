@@ -7,6 +7,7 @@
 // the AI-native aiRules and computeRules), numbers in src/data/incidentParams.ts.
 import { BANK_RUN, EXEC_DELEGATION, INCIDENTS } from '../config/balance';
 import { INCIDENT_SPECS, type IncidentSpec } from '../data/incidents';
+import { trainingEventOf } from '../data/incidentsTraining';
 import { pushEvent } from './events';
 import { delegationOn } from './execSeats';
 import { newId } from './ids';
@@ -19,6 +20,7 @@ import { bankRunCondition, endBankRun, startBankRun } from './incident/capitalEv
 import { COMPANY_RULES } from './incident/companyRules';
 import { COMPUTE_RULES } from './incident/computeRules';
 import { FOUNDER_RULES } from './incident/founderRules';
+import { cpoTrainingChoice, TRAINING_RULES } from './incident/trainingRules';
 import { VETERAN_RULES } from './incident/veteranRules';
 import { expireEffects } from './incident/effects';
 import { scopeName, type IncidentRule } from './incident/helpers';
@@ -31,6 +33,7 @@ const RULES: Record<string, IncidentRule> = {
   ...COMPUTE_RULES,
   ...FOUNDER_RULES,
   ...VETERAN_RULES,
+  ...TRAINING_RULES,
 };
 
 /** True when a type has a rule (every CONTENT §22 incident does). */
@@ -61,10 +64,12 @@ export function raiseIncident(
   scopeKind: IncidentScopeKind,
   scope: string,
   data: Record<string, number | string> = {},
+  deadlineWeeks: number = INCIDENTS.deadlineWeeks,
 ): Incident | undefined {
   const spec = INCIDENT_SPECS[type];
   const rule = RULES[type];
   if (!spec || !rule || onCooldown(state, type, scope)) return undefined;
+  const training = trainingEventOf(type);
   const week = state.clock.week;
   const sym = state.settings.currency;
   const d = { ...data };
@@ -80,11 +85,11 @@ export function raiseIncident(
     scopeKind,
     scope,
     createdWeek: week,
-    deadlineWeek: week + INCIDENTS.deadlineWeeks,
+    deadlineWeek: week + deadlineWeeks,
     data: d,
     options: spec.options.map((o) => ({
       id: o.id,
-      label: o.label,
+      label: fillTemplate(o.label, spec, d, sym),
       cost: Math.round(costs[o.id] ?? 0),
       effect: fillTemplate(o.effect, spec, d, sym),
     })),
@@ -104,6 +109,8 @@ export function raiseIncident(
     resolveWith(state, inc, managerChoice(state, inc), 'manager');
   } else if (troublesDelegatedToCoo(state, spec)) {
     resolveWith(state, inc, executiveChoice(state, inc), 'executive');
+  } else if (training && delegationOn(state, 'cpo', 'training')) {
+    resolveWith(state, inc, cpoTrainingChoice(state, inc, training), 'executive');
   }
   return inc;
 }

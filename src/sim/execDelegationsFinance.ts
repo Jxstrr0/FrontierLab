@@ -13,6 +13,7 @@
 //   CTO  digital       starts the next digital project when no development is running
 // The CFO's halved statement delay is passive (hq.ts); the dividend proposal is a
 // selector the board meeting reads (governance.ts).
+import { clearToShip } from './execModelEval';
 import {
   DEV_BUDGET_STEP,
   DEV_MIN_WEEKLY,
@@ -148,12 +149,13 @@ export function cpoModels(state: GameState): void {
     );
   }
   const trained = Object.values(u.models)
-    .filter((m) => m.source === 'trained' && m.id !== u.activeModelId)
+    .filter((m) => m.source === 'trained' && m.id !== u.activeModelId && !m.eval?.shelved)
     .sort((a, b) => (a.id < b.id ? -1 : 1));
   for (const m of trained) consider(m.id, modelScore(modelQuality(m), m.costPerCustomer), true);
   if (!best) return;
-  if (best.trained) activateModel(state, best.id);
-  else buyBureauModel(state, best.id, 'cpo');
+  if (best.trained) {
+    if (clearToShip(state, u.models[best.id]!)) activateModel(state, best.id);
+  } else buyBureauModel(state, best.id, 'cpo');
 }
 
 // ─── CTO ──────────────────────────────────────────────────────────────────────
