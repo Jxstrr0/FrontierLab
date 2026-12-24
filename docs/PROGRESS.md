@@ -3,13 +3,37 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, on the way to 1.0.0.0. R0 to R3 and R6 are done; R4 (danger and balance) and R5 (endings) are next, then R6's goals get a last tuning. (v0.5.0.0, save schema 43.) Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
+**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, on the way to 1.0.0.0. R0 to R6 are done; R7 (guides, pitch, phone pass) is next, and R6's goals get a last tuning. (v0.6.0.0, save schema 43.) Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
 **Live URL:** https://frontierlab.longlight.games/
-**Determinism snapshot:** `040da4d866f2ad` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
+**Determinism snapshot:** `1dc06dec22c1e3` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-24 — Race update R4 and R5: real danger and six endings (v0.6.0.0, no schema change)
+You can now lose the race, and every career has somewhere to end.
+- **Falling behind costs you.** Once the best rival's model is well ahead of yours, new customers slow, more of them leave, and the teams' morale drops. A warning comes first, and nothing bites in the first year.
+- **A buyout offer.** Stay far behind for most of a year and the leading lab offers to buy you. You can refuse; each new offer is lower. Selling ends the career.
+- **Safety matters more.** A lab at Restricted or Critical loses contracts, researchers and investors. A risky final run can slip and worry the world.
+- **Six endings:** The Careful Dawn, The Shared Threshold, First at Any Cost, Second Place, The Long Pause and Absorbed. Each is a front page of The Weekly Inference with a career summary and a picture to share. A shelf keeps the ones you've found on this device. You can play on after all but Absorbed.
+- **Old saves:** saves from v0.1.72.1 (schema 40) load and play on. The first year with them is free of the new penalties.
+
+Before and after, median of 20 seeds, 15 years (full tables in RACE_BASELINE.md):
+
+| Bot | Year-5 ARR | Year-10 ARR | Year-15 ARR | Bankrupt | Crosses first (after) | Disasters (after) |
+| --- | ---: | ---: | ---: | ---: | --- | ---: |
+| idle | $7.8M → $6.0M | $15.2M → $3.2M | $28.9M → $1.7M | 0 → 0 | never; offers in 20 of 20 | 5 |
+| turtle | $3.5M → $2.5M | $6.3M → $2.3M | $7.5M → $0.0M | 0 → 15 (year 13) | never; offers in 20 of 20 | 4.5 |
+| steady | $1,132M → $1,137M | $3,763M → $3,777M | $7,424M → $6,104M | 0 → 0 | 20 of 20, year 11.8, 9 safely | 13 |
+| aggressive | $1,108M → $1,134M | $3,727M → $3,703M | $7,400M → $6,457M | 0 → 0 | 18 of 20, year 11.4, 0 safely | 16 |
+| stress | $1,162M → $1,155M | $3,773M → $3,797M | $7,475M → $6,047M | 0 → 0 | 20 of 20, year 11.3, 7 safely | 11.5 |
+| safe (new) | $1,120M | $3,718M | $6,022M | 0 | 14 of 20, year 12.8, 8 safely | 10 |
+| reckless (new) | $494M | $2,942M | $4,662M | 0 | 10 of 20, year 11.9, 0 safely | 30.5 |
+
+- **Against the targets:** all met but one that is close. The idle lab's income peaks in year 5, not year 4, then is down 30% by year 8. Bringing it earlier would have changed the opening, which the plan says to leave alone. Turtle is solvent at year 10 on 19 of 20 seeds; the other bankruptcies come later.
+- **Determinism snapshot** changed on purpose: the danger rules and rival changes move every long run.
+- **Checked:** every ending opened at phone size, with its share picture; no console errors.
 
 ### 2026-12-24 — Race update R6: scenarios and the daily lab (v0.5.0.0, no schema change)
 Two new ways to play again, side by side on the start screen.

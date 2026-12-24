@@ -774,7 +774,7 @@ Every rival has a **race record** (`RivalBank.race`, `src/sim/raceRecord.ts`): a
 | Open | community 85% | 30% | normal(0.26, 0.12) | 0.25 |
 | Copycat | incumbent 50%, disruptor 20% | 30% | normal(0.12, 0.08), or half its gap to the best model if more | 0.35 |
 - **Rushing:** a reckless lab 0.5 or more behind the best model (yours counts) ships 25 points likelier, × 1.5 gain, +0.25 risk.
-- **Each quarter, after releases** (`raceQuarter`): a lab **blows up** with chance risk × 0.25: −0.3 quality, a star off its reviews, risk back to 0.1. Otherwise it may **build on a better open-weights model of yours** (once per model, 40/15/50/80% by style), landing 0.25 short of it and taking on its risk. Within 13 weeks of your launch, a reckless or copycat lab **leaks** its numbers with chance 0.2: 40% of the launch hype goes.
+- **Each quarter, after releases** (`raceQuarter`): a lab **blows up** with chance risk × 0.25: −0.3 quality, risk back to 0.1. Otherwise it may **build on a better open-weights model of yours** (once per model, 40/15/50/80% by style), landing 0.25 short of it and taking on its risk. Within 13 weeks of your launch, a reckless or copycat lab **leaks** its numbers with chance 0.2: 40% of the launch hype goes.
 - **The lead** (`runRace`, weekly): when it passes between you and a rival, their leader says something and it makes the front page. Only once you have trained a model.
 - **They remember:** hiring a rival's researcher moves its regard by −0.12 a star. At −0.2 it is a grudge. Bids for your people come up to 80% more often, and a sore lab is up to 5 times likelier to be the one bidding.
 - **What they ask** (from week 104, once a year at most, 35% a quarter, never the COO's to answer): a careful lab asks for a **pause** of 10 weeks (your runs wait, every lab but the reckless holds its releases, Safety coverage +0.15 for 26 weeks); you can sign and train on, with a 45% chance it comes out when the pause ends (Overall −0.3 for 12 weeks, regard −0.6 with every lab that waited). An open lab offers a **truce** for 52 weeks: no hiring from each other, your new runs start with 0.05 less hidden risk, and it gains 0.1 quality.
@@ -782,23 +782,46 @@ Every rival has a **race record** (`RivalBank.race`, `src/sim/raceRecord.ts`): a
 ### 16.18 Pace, milestones and world risk (race R3)
 - **Pace.** The field keeps a pace whatever its size: the line is the best rival's quality when the race began (`race.from`) + 0.55 a year, and every rival's gain is × `clamp(1 + 0.8 × (line − best rival), 0.35, 1.9)`. A career from an older save starts its line on the day it loads.
 - **Milestones** (`src/data/raceWorld.ts`, `runRaceWorld`, weekly, one a week). The first lab whose model reaches the mark passes it for the whole world: **First Colleague** at 8 (sign-up take-up × 1.08), **The Long Exam** at 10 (every safety tier line + 0.05), **The Quickening** at 12 (rivals ship 8 points likelier with 0.1 more hidden risk). Each is a front page and lasts for good.
-- **World risk** (`WORLD_RISK`, 0–1, from 0.2). Eases 1.2% of the gap toward 0.25 a week. Only the four labs at the front move it: a launch adds 0.06 × (hidden risk − 0.25), yours × 4; a blow-up adds 0.03. Caught cheating +0.05, a pause you meant −0.1, a truce −0.05, the Safety Institute −0.06, a Strong tier −0.0006 a week. Under 0.4 it reads Calm, under 0.7 Tense, then Dangerous: every tier line + 0.05 until it drops.
+- **World risk** (`WORLD_RISK`, 0–1, from 0.2). Eases 1.2% of the gap toward 0.25 a week. Only the four labs at the front move it: a launch adds 0.06 × (hidden risk − 0.25), yours × 4; a blow-up adds 0.03. Caught cheating +0.05, a pause you meant −0.1, a truce −0.05, the Safety Institute −0.06, a Strong tier −0.0012 a week. Under 0.4 it reads Calm, under 0.7 Tense, then Dangerous: every tier line + 0.05 until it drops.
 
 ### 16.19 The Threshold (race R3)
-The finish line: the first model that can do research on its own. It is the last **frontier project** (§16.14: $2B on the price list, 60 weeks, after Meridian, from $1.5B of ARR), so it pays, stalls and overruns like the others. `src/sim/threshold.ts`, numbers in `THRESHOLD` and `FINAL_STEPS`.
+The finish line: the first model that can do research on its own. It is the last **frontier project** (§16.14: $2.8B on the price list, 60 weeks, after Meridian, from $1.5B of ARR), so it pays, stalls and overruns like the others. `src/sim/threshold.ts`, numbers in `THRESHOLD` and `FINAL_STEPS`.
 - **To start:** a model of 11.5, 250,000 GPUs outside the spot market, 5 researchers with 14 stars between them. The board never funds it by itself.
 - **Three ways:**
   | Mode | Weeks × | Cost × | Starting hidden risk | Needs |
   |---|---|---|---|---|
   | Carefully | 1.3 | 1 | 0.22 | an Adequate or Strong safety tier |
-  | Flat out | 0.8 | 1 | 0.55 | |
+  | Flat out | 0.7 | 1 | 0.55 | |
   | With another lab | 1.05 | 0.55 | 0.28 | a truce in force (the friendliest lab joins) |
   - Plus 0.3 × the serving model's own hidden risk.
 - **Three questions** (cases that no executive settles, at a quarter, half and three quarters): bold, steady or careful, each moving weeks and hidden risk. The weekly payment stays the same, so more weeks cost more.
 - **Rivals:** at each quarter start the best rival, once at 12.7, starts its own final run with chance 0.5, one lab at a time: 65 weeks when reckless, 80 copycat, 85 open, 100 careful. A blow-up sets it back 26. A pause it signed holds it.
-- **The first to finish ends the race** (`race.over`: who, when, how, hidden risk, world risk). It is a **safe** crossing with hidden risk under 0.4 in a world under 0.5. Play carries on.
+- **The first to finish ends the race** (`race.over`: who, when, how, hidden risk, world risk). It is a **safe** crossing with hidden risk under 0.4 in a world under 0.6. Play carries on.
 - **Standings** (`raceStanding.ts`): a lab's place on the road is its model's quality from 5 to 12.7 over the first 80%, then its final run. "Around 2038" is its average pace so far, plus 80 weeks for a final run it hasn't begun.
 - **Bids for your researchers** are capped at one a quarter (`RESEARCHERS.maxBids`).
+
+### 16.20 Danger (race R4)
+`src/sim/danger.ts`; numbers in `FALLING_BEHIND`, `BUYOUT` and `SAFETY_BITE`.
+- **Falling behind.** `gap = best rival − your model`. Nothing in the race's first 52 weeks (for an older save, the 52 after it loads). Then `lag = clamp((gap − 0.8) / 3.2, 0, 1)`:
+  - new customers × (1 − 0.85 × lag), churn × (1 + 2 × lag), usage growth × (1 − lag), every team's morale target − 18 × lag.
+  - The **warning** comes first, at a gap of 0.5 (FALLING_BEHIND), and again if you close to 0.2 and slip back.
+- **The buyout offer** (BUYOUT_OFFER, nobody settles it for you): after 40 weeks with lag at 0.5 or more, the lab with the best model offers 90% of what the company is worth. Every refusal takes 15 points off the next one (never under 40%), a year later. Selling pays your share into your own pocket and ends the career (`flags.gameOver = 'absorbed'`). No answer means no.
+- **A bad safety tier bites:** churn × 1.3 at Restricted and × 1.9 at Critical, and each quarter, with chance 0.35 or 0.8 each: one of your five biggest contracts walks, a researcher quits, and a listed lab's sentiment drops 8%.
+- **A risky final run slips:** each quarter with chance 0.35 × its hidden risk it loses 12 weeks and adds 0.08 to world risk.
+- The board never starts another frontier project while your run at the Threshold is ready to go.
+
+### 16.21 Endings (race R5)
+`src/sim/endings.ts` reads which one a career has come to; words in `src/data/endings.ts`, engravings in `src/data/endingArt.ts`.
+| Ending | When |
+|---|---|
+| The Careful Dawn | you cross first, safely (§16.19) |
+| The Shared Threshold | you cross with another lab |
+| First at Any Cost | you cross first, not safely |
+| Second Place | a rival crosses first |
+| The Long Pause | world risk stays at 0.9 or more for 8 weeks: governments end every final run and nobody wins (`race.over.by = 'nobody'`) |
+| Absorbed | you sell the lab |
+- Bankruptcy is not an ending and keeps its own page. Every ending but Absorbed can be played on from. The front page opens once by itself (`race.shown`); the race screen can open it again.
+- The Passport's `career_complete` flag is set by any ending, and stays set on this device once one has been found.
 
 ## 17. People AI
 
@@ -1203,6 +1226,12 @@ Run `npm run balance` with seed 42 and the start city Calgary, unless noted. Off
 | Turtle (no Enterprise contracts) | profitable by year 5, but < 40% of steady's year-5 equity | strategyTargets |
 | Aggressive (launch posture 5, cheapest prices) | more ARR than steady at year 3; its fast growth strains Safety into the Watch tier or worse at some point | strategyTargets |
 | Recession stress (forced at year 3) | steady never reaches Critical; aggressive reaches Watch or worse and its cash never goes below 0 | strategyTargets |
+| Idle, 20 seeds (race) | ARR peaks by about year 5, is down 30% or more by year 8; most seeds get a buyout offer by year 10 | baseline |
+| Turtle, 20 seeds (race) | solvent at year 10; never crosses the Threshold | baseline |
+| Steady, 20 seeds (race) | crosses in years 10–14 on most seeds | baseline |
+| Aggressive, 20 seeds (race) | crosses sooner than steady, with more disasters | baseline |
+| Safe, 20 seeds (race) | crosses later than aggressive, and more often safely | baseline |
+| Reckless, 20 seeds (race) | sometimes first, never safely | baseline |
 | Every run | corporate cash never < 0; balance identity gap < $1 | balance |
 
 **History.** The bank-era targets (deposits, loans, net interest margin, loan losses, loan-to-deposit, branch counts and total assets) were set in Stages 1–10 and re-cut for one office per city in C2a–C2c; they were replaced by the ARR and safety targets above in C3a–C8d. The full trail is in git history and `docs/archive/CONVERSION_PLAN.md`.

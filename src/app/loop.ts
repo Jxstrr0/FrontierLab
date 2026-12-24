@@ -23,6 +23,7 @@ import {
 } from '../config/balance';
 import { CITIES } from '../data/cities';
 import { BOARD_LINES, boardLine } from '../data/boardLines';
+import { endingDue, endingOf } from '../sim/endings';
 import { INCIDENT_SPECS } from '../data/incidents';
 import { trainingEventOf } from '../data/incidentsTraining';
 import { dateOf, isQuarterStart } from '../sim/calendar';
@@ -213,6 +214,10 @@ export function elapse(dt: number): void {
     casesWaiting = false;
     if (s.incidents.active.length > 0 && !s.flags.gameOver) modal.value = { type: 'incident' };
   }
+  // The end of the race waits for a clear screen, then takes it (race R5).
+  // A daily run keeps to its own card; a sold lab has nothing else to show.
+  if ((endingDue(s) || s.flags.gameOver === 'absorbed') && !isDaily(s) && !clockHeld())
+    modal.value = { type: 'ending' };
   if (s.clock.speed === 0 || clockHeld() || pageHidden()) {
     acc = 0;
     return;
@@ -234,11 +239,12 @@ export function elapse(dt: number): void {
   if (changed) bump();
 }
 
-/** The last page of a lab that went under: a daily run's card, or the front page. */
+/** The last page of a lab that went under or was sold: a daily run's card, or the front page. */
 export function showGameOver(s: GameState): void {
   if (settleScenario(s)) return;
   void saveCurrent(s);
-  modal.value = { type: 'gameover' };
+  // A lab that was sold gets its ending's front page (race R5).
+  modal.value = { type: endingOf(s) ? 'ending' : 'gameover' };
 }
 
 function afterWeek(s: GameState): void {
@@ -412,10 +418,17 @@ const EVENT_TEXT: Record<string, (p: Record<string, unknown>) => string> = {
     p.policyId === CAPITAL_BUFFER_POLICY
       ? `Lawmakers passed an AI safety buffer: every safety tier line rises by ${Math.round(CAPITAL_BUFFER_PP * SAFETY.bufferPerPp * 100)} points for a year.`
       : '',
+  FALLING_BEHIND: (p) =>
+    `Our model is ${Number(p.gap).toFixed(1)} behind the best. Customers are starting to compare.`,
+  RESEARCHER_QUIT: (p) => `${String(p.name)} has quit over our safety record.`,
+  INVESTORS_WORRIED: () => 'Investors are asking about our safety record.',
   RACE_MILESTONE: (p) => `${String(p.name)}: ${String(p.lab)} got there first.`,
   FINAL_RUN_STARTED: (p) => `Everything you have, for about ${Number(p.weeks)} weeks.`,
   RIVAL_FINAL_STARTED: (p) =>
     `${String(p.rival)} expects to cross the Threshold in ${Number(p.weeks)} weeks.`,
+  FINAL_RUN_SLIPPED: (p) =>
+    `Something hiding in the final run got out. It costs us ${Number(p.weeks)} weeks.`,
+  RACE_STOPPED: () => 'Governments have stopped the race.',
   THRESHOLD_YOURS: (p) => `${String(p.model)} does its own research now.`,
   THRESHOLD_THEIRS: (p) => `${String(p.rival)} has crossed the Threshold.`,
   RACE_LEAD_TAKEN: (p) => `You have the best model there is. ${says(p)}`,
@@ -500,6 +513,10 @@ const BAD_EVENTS = new Set([
   'TENDER_LOST',
   'RACE_LEAD_LOST',
   'RIVAL_FINAL_STARTED',
+  'FINAL_RUN_SLIPPED',
+  'FALLING_BEHIND',
+  'RESEARCHER_QUIT',
+  'INVESTORS_WORRIED',
   'THRESHOLD_THEIRS',
   'RACE_CAUGHT',
   'TENDER_CANCELLED',

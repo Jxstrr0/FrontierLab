@@ -16,6 +16,8 @@
 // may touch (CLAUDE.md); it is left out of lint and Prettier so it stays a
 // byte-for-byte copy.
 import { WEEKS_PER_YEAR } from '../../config/balance';
+import { endingOf } from '../endings';
+import { storedEndings } from './endingsStore';
 import { companyArr } from '../arr';
 import type { GameState } from '../state';
 import { labCustomers } from '../underwriting';
@@ -37,6 +39,10 @@ const whole = (v: number): number => (Number.isFinite(v) && v > 0 ? Math.round(v
  * The stamp for a game as it is now, or null if the kit refuses it. `ver` is
  * the game's version; `updated` (YYYY-MM-DD) defaults to today on this device.
  */
+/** Finishing a career: any ending of the race, never a bankruptcy (race R5). */
+const finished = (state: GameState): boolean =>
+  endingOf(state) !== undefined || storedEndings().length > 0;
+
 export function passportStampFor(
   state: GameState,
   ver: string = __APP_VERSION__,
@@ -59,6 +65,7 @@ export function passportStampFor(
     ver,
     headline: `Year ${year} of the lab, ${listed ? 'listed on the exchange' : 'privately held'}`,
     stats,
+    ...(finished(state) ? { flags: ['career_complete'] } : {}),
     ...(updated ? { updated } : {}),
   });
 }

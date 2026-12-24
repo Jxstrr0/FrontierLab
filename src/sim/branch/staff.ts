@@ -11,6 +11,7 @@ import {
   SKILL,
   VISIT_APP,
 } from '../../config/balance';
+import { lagMorale } from '../danger';
 import { CITIES } from '../../data/cities';
 import { EQUIPMENT } from '../../data/equipment';
 import { holdTopStaff } from '../devStaff';
@@ -69,7 +70,8 @@ export function updateStaff(state: GameState, branch: Branch): number {
       MORALE.wageSwing * dtanh(MORALE.wageSteep * (ratio - 1)) +
       MORALE.managerPeople * (people - 50) -
       MORALE.waitPenalty * Math.max(0, branch.waitIndex - 1) -
-      (mgr ? 0 : MORALE.noManager) +
+      (mgr ? 0 : MORALE.noManager) -
+      lagMorale(state) +
       mods.morale,
     0,
     100,

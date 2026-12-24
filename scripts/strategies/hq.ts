@@ -35,7 +35,8 @@ const TARGET_K = 0.95;
 /** Office buildings worth leasing have at least this many floors. */
 const MIN_FLOORS = 7;
 
-export function manageHq(state: GameState): void {
+/** `safety` scales the Safety floor's staff against what full coverage needs. */
+export function manageHq(state: GameState, safety = 1): void {
   const ramp = founderRamp(state);
   if (ramp <= 0 && Object.keys(state.offices).length === 0) return;
   // Only the uncovered share counts at a partial ramp: k needed for k′ = TARGET_K.
@@ -50,7 +51,9 @@ export function manageHq(state: GameState): void {
     const perHead =
       (HQ_COVERAGE.skillBase + (HQ_COVERAGE.skillSlope * d.skill) / 100) *
       (HQ_COVERAGE.moraleBase + (HQ_COVERAGE.moraleSlope * d.morale) / 100);
-    const want = Math.ceil((requiredStaff(state, id) * kNeeded * HEADROOM) / perHead);
+    const want = Math.ceil(
+      (requiredStaff(state, id) * kNeeded * HEADROOM * (id === 'risk' ? safety : 1)) / perHead,
+    );
     if (want > deptDesks(state, id)) addFloorFor(state, id);
     cmd.setDeptTarget(state, id, want);
   }

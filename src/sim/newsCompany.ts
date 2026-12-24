@@ -528,6 +528,10 @@ function lossWhy(reason: string, to: string): string {
   if (reason === 'failed') return 'ended when the business closed its doors';
   if (reason === 'outage')
     return to ? `walked to ${to} after this week’s outage` : 'walked after this week’s outage';
+  if (reason === 'safety')
+    return to
+      ? `moved to ${to}, citing the lab’s safety record`
+      : 'ended over the lab’s safety record';
   if (reason === 'office') return 'ended when the local sales office closed';
   return to ? `went to ${to} at its renewal` : 'was not renewed';
 }

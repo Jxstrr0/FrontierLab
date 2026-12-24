@@ -15,6 +15,10 @@
   border-color: var(--oxblood);
   color: var(--oxblood-text);
 }
+.hud-race.is-slipping {
+  border-color: var(--amber);
+  color: var(--amber);
+}
 .rc-road {
   display: flex;
   flex-direction: column;

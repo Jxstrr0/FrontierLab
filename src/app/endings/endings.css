@@ -1,0 +1,50 @@
+/* The endings: their front page, the career below it and the title's shelf (R5). */
+.ending-art {
+  --ending-paper: #efe9dd;
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: var(--space-3) 0 0;
+  color: var(--ledger-ink);
+}
+.ending-sum {
+  margin-top: var(--space-4);
+}
+.ending-new {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  text-align: center;
+  font-weight: 700;
+  color: var(--brass);
+  border: 1.5px solid var(--brass);
+  border-radius: var(--radius-card);
+}
+.ending-shelf {
+  list-style: none;
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4) var(--space-3);
+}
+.ending-shelf li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.ending-plate {
+  aspect-ratio: 320 / 170;
+  display: grid;
+  place-items: center;
+  background: #efe9dd;
+  border: 1px solid var(--hairline);
+  color: var(--ivory-dim);
+  font-family: var(--font-display);
+  font-size: 32px;
+}
+.ending-plate .ending-art {
+  margin: 0;
+}
+.ending-shelf li:not(.is-found) .ending-plate {
+  background: var(--track);
+}

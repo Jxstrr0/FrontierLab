@@ -30,4 +30,5 @@ export * from './dev';
 export * from './dataCenters';
 export * from './training';
 export * from './projects';
+export * from './race';
 export * from './talent';

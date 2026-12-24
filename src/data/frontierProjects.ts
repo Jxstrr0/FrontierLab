@@ -149,7 +149,7 @@ const list: FrontierProject[] = [
     name: 'The Threshold',
     blurb: 'The first model that can do research on its own. After it, nobody is sure.',
     rewardText: 'The finish line. Whoever crosses it first decides how this goes.',
-    cost: 2_000_000_000,
+    cost: 2_800_000_000,
     weeks: 60,
     minArr: 1_500_000_000,
     requires: 'meridian',

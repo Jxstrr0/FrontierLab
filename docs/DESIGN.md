@@ -811,4 +811,8 @@ Add one dated line per decision. Never delete entries; supersede them.
 - 2026-12-24 (race R6): **A daily run is two years long and always judged on ARR.** Two years is about ten minutes at 4×. Model quality over two years mostly comes down to whether one training run landed, which is luck more than play.
 - 2026-12-24 (race R6): **A daily run can be left and picked up, and the first finish counts.** Counting the first start would punish a phone that closes the page. The run saves every week, so reloading doesn't undo a mistake.
 - 2026-12-24 (race R6): **Scenarios are ordinary games with a different first day**, except Open weights only, which is one rule at launch. They need no upkeep when the simulation changes, only their medal numbers do.
-
+- 2026-12-24 (race R4): **Danger and endings shipped together.** Being bought out ends a career, so it needed its ending page the same day.
+- 2026-12-24 (race R4): **A rival's blow-up no longer costs it a review star.** It already loses customers, talent and time, and the lost star made the field weaker every year.
+- 2026-12-24 (race R4): **A risky final run can slip.** Rushing is still quicker on average, but no longer a sure win.
+- 2026-12-24 (race R4): **The board leaves the project slot free once you can start on the Threshold.** Otherwise a delegated lab could lock itself out of the finish line for a year.
+- 2026-12-24 (race R5): **Several endings, and play can go on after all but Absorbed** (owner's call). Bankruptcy keeps its own page and is not an ending.

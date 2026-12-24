@@ -2,7 +2,7 @@
 // the last frontier project with a way of running it, three questions on the
 // way and a serious entry price in model, compute, people and money. Rivals far
 // enough along start runs of their own. The first to finish ends the race.
-import { FINAL_STEPS, THRESHOLD as T } from '../config/balance';
+import { FINAL_STEPS, THRESHOLD as T, WORLD_RISK } from '../config/balance';
 import { THRESHOLD_ID } from '../data/frontierProjects';
 import { FINAL_ORDER } from '../data/incidentsFinal';
 import type { FinalMode } from '../data/raceWorld';
@@ -11,7 +11,7 @@ import { pushEvent } from './events';
 import { raiseIncident } from './incidents';
 import { clamp } from './math';
 import { raceOf, waitsOutPause } from './raceRecord';
-import { worldRisk } from './raceWorld';
+import { moveWorldRisk, worldRisk } from './raceWorld';
 import { stream } from './rng';
 import type { GameState, RaceResult, RivalBank } from './state';
 import { yourResearchers } from './talent';
@@ -101,12 +101,34 @@ export function beginFinal(state: GameState, mode: FinalMode): void {
 export function runThreshold(state: GameState): void {
   if (state.race.over) return;
   const active = state.projects.active;
+  if (tooDangerous(state)) return stopRace(state);
   if (state.race.final && active?.id !== THRESHOLD_ID) {
     if (state.projects.done.includes(THRESHOLD_ID)) return cross(state);
     delete state.race.final; // Cancelled.
   }
   if (state.race.final && active) askNext(state, active.weeksDone / active.weeks);
   rivalFinals(state);
+}
+
+/** World risk has sat at the top of the gauge for too long. */
+function tooDangerous(state: GameState): boolean {
+  const race = state.race;
+  race.redWeeks = worldRisk(state) >= WORLD_RISK.stopAt ? (race.redWeeks ?? 0) + 1 : 0;
+  return race.redWeeks >= WORLD_RISK.stopWeeks;
+}
+
+/** The Long Pause: every run at the Threshold ends, yours included, and nobody wins. */
+function stopRace(state: GameState): void {
+  if (state.projects.active?.id === THRESHOLD_ID) delete state.projects.active;
+  delete state.race.final;
+  for (const r of Object.values(state.rivals)) if (r.race) delete r.race.final;
+  state.race.over = {
+    by: 'nobody',
+    week: state.clock.week,
+    world: worldRisk(state),
+    safe: false,
+  };
+  pushEvent(state, 'RACE_STOPPED', { lab: state.meta.bankName }, 1);
 }
 
 function askNext(state: GameState, share: number): void {
@@ -183,9 +205,22 @@ function rivalFinals(state: GameState): void {
   }
 }
 
+/** Quarter start: what is hiding in your run may show itself, and cost weeks to put right. */
+function slip(state: GameState): void {
+  const run = state.race.final;
+  const active = state.projects.active;
+  if (!run || active?.id !== THRESHOLD_ID) return;
+  if (!stream(state, 'race').chance(run.risk * T.slip)) return;
+  stepFinal(state, T.slipWeeks, 0);
+  moveWorldRisk(state, T.slipWorld);
+  pushEvent(state, 'FINAL_RUN_SLIPPED', { lab: state.meta.bankName, weeks: T.slipWeeks }, 2);
+}
+
 /** Quarter start: the best rival, far enough along, may begin its own final run. */
 export function rivalFinalsQuarter(state: GameState): void {
-  if (state.race.over || rivalOnFinal(state)) return;
+  if (state.race.over) return;
+  slip(state);
+  if (rivalOnFinal(state)) return;
   const best = field(state)[0];
   if (!best || best.model!.quality < T.rivalQuality) return;
   if (best.id === state.race.final?.partner) return;

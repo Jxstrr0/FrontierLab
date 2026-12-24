@@ -3,15 +3,25 @@
 // data/ledgerTemplatesRace.ts.
 import { NEWS_PRIORITY as P } from '../config/balance';
 import { RACE_TEMPLATES } from '../data/ledgerTemplatesRace';
+import { compactMoney } from './incident/text';
 import { num, str, type NewsContext, type Story } from './newsStory';
 
 /** Stories about you lead the page; ones between rivals sit lower. */
-const ABOUT_YOU = new Set(['RACE_LEAD_TAKEN', 'RACE_LEAD_LOST', 'RACE_CAUGHT', 'RACE_PAUSED']);
+const ABOUT_YOU = new Set([
+  'RACE_LEAD_TAKEN',
+  'RACE_LEAD_LOST',
+  'RACE_CAUGHT',
+  'RACE_PAUSED',
+  'FALLING_BEHIND',
+  'RESEARCHER_QUIT',
+  'INVESTORS_WORRIED',
+]);
 /** The front page, whatever else happened. */
 const FRONT_PAGE = new Set([
   'FINAL_RUN_STARTED',
   'RIVAL_FINAL_STARTED',
   'THRESHOLD_YOURS',
+  'RACE_STOPPED',
   'THRESHOLD_THEIRS',
 ]);
 
@@ -43,6 +53,8 @@ export function raceStories(ctx: NewsContext): Story[] {
         name: str(p.name, 'A researcher'),
         quote: str(p.quote),
         weeks: String(num(p.weeks)),
+        gap: num(p.gap).toFixed(1),
+        price: compactMoney(num(p.price), ctx.state.settings.currency),
       },
     });
   }

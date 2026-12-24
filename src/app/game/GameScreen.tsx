@@ -7,6 +7,7 @@ import { VacationHomePanel } from '../personal/VacationHomePanel';
 import { WealthPanel } from '../personal/WealthPanel';
 import { PortfolioPanel } from '../investment/PortfolioPanel';
 import { MilestonesPanel } from '../milestones/MilestonesPanel';
+import { EndingModal } from '../endings/EndingModal';
 import { RacePanel } from '../race/RacePanel';
 import { ProjectsPanel } from '../projects/ProjectsPanel';
 import { AirportPanel } from '../airport/AirportPanel';
@@ -177,5 +178,6 @@ function ModalHost() {
   if (m.type === 'boardMeeting') return <BoardMeetingModal />;
   if (m.type === 'annual') return <AnnualReport year={m.year} />;
   if (m.type === 'scenario') return <ScenarioModal />;
+  if (m.type === 'ending') return <EndingModal />;
   return <GameOverModal />;
 }

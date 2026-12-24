@@ -53,6 +53,7 @@ export const MOMENT_TEXT = {
   lead: { stamp: 'First', title: 'You lead the race' },
   passed: { stamp: 'Passed', title: 'You’ve lost the lead' },
   raceMilestone: 'World first',
+  behind: { stamp: 'Behind', title: 'We’re losing touch' },
   finalYours: { stamp: 'Begun', title: 'Your final run' },
   finalTheirs: { stamp: 'Warning', title: 'A rival’s final run' },
   crossed: { stamp: 'Threshold', title: 'You crossed it' },

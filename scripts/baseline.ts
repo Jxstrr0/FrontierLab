@@ -30,13 +30,29 @@ interface Run {
   peakYear: number;
   /** Share of ARR lost between the peak and the end of the run. */
   fall: number;
+  /** The same by the end of year 8. */
+  fallBy8: number;
   /** Year-ends spent with the best model of any lab. */
   yearsLeading: number;
   /** How the race ended, if it did: year, who, and whether it was a safe crossing. */
-  race?: { year: number; you: boolean; safe: boolean; mode?: string };
+  race?: { year: number; you: boolean; nobody: boolean; safe: boolean; mode?: string };
   /** Year each milestone was passed. */
   milestones: number[];
+  /** Jailbreaks, lawsuits, leaks and regulator cases over the run, up to the finish of the race. */
+  disasters: number;
+  /** Year of the first buyout offer. */
+  offer?: number;
 }
+
+/** Cases a careful lab sees less of. */
+const DISASTERS = new Set([
+  'JAILBREAK',
+  'HALLUCINATION_SUIT',
+  'WEIGHTS_LEAK',
+  'REGULATOR_LETTER',
+  'REGULATOR_AUDIT',
+  'RECAP_OFFER',
+]);
 
 function play(name: string, seed: number, years: number): Run {
   const strategy = STRATEGIES[name];
@@ -46,12 +62,16 @@ function play(name: string, seed: number, years: number): Run {
   const out: Year[] = [];
   let failed: number | undefined;
   const seen = new Set<string>();
+  let offer: number | undefined;
+  let disasters = 0;
   let incidents = 0;
   for (let w = 1; w <= years * 52; w++) {
     advanceWeeks(state, 1);
     for (const i of state.incidents.active) {
       if (seen.has(i.id)) continue;
       seen.add(i.id);
+      if (DISASTERS.has(i.type) && !state.race.over) disasters += 1;
+      if (i.type === 'BUYOUT_OFFER') offer ??= w / 52;
       incidents += 1;
     }
     strategy.weekly(state);
@@ -75,14 +95,18 @@ function play(name: string, seed: number, years: number): Run {
     years: out,
     failed,
     peakYear: arr.indexOf(peak) + 1,
+    fallBy8: peak > 0 ? 1 - (arr[7] ?? arr.at(-1)!) / peak : 0,
     fall: peak > 0 ? 1 - arr.at(-1)! / peak : 0,
     yearsLeading: out.filter((y) => y.quality >= y.rival).length,
     race: state.race.over && {
       year: state.race.over.week / 52,
       you: state.race.over.by === 'you',
+      nobody: state.race.over.by === 'nobody',
       safe: state.race.over.safe,
       mode: state.race.over.mode,
     },
+    offer,
+    disasters,
     milestones: Object.values(state.race.milestones ?? {}).map((m) => m.week / 52),
   };
 }
@@ -98,7 +122,7 @@ const P = (x: number) => `${(x * 100).toFixed(0)}%`;
 /** "The Threshold: you 14 of 20 (median year 11.8, 12 safely), a rival 6 (median year 14.2)." */
 function raceLine(runs: Run[]): string {
   const side = (you: boolean) => {
-    const won = runs.filter((r) => r.race?.you === you);
+    const won = runs.filter((r) => r.race && !r.race.nobody && r.race.you === you);
     const when = won.length
       ? `median year ${median(won.map((r) => r.race!.year)).toFixed(1)}, `
       : '';
@@ -108,7 +132,10 @@ function raceLine(runs: Run[]): string {
     const at = runs.flatMap((r) => r.milestones[i] ?? []);
     return at.length ? median(at).toFixed(1) : 'never';
   });
-  return `Threshold: you ${side(true)}, a rival ${side(false)}. Milestones in years ${passed.join(', ')}.`;
+  const offers = runs.flatMap((r) => r.offer ?? []);
+  const offered = `${offers.length} of ${runs.length}${offers.length ? ` (median year ${median(offers).toFixed(1)}, ${offers.filter((y) => y <= 10).length} by year 10)` : ''}`;
+  const stopped = runs.filter((r) => r.race?.nobody).length;
+  return `Threshold: you ${side(true)}, a rival ${side(false)}, stopped by governments ${stopped}. Milestones in years ${passed.join(', ')}. Buyout offers: ${offered}. Disasters: ${median(runs.map((r) => r.disasters))}.`;
 }
 
 function report(name: string, runs: Run[], years: number): string {
@@ -138,7 +165,7 @@ function report(name: string, runs: Run[], years: number): string {
   const led = median(runs.map((r) => r.yearsLeading));
   lines.push(
     '',
-    `Bankrupt: ${failed.length} of ${runs.length}${when}. ARR peaks in year ${peak} and ends ${fall} below the peak. Year-ends with the best model: ${led} of ${years}.`,
+    `Bankrupt: ${failed.length} of ${runs.length}${when}. ARR peaks in year ${peak} and ends ${fall} below the peak (${P(median(runs.map((r) => r.fallBy8)))} by year 8). Year-ends with the best model: ${led} of ${years}.`,
     '',
     raceLine(runs),
     '',

@@ -14,6 +14,7 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { CITIES, START_CITIES } from '../../data/cities';
 import { latestSlot, loadCoverIndex, loadFromSlot, saveCoverIndex } from '../saves';
+import { EndingsShelf } from '../endings/EndingsShelf';
 import { screen, setGame, toast } from '../store';
 import { ToastHost } from '../components';
 import { openCredits } from '../credits/openCredits';
@@ -106,6 +107,7 @@ export function TitleScreen() {
                 New game
               </button>
             )}
+            <EndingsShelf class="btn btn-secondary" />
             <button class="btn btn-secondary" type="button" onClick={() => openCredits('title')}>
               Credits
             </button>
