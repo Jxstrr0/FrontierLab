@@ -56,7 +56,7 @@ function play(name: string, seed: number, years: number): Run {
       equity: balanceSheet(state).equity,
       cash: state.company.cash,
       quality: modelQuality(activeModel(state)),
-      rival: bestRivalModel(state),
+      rival: bestRivalModel(state) ?? 0,
       safety: state.company.safetyRatio,
       incidents,
     });

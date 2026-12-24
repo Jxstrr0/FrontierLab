@@ -160,7 +160,7 @@ const BANK_TEMPLATES = {
       b: "The lab borrowed {amount} on the {cb}'s emergency credit line this week.",
     },
     {
-      h: '{bank} turns to the lender of last resort',
+      h: '{bank} turns to emergency credit',
       b: "Finance drew {amount} on the {cb}'s emergency credit line. A draw like that is noticed, and rivals will not forget it soon.",
     },
     {
