@@ -124,6 +124,10 @@ export function handleIncidents(
       cmd.resolveIncident(state, inc.id, leaningChoice(state, inc, training, lean));
       continue;
     }
+    if (inc.type.startsWith('FINAL_')) {
+      cmd.resolveIncident(state, inc.id, lean);
+      continue;
+    }
     const own = fixed[inc.type];
     const pick =
       own && !optionBlocker(state, inc, own)

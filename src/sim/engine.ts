@@ -63,6 +63,8 @@ import { runTraining } from './training';
 import { runProjects } from './projects';
 import { runRegions } from './regions';
 import { boardCapitalReview } from './incident/capitalReview';
+import { runRaceWorld } from './raceWorld';
+import { rivalFinalsQuarter, runThreshold } from './threshold';
 import { raceQuarter, runRace } from './rivalRace';
 import { rivalModelsQuarter } from './rivalModels';
 import { runTalent, talentQuarter } from './talent';
@@ -122,7 +124,9 @@ export function weeklyTick(state: GameState): void {
   runTraining(state); // 7 (training runs, C6b)
   runModelEvals(state); // 7 (tests and fixes on trained models, §16.12)
   runProjects(state); // 7 (frontier projects, §16.14)
+  runThreshold(state); // 7 (the final run, yours and theirs, §16.19)
   updateModels(state);
+  runRaceWorld(state); // 7 (milestones and world risk, §16.18)
   runRace(state); // 7 (who leads the board, §16.17)
   updateAppRating(state);
   runBrandMarketing(state); // 8 (brand marketing)
@@ -153,6 +157,7 @@ export function weeklyTick(state: GameState): void {
     rivalsQuarter(state); // 13 (rival earnings and failures)
     talentQuarter(state); // 13 (the talent war, C6c)
     rivalModelsQuarter(state); // 13 (rival model releases, by race style, R2)
+    rivalFinalsQuarter(state); // 13 (rivals start at the Threshold, §16.19)
     raceQuarter(state); // 13 (blow-ups, copies, leaks and offers, §16.17)
     renewalSeason(state); // 13 (the renewal season for business contracts, C5b)
     tendersQuarter(state); // 13 (public tenders, §11.7)

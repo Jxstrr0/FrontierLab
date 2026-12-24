@@ -11,6 +11,7 @@ import { pushEvent } from './events';
 import { addEffect } from './incident/effects';
 import { clamp } from './math';
 import { cutRivalPlans } from './priceWar';
+import { launchRisk } from './raceWorld';
 import { bestRivalModel } from './rivalModels';
 import type { GameState, UnderwritingModel } from './state';
 
@@ -36,6 +37,7 @@ export function maybeLaunch(state: GameState, model: UnderwritingModel, prevId: 
   if (model.source !== 'trained' || model.launchedWeek !== undefined) return;
   const L = MODEL_LAUNCH;
   const q = quality(model);
+  if (model.eval) launchRisk(state, q, model.eval.risk, true);
   const gain = q - quality(state.underwriting.models[prevId]);
   const headroom = hypeSize(L.headroomBase, L.headroomPerPoint, L.headroomMax, gain);
   const awareness = hypeSize(L.awarenessBase, L.awarenessPerPoint, L.awarenessMax, gain);

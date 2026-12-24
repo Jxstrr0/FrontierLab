@@ -3,13 +3,25 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, on the way to 1.0.0.0. R0 to R2 are done; R3 (the race itself) is next. (v0.3.0.0, save schema 42.) Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
+**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, on the way to 1.0.0.0. R0 to R3 are done; R4 (danger and balance) is next. (v0.4.0.0, save schema 43.) Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
 **Live URL:** https://frontierlab.longlight.games/
-**Determinism snapshot:** `0b60b1996b3613` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
+**Determinism snapshot:** `040da4d866f2ad` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-24 — Race update R3: the race itself (v0.4.0.0, schema 43)
+There is a finish line now, everyone is heading for it, and you can see where you stand.
+- **The race screen:** every lab on the road to the Threshold, with its leader's face and the year it gets there at this pace. A small chip under your cash ("2nd, 0.4 behind") opens it.
+- **Three milestones:** First Colleague, The Long Exam and The Quickening. The first lab past each makes the front page and changes the world for everyone.
+- **World risk:** a gauge that risky launches push up and tests, fixes, pauses and truces bring down. When it's dangerous, every safety tier gets harder to hold.
+- **Your final run:** the last frontier project. It needs a model of 11.5, 250,000 GPUs, five good researchers and a few billion dollars. Go carefully, flat out, or together with a lab you have a truce with. Three hard questions come up on the way.
+- **Rivals run too.** The best one starts its own final run when it's ready, with a warning on the front page and the chip in red.
+- **What happens after:** for now the race is recorded and play carries on. The endings come in R5.
+- **Timing (6 seeds):** steady and aggressive labs cross around year 12. If nobody runs, a rival does around year 14.6, which is the plan's "about year 15".
+- **Fewer calls about researchers:** at most one rival bid reaches you each quarter.
+- **Old saves:** the race starts from the day the save loads, so an old career has the same years ahead as a new one.
 
 ### 2026-12-24 — Race update R2: rivals with a face (v0.3.0.0, schema 42)
 Rival labs were names on a list that crept up 0.15 a year. Now they are people in a race.

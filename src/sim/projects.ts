@@ -5,7 +5,7 @@
 // Gigawatt Campus adds GPUs to the pool (its power billed weekly), the Safety
 // Institute cuts exposure and company incident chances, and the Global Edge
 // Network lifts Service in every office. Tick step 7, after training.
-import { DATA_CENTER, FRONTIER_PROJECTS, MODEL_RADAR_MAX } from '../config/balance';
+import { DATA_CENTER, FRONTIER_PROJECTS, MODEL_RADAR_MAX, WORLD_RISK } from '../config/balance';
 import {
   FRONTIER_PROJECT_LIST,
   FRONTIER_PROJECTS_BY_ID,
@@ -16,8 +16,10 @@ import { isQuarterStart } from './calendar';
 import { pushEvent } from './events';
 import { spend } from './ledger';
 import { listPrice } from './nominal';
+import { moveWorldRisk } from './raceWorld';
 import { stream } from './rng';
 import type { ActiveProject, GameState } from './state';
+import { thresholdBlock } from './threshold';
 
 /** The finished projects' specs. */
 function finished(state: GameState): FrontierProject[] {
@@ -73,7 +75,8 @@ export function projectBlock(state: GameState, spec: FrontierProject): string | 
     return `Needs ${FRONTIER_PROJECTS_BY_ID[spec.requires]?.name ?? spec.requires} first.`;
   if (companyArr(state) < spec.minArr) return 'ARR too low.';
   if (state.projects.active) return 'Another project is under way.';
-  return undefined;
+  // The finish line asks for more than money (race R3).
+  return spec.reward.kind === 'threshold' ? thresholdBlock(state) : undefined;
 }
 
 /** Today's price of a project: its base cost on the home price list. */
@@ -86,10 +89,13 @@ export function projectUpfront(state: GameState, spec: FrontierProject): number 
   return (projectPrice(state, spec.id) / spec.weeks) * FRONTIER_PROJECTS.startWeeks;
 }
 
-/** The first project in list order that could start now, cash included. */
+/** The first project in list order that could start now, cash included; never the Threshold, which is yours to call. */
 export function nextStartableProject(state: GameState): FrontierProject | undefined {
   return FRONTIER_PROJECT_LIST.find(
-    (p) => !projectBlock(state, p) && state.company.cash >= projectUpfront(state, p),
+    (p) =>
+      p.reward.kind !== 'threshold' &&
+      !projectBlock(state, p) &&
+      state.company.cash >= projectUpfront(state, p),
   );
 }
 
@@ -149,6 +155,7 @@ export function runProjects(state: GameState): void {
   if (active.weeksDone >= active.weeks) {
     delete state.projects.active;
     state.projects.done.push(spec.id);
+    if (spec.reward.kind === 'safety') moveWorldRisk(state, WORLD_RISK.institute);
     pushEvent(state, 'PROJECT_DONE', { bank, projectId: spec.id, name: spec.name }, 1);
   }
 }

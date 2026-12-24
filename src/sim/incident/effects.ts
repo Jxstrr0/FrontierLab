@@ -10,6 +10,7 @@
 //   pulled        branch id; target a product id: not sold and earning nothing (DEEPFAKE)
 //   gpuDerate     data center id: share of its GPUs out of action (DC_FIRE)
 import { BANK_RUN, FRONTIER_PROJECTS } from '../../config/balance';
+import { raceTakeup } from '../raceWorld';
 import { hasInstitute } from '../projects';
 import type { RatingCategory } from '../../data/types';
 import type { Branch, GameState, TimedEffect } from '../state';
@@ -74,7 +75,7 @@ export function isClosed(state: GameState, branchId: string): boolean {
 
 /** Take-up multiplier for a base product (card fraud freeze). */
 export function takeupMult(state: GameState, baseProductId: string): number {
-  return productOf(active(state, 'takeup', ['company'], baseProductId));
+  return productOf(active(state, 'takeup', ['company'], baseProductId)) * raceTakeup(state);
 }
 
 /** Probability multiplier for an incident type at a scope (firmware, forensic firm). */

@@ -7,6 +7,7 @@
 export { INCIDENT_PARAMS } from './incidentParams';
 import { PRICE_WAR } from '../config/balance';
 import { AI_SPECS } from './incidentsAi';
+import { FINAL_SPECS } from './incidentsFinal';
 import { RACE_SPECS } from './incidentsRace';
 import { TRAINING_SPECS } from './incidentsTraining';
 import { FOUNDER_SPECS } from './incidentsFounder';
@@ -539,4 +540,5 @@ export const INCIDENT_SPECS: Record<string, IncidentSpec> = {
   ...VETERAN_SPECS,
   ...TRAINING_SPECS,
   ...RACE_SPECS,
+  ...FINAL_SPECS,
 };

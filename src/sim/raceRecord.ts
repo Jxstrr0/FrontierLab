@@ -21,6 +21,8 @@ export function raceOf(state: GameState, rival: RivalBank): RivalRace {
 /** Every rival's record, in a fixed order (new games and the 41 → 42 migration). */
 export function seedRace(state: GameState): void {
   state.race ??= {};
+  const best = Math.max(0, ...Object.values(state.rivals).map((r) => r.model?.quality ?? 0));
+  state.race.from ??= { week: state.clock.week, quality: best };
   for (const r of Object.values(state.rivals).sort((a, b) => (a.id < b.id ? -1 : 1)))
     raceOf(state, r);
 }

@@ -10,7 +10,7 @@ import { projectBlock, projectWeekly } from '../../sim/projects';
 import type { ActiveProject } from '../../sim/state';
 import { Badge, Card, Confirm, Panel, Row, StatBar } from '../components';
 import { money } from '../format/format';
-import { act, closePanel, toast, useGame } from '../store';
+import { act, closePanel, openPanel, toast, useGame } from '../store';
 import './projects.css';
 
 export function ProjectsPanel() {
@@ -107,6 +107,14 @@ function ProjectCard(p: { id: string }) {
           <Row label="Weekly payment" value={money(price / spec.weeks, sym)} />
           {why ? (
             <p class="small muted fp-why">{why}</p>
+          ) : spec.reward.kind === 'threshold' ? (
+            <button
+              type="button"
+              class="btn btn-primary btn-block"
+              onClick={() => openPanel({ type: 'race' })}
+            >
+              Plan it on the race screen
+            </button>
           ) : (
             <button
               type="button"

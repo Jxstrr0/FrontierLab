@@ -2,13 +2,15 @@
 // how its leader feels about you, and the moves they make between releases:
 // blow-ups, building on your open weights, leaks that spoil a launch, a call to
 // pause and a research truce. Releases themselves are in rivalModels.ts.
-import { RACE, RACE_ASKS, RACE_STYLE_NUMBERS } from '../config/balance';
+import { RACE, RACE_ASKS, RACE_STYLE_NUMBERS, WORLD_RISK } from '../config/balance';
 import { RACE_WORDS, type RaceStyle } from '../data/raceStyles';
 import { pushEvent } from './events';
 import { addEffect } from './incident/effects';
 import { raiseIncident } from './incidents';
 import { leaderboard } from './leaderboard';
 import { clamp } from './math';
+import { atFront, moveWorldRisk } from './raceWorld';
+import { setBackFinal } from './threshold';
 import { raceOf } from './raceRecord';
 import { stream } from './rng';
 import type { GameState, RivalBank } from './state';
@@ -78,8 +80,10 @@ export function raceQuarter(state: GameState): void {
 function blowUp(state: GameState, r: RivalBank): void {
   const race = raceOf(state, r);
   const m = r.model!;
+  if (atFront(state, m.quality)) moveWorldRisk(state, WORLD_RISK.blowUp);
   m.quality = Math.max(1, m.quality - RACE.blowUpQuality);
   race.risk = RACE.riskAfterBlowUp;
+  setBackFinal(r);
   r.appRating = Math.max(1, r.appRating - 1) as RivalBank['appRating'];
   const quote = say(state, r, 'blowUp');
   pushEvent(
@@ -191,6 +195,7 @@ function settlePause(state: GameState): void {
   delete race.cheating;
   const A = RACE_ASKS;
   if (!stream(state, 'race').chance(A.caught)) return;
+  moveWorldRisk(state, WORLD_RISK.cheat);
   addEffect(state, 'rating', 'company', -A.caughtOverall, A.caughtWeeks, 'overall');
   const cross = activeRivals(state).filter((r) => raceOf(state, r).style !== 'reckless');
   for (const r of cross) warm(state, r, A.caughtRegard);

@@ -3,10 +3,17 @@
 // rival model is the frontier, and how far it has risen since the game began
 // raises the bar your own model is judged against (price headroom, the Model
 // rating, contract chances). The benchmark leaderboard ranks every lab.
-import { RACE, RACE_STYLE_NUMBERS, RIVAL_MODEL } from '../config/balance';
+import {
+  RACE,
+  RACE_MILESTONE_FX,
+  RACE_STYLE_NUMBERS,
+  RIVAL_MODEL,
+  WEEKS_PER_YEAR,
+} from '../config/balance';
 import { MODEL_FAMILIES, RIVAL_START_GENERATION } from '../data/modelNames';
 import { pushEvent } from './events';
 import { clamp } from './math';
+import { launchRisk, passed } from './raceWorld';
 import { raceOf, waitsOutPause } from './raceRecord';
 import { stream, type Rng } from './rng';
 import { rivalResearchGain } from './talent';
@@ -66,6 +73,18 @@ export function seedRivalModels(state: GameState): void {
   state.training.frontierBase = bestRivalModel(state) ?? RIVAL_MODEL.startQuality;
 }
 
+/**
+ * §16.12: holds the field near its pace whatever its size. The line starts at
+ * the best rival's quality when the race began and climbs perYear a year.
+ */
+export function pace(state: GameState): number {
+  const best = bestRivalModel(state) ?? 0;
+  const from = (state.race.from ??= { week: state.clock.week, quality: best });
+  const line =
+    from.quality + (RIVAL_MODEL.perYear * (state.clock.week - from.week)) / WEEKS_PER_YEAR;
+  return clamp(1 + RIVAL_MODEL.pull * (line - best), ...RIVAL_MODEL.paceRange);
+}
+
 /** Tick step 13, a quarter start: rivals without a model get one; some release a new generation. */
 export function rivalModelsQuarter(state: GameState): void {
   const rng = stream(state, 'rivalModels');
@@ -81,22 +100,30 @@ export function rivalModelsQuarter(state: GameState): void {
     const gap = Math.max(before, mine) - r.model.quality;
     // §16.17: a reckless lab that has fallen behind rushes.
     const rush = race.style === 'reckless' && gap >= RACE.rushGap;
-    const ships = rng.chance(style.ships + (rush ? RACE.rushShips : 0));
+    const quick = passed(state, 'quickening');
+    const ships = rng.chance(
+      style.ships + (rush ? RACE.rushShips : 0) + (quick ? RACE_MILESTONE_FX.quickShips : 0),
+    );
     const step = rng.normal(style.gain, style.sigma) * (rush ? RACE.rushGain : 1);
     if (!ships || waitsOutPause(state, race)) continue;
     // §16.13 (C6c): the rival's researchers make each release bigger.
     const gain =
-      Math.max(RIVAL_MODEL.minGain, step, style.chases * gap) + rivalResearchGain(state, r.id);
+      Math.max(RIVAL_MODEL.minGain, step, style.chases * gap) * pace(state) +
+      rivalResearchGain(state, r.id);
     const m = r.model;
     m.generation += 1;
     m.name = `${m.name.replace(/ \d+$/, '')} ${m.generation}`;
     m.quality = Math.min(RIVAL_MODEL.ceiling, m.quality + gain);
     m.releasedWeek = state.clock.week;
     race.risk = clamp(
-      style.risk + (rush ? RACE.rushRisk : 0) + rng.normal(0, RACE.riskSigma),
+      style.risk +
+        (rush ? RACE.rushRisk : 0) +
+        (quick ? RACE_MILESTONE_FX.quickRisk : 0) +
+        rng.normal(0, RACE.riskSigma),
       0,
       1,
     );
+    launchRisk(state, m.quality, race.risk, false);
     pushEvent(
       state,
       'RIVAL_MODEL_RELEASED',

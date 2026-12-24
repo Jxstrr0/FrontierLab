@@ -13,7 +13,9 @@ export type ProjectReward =
   /** Cuts safety exposure and company incident chances (FRONTIER_PROJECTS). */
   | { kind: 'safety' }
   /** Adds `lift` stars to every sales office's Service target. */
-  | { kind: 'service'; lift: number };
+  | { kind: 'service'; lift: number }
+  /** The finish line of the race (race R3, sim/threshold.ts). */
+  | { kind: 'threshold' };
 
 export interface FrontierProject {
   id: string;
@@ -29,6 +31,9 @@ export interface FrontierProject {
   requires?: string;
   reward: ProjectReward;
 }
+
+/** The final run's project id. */
+export const THRESHOLD_ID = 'threshold';
 
 const list: FrontierProject[] = [
   {
@@ -138,6 +143,17 @@ const list: FrontierProject[] = [
     minArr: 1_500_000_000,
     requires: 'institute',
     reward: { kind: 'service', lift: 0.1 },
+  },
+  {
+    id: THRESHOLD_ID,
+    name: 'The Threshold',
+    blurb: 'The first model that can do research on its own. After it, nobody is sure.',
+    rewardText: 'The finish line. Whoever crosses it first decides how this goes.',
+    cost: 2_000_000_000,
+    weeks: 60,
+    minArr: 1_500_000_000,
+    requires: 'meridian',
+    reward: { kind: 'threshold' },
   },
 ];
 

@@ -56,6 +56,8 @@ export type PanelRoute =
   | { type: 'milestones' }
   // Late game (§16.14): the frontier projects list.
   | { type: 'projects' }
+  /** The race to the Threshold (race R3). */
+  | { type: 'race' }
   // Stage 10: the credits, opened from Settings in game (from the title it is a screen).
   | { type: 'credits' };
 

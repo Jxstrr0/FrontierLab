@@ -302,6 +302,13 @@ export const migrations: Record<number, (s: RawSave) => RawSave> = {
     else state.race ??= {};
     return s;
   },
+  // Schema 43 (race update R3): the race starts from where the field stands today,
+  // so an old career gets the same years to the Threshold as a new one.
+  42: (s) => {
+    const state = s as unknown as GameState;
+    if (state.rivals && state.clock) seedRace(state);
+    return s;
+  },
 };
 
 /** Upgrades a raw save to the current schema, or throws if it can't. */

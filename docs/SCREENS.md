@@ -688,3 +688,11 @@ The same view as the HQ Investment floor's portfolio, reachable from Personal we
 - Company / Private toggle
 - portfolio value with weekly change and the donut (Stocks, Ventures, Real estate, Venture debt)
 - the holdings list; empty states point to investment banks, the Investment floor and conventions
+
+## 28b. The race (race R3)
+Menu → The race, or the chip under your cash on the map ("2nd, 0.4 behind", from week 8; red while a rival is on its final run; gone once the race is over).
+- **The road:** the top labs and yours, each a lane with the leader's face, place, model quality, how far along the road it is, race style and the year it gets there at this pace. Ticks 1 to 3 are the milestones; the double rule is the Threshold. A lab on its final run turns red.
+- **Your final run:** the checklist (model, GPUs, researchers, their stars, Project Meridian); once met, three ways to run it with weeks and cost, and Begin. Under way: progress, weeks left, weekly payment and what's hiding in it. Afterwards: who crossed, when, and whether it was safe.
+- **World risk:** a gauge from 0 to 100 with its band (Calm, Tense, Dangerous) and what moves it.
+- **On the way:** the three milestones, what each changes, and who got there first.
+- The Threshold's card on Frontier projects opens this screen instead of starting it.

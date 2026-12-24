@@ -129,9 +129,12 @@ describe('the quarterly talent market', () => {
     for (const r of allResearchers(s).filter((x) => !x.employer)) cmd.hireResearcher(s, r.id);
     const mine = yourResearchers(s);
     for (const r of mine) r.salary = 1; // underpaid: rivals bid every quarter
+    // One bid a quarter reaches your desk, however many are tempted.
     talentQuarter(s);
+    expect(s.incidents.active).toHaveLength(RESEARCHERS.maxBids);
+    for (let i = 0; i < 6; i++) talentQuarter(s);
     const cases = s.incidents.active.filter((i) => i.type === 'RESEARCHER_POACHED');
-    expect(cases.length).toBe(mine.length);
+    expect(cases.length).toBeGreaterThan(1);
     expect(cmd.resolveIncident(s, cases[0]!.id, 'counter').ok).toBe(true);
     expect(s.talent.researchers[String(cases[0]!.data.researcherId)]!.employer?.type).toBe(
       'player',
