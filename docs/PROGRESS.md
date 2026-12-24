@@ -3,13 +3,29 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
+**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, on the way to 1.0.0.0. R0 is done; R1 (training runs) is next. Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
 **Live URL:** https://frontierlab.longlight.games/
 **Determinism snapshot:** `05bc250c5d9b10` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-24 — Race update R0: the "before" numbers (no version change)
+Kelbo's handoff for the race update is in `docs/RACE_HANDOFF.md`. This stage only measures; one newspaper headline aside, nothing in the game changed.
+- **Tool:** `npm run baseline -- steady 1-20 15` plays a scripted lab over many seeds and prints medians per year. Full tables: `docs/RACE_BASELINE.md`.
+
+| Bot, median of 20 seeds | Year-5 ARR | Year-10 ARR | Year-15 ARR | Year-15 cash | Best model, year-ends of 15 | Bankrupt |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| idle | $7.8M | $15.2M | $28.9M | $89.4M | 0 | 0 of 20 |
+| turtle | $3.5M | $6.3M | $7.5M | $19.8M | 0 | 0 of 20 |
+| steady | $1,132M | $3,763M | $7,424M | $7,548M | 13 | 0 of 20 |
+| aggressive | $1,108M | $3,727M | $7,400M | $7,643M | 13 | 0 of 20 |
+| stress | $1,162M | $3,773M | $7,475M | $8,243M | 13 | 0 of 20 |
+
+- **What it shows:** no bot ever goes under or shrinks: every one's best year is its last. Idle keeps growing with a model four points behind the best. Aggressive play earns the same as steady play and risks nothing. Anyone who trains leads the board from about year 3 and is never caught.
+- **Phone look (live site, 390×844, first seven months):** the bank feeling comes from what's on screen, not from words. The HUD shows cash and nothing about your model or your rivals. The Company screen opens on runway. A sales office is about service, staff and reviews. Your AI model first appears on the HQ Products floor, which a new lab may not open for a year or two. R3's race chip and panel are the answer.
+- **Leftover bank words:** a scan of every player-facing string found 101 uses of words like loan, bank and deposit. Nearly all are right for a company today (investment banks, central banks, a lease deposit, a term loan). One was a leftover, "turns to the lender of last resort", now "turns to emergency credit".
 
 ### 2026-12-22 — The angel pays a fair price (v0.1.72.1)
 From the owner's AI playtest: an angel investor took 5% of the lab for $0. It was a real deal, not a display slip.
