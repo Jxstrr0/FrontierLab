@@ -1,6 +1,7 @@
 // Running a scenario or a daily challenge (race update R6). A daily run is a
 // separate lab: it saves to its own place every week and never touches the
 // career slots, so the player's own lab is exactly as they left it.
+import { CHAPTER_ORDER, TIP_IDS } from '../../data/lessons';
 import { TUTORIAL } from '../../data/tutorial';
 import { setSettings, setTutorialStep } from '../../sim/commands';
 import { recordDaily, recordScenario } from '../../sim/daily';
@@ -45,6 +46,8 @@ export function startDaily(day: string): void {
   prepare(state);
   // Ten minutes, not an hour: results once a quarter, and no annual report.
   setSettings(state, { weeklyResults: 'quarterly', annualReport: false });
+  // The guides belong to your own lab, not to a new one every day.
+  state.flags.lessonsDone = [...CHAPTER_ORDER, ...TIP_IDS];
   open(state);
   track('game_started', { how: 'daily', first: latestSlot() === null });
   keepDaily(state);
