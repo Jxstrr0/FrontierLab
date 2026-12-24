@@ -945,6 +945,8 @@ The small cases a young lab gets. Each is a company case that fires **once a gam
 
 RACE_PAUSE (a careful lab asks every lab to stop for 10 weeks: Sign, and mean it / Sign, and keep training / Say no) and RACE_TRUCE (an open lab offers a year's truce: Shake on it / We work alone). `src/data/incidentsRace.ts`, rules in SIMULATION §16.17. What leaders say is in `src/data/raceStyles.ts`: two lines for each of eight occasions in each style.
 
+The final run's questions (race R3): FINAL_DOORS (it asks for the door to be opened), FINAL_LETTER (forty of our own people sign a letter) and FINAL_ANSWER (it has solved it and we don't know how), each with a bold, a steady and a careful answer. `src/data/incidentsFinal.ts`.
+
 ## 22b. Training events (race R1)
 
 Questions a training run can ask (`src/data/trainingEvents.ts`, rules in SIMULATION §16.12). A price is in weeks of the run's budget. The effect lines are built from the numbers in the data file.

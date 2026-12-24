@@ -396,6 +396,12 @@ const EVENT_TEXT: Record<string, (p: Record<string, unknown>) => string> = {
     p.policyId === CAPITAL_BUFFER_POLICY
       ? `Lawmakers passed an AI safety buffer: every safety tier line rises by ${Math.round(CAPITAL_BUFFER_PP * SAFETY.bufferPerPp * 100)} points for a year.`
       : '',
+  RACE_MILESTONE: (p) => `${String(p.name)}: ${String(p.lab)} got there first.`,
+  FINAL_RUN_STARTED: (p) => `Everything you have, for about ${Number(p.weeks)} weeks.`,
+  RIVAL_FINAL_STARTED: (p) =>
+    `${String(p.rival)} expects to cross the Threshold in ${Number(p.weeks)} weeks.`,
+  THRESHOLD_YOURS: (p) => `${String(p.model)} does its own research now.`,
+  THRESHOLD_THEIRS: (p) => `${String(p.rival)} has crossed the Threshold.`,
   RACE_LEAD_TAKEN: (p) => `You have the best model there is. ${says(p)}`,
   RACE_LEAD_LOST: (p) => `${String(p.rival)} has passed you with ${String(p.model)}. ${says(p)}`,
   RIVAL_LEAK: (p) => `${String(p.rival)} leaked its numbers on top of your launch.`,
@@ -477,6 +483,8 @@ const BAD_EVENTS = new Set([
   'PROJECT_STALLED',
   'TENDER_LOST',
   'RACE_LEAD_LOST',
+  'RIVAL_FINAL_STARTED',
+  'THRESHOLD_THEIRS',
   'RACE_CAUGHT',
   'TENDER_CANCELLED',
   ...MNA_BAD_EVENTS,

@@ -9,7 +9,7 @@ import { addEffect } from './incident/effects';
 import { raiseIncident } from './incidents';
 import { leaderboard } from './leaderboard';
 import { clamp } from './math';
-import { moveWorldRisk } from './raceWorld';
+import { atFront, moveWorldRisk } from './raceWorld';
 import { setBackFinal } from './threshold';
 import { raceOf } from './raceRecord';
 import { stream } from './rng';
@@ -80,10 +80,10 @@ export function raceQuarter(state: GameState): void {
 function blowUp(state: GameState, r: RivalBank): void {
   const race = raceOf(state, r);
   const m = r.model!;
+  if (atFront(state, m.quality)) moveWorldRisk(state, WORLD_RISK.blowUp);
   m.quality = Math.max(1, m.quality - RACE.blowUpQuality);
   race.risk = RACE.riskAfterBlowUp;
   setBackFinal(r);
-  moveWorldRisk(state, WORLD_RISK.blowUp);
   r.appRating = Math.max(1, r.appRating - 1) as RivalBank['appRating'];
   const quote = say(state, r, 'blowUp');
   pushEvent(

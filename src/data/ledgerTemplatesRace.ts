@@ -97,4 +97,74 @@ export const RACE_TEMPLATES = {
       b: 'It’s a year’s truce, agreed over lunch. “{quote}” said {leader} of {bank}.',
     },
   ],
+  RACE_MILESTONE_COLLEAGUE: [
+    {
+      h: 'It did a full day’s work',
+      b: '{model}, from {maker}, ran an office for a day and only gave itself away by asking for time off. Companies are queueing for one of their own.',
+    },
+    {
+      h: 'The new colleague is a model',
+      b: '{maker} says {model} can do an ordinary day’s office work from start to finish. Every lab’s phones are ringing.',
+    },
+  ],
+  RACE_MILESTONE_EXAM: [
+    {
+      h: '{model} passes every exam there is',
+      b: 'Law, medicine, engineering and the one for forklifts, in one sitting. It corrected two of them. Governments met the same evening, and the safety rules are going up.',
+    },
+    {
+      h: 'Nothing left to fail',
+      b: '{maker}’s {model} has passed every professional exam it was given. Regulators in nine countries raised their safety bar by morning.',
+    },
+  ],
+  RACE_MILESTONE_QUICKENING: [
+    {
+      h: 'Models are now building models',
+      b: '{maker} admits {model} did a fifth of the work on its own successor. Other labs have cancelled holidays.',
+    },
+    {
+      h: 'The Quickening',
+      b: 'With {model}, {maker} has halved the time a new idea takes to test. Everybody behind it has started to hurry, and hurrying shows.',
+    },
+  ],
+  FINAL_RUN_STARTED: [
+    {
+      h: '{lab} makes its run at the Threshold',
+      b: 'Every GPU it owns, for about {weeks} weeks. If it works, the model that comes out will do its own research.',
+    },
+    {
+      h: 'Lights on all night at {lab}',
+      b: '{lab} has started the run everyone has been waiting for. It should take about {weeks} weeks. Nobody would say what happens after.',
+    },
+  ],
+  RIVAL_FINAL_STARTED: [
+    {
+      h: '{bank} begins its final run',
+      b: '{leader} says the Threshold is about {weeks} weeks away. Anybody who wants to be there first has that long.',
+    },
+    {
+      h: '{leader} goes for the Threshold',
+      b: '{bank} has turned its whole cluster over to one run, expected to last {weeks} weeks. Other labs have gone quiet.',
+    },
+  ],
+  THRESHOLD_YOURS: [
+    {
+      h: '{lab} crosses the Threshold',
+      b: '{model} proposed an experiment this morning, ran it, and was right. Nobody had asked. The race between the labs is over.',
+    },
+    {
+      h: 'It does its own research now',
+      b: '{lab} has done it. {model} works on questions it picked itself. The rest of the page is blank because we didn’t know what else to print.',
+    },
+  ],
+  THRESHOLD_THEIRS: [
+    {
+      h: '{bank} crosses the Threshold',
+      b: '{model} proposed an experiment this morning, ran it, and was right. {leader} asked for a minute alone with it. {lab} was not first.',
+    },
+    {
+      h: '{leader} gets there first',
+      b: '{bank}’s {model} now does research of its own. At {lab}, people went on working until lunch, and then didn’t.',
+    },
+  ],
 };

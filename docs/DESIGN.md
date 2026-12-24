@@ -109,7 +109,7 @@ How each of the original game's systems appears in Frontier Lab. The code-name c
 | 3. Public | 3–10 | IPO (at $100M of ARR), board votes and share price, buying small rivals, more cities, real estate and ventures. The personal empire begins. |
 | 4. Global | 8+ | New countries, Flagship offices, several data centers and power deals, big M&A, jets and franchises, the rich list. |
 
-There's no fixed ending. Milestones, the annual rich list and the "fastest growing labs" ranking provide goals. You can fail only through insolvency (§5.18); a revoked licence is a long pause, never game over.
+The race to the Threshold (§16.18 to §16.19 of SIMULATION) runs through all four phases and is decided around years 10 to 15; play can carry on after it. Milestones, the annual rich list and the "fastest growing labs" ranking provide goals. You can fail only through insolvency (§5.18); a revoked licence is a long pause, never game over.
 
 ## 5. Systems
 
@@ -806,3 +806,6 @@ Add one dated line per decision. Never delete entries; supersede them.
 - 2026-12-24 (race R1): **Training questions reuse the incident sheet** (deadline, delegation, pager) under their own heading, so there is one place for "something needs an answer".
 - 2026-12-24 (race R2): **Rivals no longer wait for your breakthroughs.** Their models can climb to 14 on their own; before, a player who never built one capped every lab at 10.
 - 2026-12-24 (race R2): **A rival's leader is its CEO**, so a resignation changes the face in the race. The lab keeps its style and its feelings about you.
+- 2026-12-24 (race R3): **The final run is a frontier project, not a system of its own**, as the handoff asked. Cost, stalls, overruns and the weekly payment are the ones players already know.
+- 2026-12-24 (race R3): **The field of rivals keeps a pace.** A lab with offices worldwide meets 40 rivals and a small one meets 5, and the best of 40 dice climbs much faster than the best of 5. Holding the front near a line makes the race the same length for both.
+

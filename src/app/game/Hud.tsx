@@ -11,6 +11,7 @@ import { boardChipQuarter, pause, resume, setSpeed, skipAhead, skipping, stepWee
 import { boardDue, quarterLabel } from '../../sim/governance';
 import { FAILURE } from '../../config/balance';
 import { CasesChip } from '../incidents/CasesChip';
+import { RaceChip } from '../race/RaceChip';
 import { LayerIcon } from '../map/LayerIcon';
 import { clockHeld, modal, openPanel, sheet, useGame } from '../store';
 
@@ -26,20 +27,23 @@ export function Hud() {
   return (
     <>
       <div class="hud-top">
-        <button
-          type="button"
-          class="hud-chip hud-bank"
-          data-tutorial="hud-bank"
-          onClick={() => openPanel({ type: 'company' })}
-        >
-          <LabMedallion meta={s.meta} size={30} />
-          <span class="hud-cash">
-            <span class="hud-cash-label">Cash</span>
-            <span class={`hud-cash-value${s.company.cash < 0 ? ' tone-bad' : ''}`}>
-              {money(s.company.cash, sym)}
+        <div class="hud-left">
+          <button
+            type="button"
+            class="hud-chip hud-bank"
+            data-tutorial="hud-bank"
+            onClick={() => openPanel({ type: 'company' })}
+          >
+            <LabMedallion meta={s.meta} size={30} />
+            <span class="hud-cash">
+              <span class="hud-cash-label">Cash</span>
+              <span class={`hud-cash-value${s.company.cash < 0 ? ' tone-bad' : ''}`}>
+                {money(s.company.cash, sym)}
+              </span>
             </span>
-          </span>
-        </button>
+          </button>
+          <RaceChip />
+        </div>
         <div class="hud-right">
           <div class={`hud-chip hud-time${held ? ' is-paused' : ''}`}>
             <button

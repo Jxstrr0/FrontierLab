@@ -7,6 +7,7 @@ import {
   QUIET_MILESTONES,
   type MomentText,
 } from '../../data/moments';
+import { RACE_MILESTONES } from '../../data/raceWorld';
 import { MILESTONES } from '../../data/milestones';
 import type { GameEvent, GameState } from '../../sim/state';
 import { money } from '../format/format';
@@ -21,6 +22,10 @@ const EVENTS: Record<string, (line: string) => MomentText> = {
   MODEL_TRAINED: (line) => ({ tone: 'good', ...T.trained, line }),
   RACE_LEAD_TAKEN: (line) => ({ tone: 'grand', ...T.lead, line }),
   RACE_LEAD_LOST: (line) => ({ tone: 'bad', ...T.passed, line }),
+  FINAL_RUN_STARTED: (line) => ({ tone: 'grand', ...T.finalYours, line }),
+  RIVAL_FINAL_STARTED: (line) => ({ tone: 'bad', ...T.finalTheirs, line }),
+  THRESHOLD_YOURS: (line) => ({ tone: 'grand', ...T.crossed, line }),
+  THRESHOLD_THEIRS: (line) => ({ tone: 'bad', ...T.crossedTheirs, line }),
   TENDER_WON: (line) => ({ tone: 'good', ...T.tender, line }),
   ACQUISITION_CLOSED: (line) => ({ tone: 'good', ...T.deal, line }),
   DATA_CENTER_OPENED: (line) => ({ tone: 'good', ...T.dataCenter, line }),
@@ -53,6 +58,17 @@ function milestone(s: GameState, e: GameEvent): MomentText | undefined {
 function cardFor(s: GameState, n: WeekNews): MomentText | undefined {
   const e = n.event;
   if (e.type === 'MILESTONE') return milestone(s, e);
+  if (e.type === 'RACE_MILESTONE') {
+    const spec = RACE_MILESTONES.find((m) => m.id === e.payload.id);
+    return (
+      spec && {
+        tone: e.payload.yours ? 'grand' : 'good',
+        stamp: T.raceMilestone,
+        title: spec.name,
+        line: `${String(e.payload.lab)} got there. ${spec.change}`,
+      }
+    );
+  }
   if (e.type === 'MODEL_LAUNCHED')
     return EVENTS[e.type]!(`${String(e.payload.name)} is out and serving customers.`);
   if (e.type === 'LICENCE_REVOKED')

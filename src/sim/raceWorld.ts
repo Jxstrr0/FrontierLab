@@ -19,10 +19,15 @@ export function moveWorldRisk(state: GameState, by: number): void {
   state.race.worldRisk = clamp(worldRisk(state) + by, 0, 1);
 }
 
-/** A model with `hidden` risk went live near the front of the board. */
+/** True for a model good enough to stand among the labs at the front, the ones the world watches. */
+export function atFront(state: GameState, quality: number): boolean {
+  const last = leaderboard(state)[W.front - 1];
+  return !last || quality >= last.quality;
+}
+
+/** A model with `hidden` risk went live; at the front of the board that is everybody's business. */
 export function launchRisk(state: GameState, quality: number, hidden: number, mine: boolean): void {
-  const best = leaderboard(state)[0]?.quality ?? quality;
-  if (quality < best - W.nearFront) return;
+  if (!atFront(state, quality)) return;
   moveWorldRisk(state, W.launch * (hidden - W.neutral) * (mine ? W.mine : 1));
 }
 

@@ -29,6 +29,7 @@ export function MenuSheet() {
     { label: 'Company', onClick: () => openPanel({ type: 'company' }) },
     // Opens your HQ, or explains how to lease an office when you have none.
     { label: 'HQ', onClick: () => openPanel({ type: 'hq' }) },
+    { label: 'The race', onClick: () => openPanel({ type: 'race' }) },
     { label: 'Sales offices', onClick: () => openPanel({ type: 'branches' }) },
     { label: 'Personal wealth', onClick: () => openPanel({ type: 'wealth' }) },
     { label: 'The Inference', onClick: () => openPanel({ type: 'ledger' }) },

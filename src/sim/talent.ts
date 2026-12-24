@@ -160,8 +160,12 @@ export function talentQuarter(state: GameState): void {
     .filter((x) => !((x.race?.truceUntil ?? -1) > state.clock.week))
     .map((item) => ({ item, weight: 1 + RACE.grudgePull * grudge(item) }));
   const heat = 1 + RACE.grudgeBids * Math.max(0, ...bidders.map((b) => grudge(b.item)));
-  for (const r of yourResearchers(state)) {
-    if (!rng.chance(Math.min(1, poachChance(state, r) * heat)) || bidders.length === 0) continue;
+  // Several may be tempted; the bids that reach your desk are capped (R3).
+  const tempted = yourResearchers(state).filter((r) =>
+    rng.chance(Math.min(1, poachChance(state, r) * heat)),
+  );
+  for (let bids = 0; bids < RESEARCHERS.maxBids && tempted.length && bidders.length; bids++) {
+    const [r] = tempted.splice(rng.int(0, tempted.length - 1), 1) as [Researcher];
     const rival = rng.pickWeighted(bidders);
     raiseIncident(state, 'RESEARCHER_POACHED', 'company', r.id, {
       researcherId: r.id,

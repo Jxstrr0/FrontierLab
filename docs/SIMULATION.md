@@ -779,6 +779,27 @@ Every rival has a **race record** (`RivalBank.race`, `src/sim/raceRecord.ts`): a
 - **They remember:** hiring a rival's researcher moves its regard by −0.12 a star. At −0.2 it is a grudge. Bids for your people come up to 80% more often, and a sore lab is up to 5 times likelier to be the one bidding.
 - **What they ask** (from week 104, once a year at most, 35% a quarter, never the COO's to answer): a careful lab asks for a **pause** of 10 weeks (your runs wait, every lab but the reckless holds its releases, Safety coverage +0.15 for 26 weeks); you can sign and train on, with a 45% chance it comes out when the pause ends (Overall −0.3 for 12 weeks, regard −0.6 with every lab that waited). An open lab offers a **truce** for 52 weeks: no hiring from each other, your new runs start with 0.05 less hidden risk, and it gains 0.1 quality.
 
+### 16.18 Pace, milestones and world risk (race R3)
+- **Pace.** The field keeps a pace whatever its size: the line is the best rival's quality when the race began (`race.from`) + 0.55 a year, and every rival's gain is × `clamp(1 + 0.8 × (line − best rival), 0.35, 1.9)`. A career from an older save starts its line on the day it loads.
+- **Milestones** (`src/data/raceWorld.ts`, `runRaceWorld`, weekly, one a week). The first lab whose model reaches the mark passes it for the whole world: **First Colleague** at 8 (sign-up take-up × 1.08), **The Long Exam** at 10 (every safety tier line + 0.05), **The Quickening** at 12 (rivals ship 8 points likelier with 0.1 more hidden risk). Each is a front page and lasts for good.
+- **World risk** (`WORLD_RISK`, 0–1, from 0.2). Eases 1.2% of the gap toward 0.25 a week. Only the four labs at the front move it: a launch adds 0.06 × (hidden risk − 0.25), yours × 4; a blow-up adds 0.03. Caught cheating +0.05, a pause you meant −0.1, a truce −0.05, the Safety Institute −0.06, a Strong tier −0.0006 a week. Under 0.4 it reads Calm, under 0.7 Tense, then Dangerous: every tier line + 0.05 until it drops.
+
+### 16.19 The Threshold (race R3)
+The finish line: the first model that can do research on its own. It is the last **frontier project** (§16.14: $2B on the price list, 60 weeks, after Meridian, from $1.5B of ARR), so it pays, stalls and overruns like the others. `src/sim/threshold.ts`, numbers in `THRESHOLD` and `FINAL_STEPS`.
+- **To start:** a model of 11.5, 250,000 GPUs outside the spot market, 5 researchers with 14 stars between them. The board never funds it by itself.
+- **Three ways:**
+  | Mode | Weeks × | Cost × | Starting hidden risk | Needs |
+  |---|---|---|---|---|
+  | Carefully | 1.3 | 1 | 0.22 | an Adequate or Strong safety tier |
+  | Flat out | 0.8 | 1 | 0.55 | |
+  | With another lab | 1.05 | 0.55 | 0.28 | a truce in force (the friendliest lab joins) |
+  - Plus 0.3 × the serving model's own hidden risk.
+- **Three questions** (cases that no executive settles, at a quarter, half and three quarters): bold, steady or careful, each moving weeks and hidden risk. The weekly payment stays the same, so more weeks cost more.
+- **Rivals:** at each quarter start the best rival, once at 12.7, starts its own final run with chance 0.5, one lab at a time: 65 weeks when reckless, 80 copycat, 85 open, 100 careful. A blow-up sets it back 26. A pause it signed holds it.
+- **The first to finish ends the race** (`race.over`: who, when, how, hidden risk, world risk). It is a **safe** crossing with hidden risk under 0.4 in a world under 0.5. Play carries on.
+- **Standings** (`raceStanding.ts`): a lab's place on the road is its model's quality from 5 to 12.7 over the first 80%, then its final run. "Around 2038" is its average pace so far, plus 80 weeks for a final run it hasn't begun.
+- **Bids for your researchers** are capped at one a quarter (`RESEARCHERS.maxBids`).
+
 ## 17. People AI
 
 ### 17.1 Sales office manager (when delegated)

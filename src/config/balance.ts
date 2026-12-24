@@ -995,7 +995,7 @@ export const RACE_MILESTONE_FX = {
 } as const;
 /**
  * World risk (race R3), 0–1, from start. Each week it eases toward rest by
- * `ease` of the gap. A launch near the front adds launch × (hidden risk −
+ * `ease` of the gap. A launch by a lab at the front adds launch × (hidden risk −
  * neutral), yours × mine; blow-ups, cheating and rushing at the Threshold add
  * their own; pauses, truces and a finished Safety Institute take some off, and a
  * Strong safety tier takes strongTier a week. From `high` governments write
@@ -1004,11 +1004,12 @@ export const RACE_MILESTONE_FX = {
 export const WORLD_RISK = {
   start: 0.2,
   rest: 0.25,
-  ease: 0.004,
-  nearFront: 1,
+  ease: 0.012,
+  /** Only this many labs at the front of the board move the gauge. */
+  front: 4,
   launch: 0.06,
   neutral: 0.25,
-  mine: 3,
+  mine: 4,
   blowUp: 0.03,
   cheat: 0.05,
   pause: -0.1,
@@ -1049,6 +1050,19 @@ export const THRESHOLD = {
   /** A blow-up on the way sets a rival back this many weeks. */
   rivalSetback: 26,
 } as const;
+/**
+ * The race panel (race R3): the road runs from a model of roadFrom to finalFrom
+ * of its length, and a final run covers the rest. Estimates use a lab's average
+ * pace so far, at least minPace points a year, and finalWeeks for the last run.
+ */
+export const RACE_STANDING = {
+  roadFrom: 5,
+  finalFrom: 0.8,
+  minPace: 0.12,
+  finalWeeks: 80,
+} as const;
+/** The race chip waits this many weeks: the first ones belong to opening an office. */
+export const RACE_CHIP_FROM_WEEK = 8;
 /** What each answer on the final run does: weeks and hidden risk by how it leans. */
 export const FINAL_STEPS = {
   at: [0.25, 0.5, 0.75] as readonly number[],
@@ -1205,6 +1219,8 @@ export const RESEARCHERS = {
   counterRaise: 0.25,
   freeSignQuarterly: 0.2,
   freeMin: 3,
+  /** Most bids for your people in one quarter (race R3). */
+  maxBids: 1,
   /** The most researchers your lab can employ. */
   maxTeam: 8,
   /**

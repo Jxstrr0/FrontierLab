@@ -7,6 +7,7 @@ import { VacationHomePanel } from '../personal/VacationHomePanel';
 import { WealthPanel } from '../personal/WealthPanel';
 import { PortfolioPanel } from '../investment/PortfolioPanel';
 import { MilestonesPanel } from '../milestones/MilestonesPanel';
+import { RacePanel } from '../race/RacePanel';
 import { ProjectsPanel } from '../projects/ProjectsPanel';
 import { AirportPanel } from '../airport/AirportPanel';
 import { FlightOverlay } from '../airport/FlightOverlay';
@@ -157,6 +158,8 @@ function PanelHost() {
       return <PortfolioPanel />;
     case 'milestones':
       return <MilestonesPanel />;
+    case 'race':
+      return <RacePanel />;
     case 'projects':
       return <ProjectsPanel />;
     case 'credits':
