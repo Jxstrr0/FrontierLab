@@ -7,6 +7,17 @@
   margin: var(--space-3) 0 0;
   color: var(--ledger-ink);
 }
+.ending-read {
+  display: block;
+  margin: var(--space-3) auto 0;
+}
+.ending-words {
+  margin: var(--space-3) 0 0;
+  padding-left: var(--space-3);
+  border-left: 2px solid currentcolor;
+  font-size: var(--text-14);
+  line-height: 1.5;
+}
 .ending-sum {
   margin-top: var(--space-4);
 }

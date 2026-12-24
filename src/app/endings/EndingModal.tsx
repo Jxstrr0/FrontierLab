@@ -11,6 +11,8 @@ import { count, gameDate, money } from '../format/format';
 import { act, modal, screen, setGame, toast, useGame } from '../store';
 import { Masthead } from '../weekly/LedgerCard';
 import '../weekly/weekly.css';
+import { NEWS } from '../../data/newsreader';
+import { reading, readNews, stopNews } from '../sound/newsreader';
 import { EndingArt } from './EndingArt';
 import { endingText } from './endingText';
 import './endings.css';
@@ -20,6 +22,12 @@ export function EndingModal() {
   const id = endingOf(s);
   const [isNew, setNew] = useState(false);
   const [busy, setBusy] = useState(false);
+  // The words stay once a reading has begun, so the page doesn't jump when it ends.
+  const [heard, setHeard] = useState(false);
+  const isReading = reading.value !== null;
+  useEffect(() => {
+    if (isReading) setHeard(true);
+  }, [isReading]);
   useEffect(() => {
     if (!id) {
       modal.value = null;
@@ -28,6 +36,9 @@ export function EndingModal() {
     act(cmd.noteEnding);
     setNew(keepEnding(id));
     keepPassportStamp(s);
+    // Read out once it has opened, with Sound on; closing the page stops it.
+    void readNews(id, 0.6);
+    return stopNews;
   }, [id]);
   if (!id) return null;
 
@@ -96,6 +107,14 @@ export function EndingModal() {
         <EndingArt id={id} />
         <h4 class="frontpage-headline">{text.headline}</h4>
         <p class="frontpage-standfirst">{text.standfirst}</p>
+        <button
+          type="button"
+          class="btn btn-small btn-secondary ending-read"
+          onClick={() => (isReading ? stopNews() : void readNews(id, 0, true))}
+        >
+          {isReading ? 'Stop reading' : 'Hear it read'}
+        </button>
+        {heard && <p class="ending-words">{NEWS[id].text}</p>}
         <div class="frontpage-story">
           {text.story.map((t) => (
             <p>{t}</p>

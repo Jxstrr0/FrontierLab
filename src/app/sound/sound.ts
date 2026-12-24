@@ -75,6 +75,9 @@ export function unlockAudio(): AudioContext | null {
   return ctx;
 }
 
+/** The game's AudioContext once a tap has unlocked it (the newsreader plays through it). */
+export const audioContext = (): AudioContext | null => ctx;
+
 /**
  * Plays a sound `delay` seconds from now. A no-op while Sound is off, and until
  * a tap has unlocked audio (creating the context outside a tap only earns a
