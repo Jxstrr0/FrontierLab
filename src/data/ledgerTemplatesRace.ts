@@ -167,4 +167,64 @@ export const RACE_TEMPLATES = {
       b: '{bank}’s {model} now does research of its own. At {lab}, people went on working until lunch, and then didn’t.',
     },
   ],
+  FALLING_BEHIND: [
+    {
+      h: '{lab} is losing touch',
+      b: 'Its model now stands {gap} points behind the best on the market. Customers have started asking to see both.',
+    },
+    {
+      h: 'Is {lab} still in the race?',
+      b: 'A {gap}-point gap to the front is the widest yet. Buyers say they’ll wait and see what comes next.',
+    },
+  ],
+  LAB_SOLD: [
+    {
+      h: '{bank} buys {lab}',
+      b: '{lab} has been sold for {price}. {leader} says the name will stay on one of the doors.',
+    },
+    {
+      h: 'The end of {lab}',
+      b: '{bank} paid {price} for all of it. The staff were told at ten, and there was cake by eleven.',
+    },
+  ],
+  RESEARCHER_QUIT: [
+    {
+      h: '{name} walks out of {lab}',
+      b: 'The researcher left over the lab’s safety record. “I kept writing it down, and it kept being filed,” {name} told us.',
+    },
+    {
+      h: '{lab} loses {name}',
+      b: '{name} has resigned, naming the lab’s safety record. Others are said to be thinking about it.',
+    },
+  ],
+  INVESTORS_WORRIED: [
+    {
+      h: 'Investors press {lab} on safety',
+      b: 'Two large holders want to know why the regulator is unhappy, and what it will cost. The shares slipped.',
+    },
+    {
+      h: 'Awkward questions for {lab}',
+      b: 'The word “safety” came up nineteen times on this quarter’s call. The answers came up less often. The shares are down.',
+    },
+  ],
+  RACE_STOPPED: [
+    {
+      h: 'Governments stop the race',
+      b: 'Every run at the Threshold has been switched off by law, {lab}’s included. It was one bad week too many.',
+    },
+    {
+      h: 'Everybody stop',
+      b: 'The order covers every lab in every country that signed, and they all signed. Inspectors are at {lab} this morning.',
+    },
+  ],
+  FINAL_RUN_SLIPPED: [
+    {
+      h: 'A bad night at {lab}',
+      b: 'Its final run did something nobody had asked for, and had to be wound back. The lab says {weeks} weeks. It wouldn’t say what happened.',
+    },
+    {
+      h: '{lab} hits a wall on its final run',
+      b: 'Engineers were called back in the small hours. {weeks} weeks have been added, and the windows on the third floor are covered.',
+    },
+  ],
 };

@@ -168,8 +168,9 @@ export function followDefaults(
   depositOffset = 0,
   loanOffset = 0,
   lean: TrainingLean = 'steady',
+  fixed: Record<string, string> = {},
 ): void {
-  handleIncidents(state, {}, lean);
+  handleIncidents(state, fixed, lean);
   rehireManagers(state);
   for (const b of Object.values(state.branches)) {
     if (b.delegation.products) continue;

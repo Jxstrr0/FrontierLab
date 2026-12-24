@@ -1,12 +1,13 @@
 // The race (race update R3, SCREENS §28b): every lab on the road to the
 // Threshold, how dangerous the world has become, the milestones on the way and
 // your own final run.
-import { RACE_MILESTONE_AT, WORLD_RISK } from '../../config/balance';
+import { FALLING_BEHIND, RACE_MILESTONE_AT, WORLD_RISK } from '../../config/balance';
 import { RACE_MILESTONES } from '../../data/raceWorld';
+import { behindBy, lag, lagMorale, lagSignups } from '../../sim/danger';
 import { raceStanding, roadShare, type Racer } from '../../sim/raceStanding';
 import { worldRisk, worldRiskBand, type WorldRiskBand } from '../../sim/raceWorld';
 import type { GameState } from '../../sim/state';
-import { Badge, Card, Panel, Portrait, SectionTitle } from '../components';
+import { Badge, Card, Panel, Portrait, Row, SectionTitle } from '../components';
 import { gameDate } from '../format/format';
 import { LeaderPortrait, styleName } from '../rivals/RaceLeader';
 import { closePanel, useGame } from '../store';
@@ -37,6 +38,7 @@ export function RacePanel() {
             <RoadRow key={r.id} s={s} r={r} place={st.racers.indexOf(r) + 1} />
           ))}
         </Card>
+        <BehindCard s={s} />
         <SectionTitle>Your final run</SectionTitle>
         <FinalRunCard />
         <SectionTitle>World risk</SectionTitle>
@@ -70,6 +72,38 @@ export function RacePanel() {
         </Card>
       </div>
     </Panel>
+  );
+}
+
+/** What falling behind costs right now (R4), or how close it is. */
+function BehindCard(p: { s: GameState }) {
+  const gap = behindBy(p.s);
+  if (p.s.race.over || gap < FALLING_BEHIND.warnAt) return null;
+  const bite = lag(p.s);
+  const pc = (x: number) => `${Math.round(x * 100)}%`;
+  return (
+    <Card>
+      <div class="rc-stone-head">
+        <strong>{bite > 0 ? 'Falling behind' : 'Losing touch'}</strong>
+        <Badge tone={bite > 0 ? 'bad' : 'warn'}>{gap.toFixed(1)} behind</Badge>
+      </div>
+      {bite > 0 ? (
+        <>
+          <Row label="New customers" value={`−${pc(1 - lagSignups(p.s))}`} tone="bad" />
+          <Row label="Customers leaving" value={`+${pc(FALLING_BEHIND.churn * bite)}`} tone="bad" />
+          <Row label="Team morale" value={`−${Math.round(lagMorale(p.s))} points`} tone="bad" />
+          <p class="small muted">
+            It grows with the gap. A better model of your own is the way back: train one on the
+            Products floor.
+          </p>
+        </>
+      ) : (
+        <p class="small muted">
+          Customers are starting to compare. From {FALLING_BEHIND.free.toFixed(1)} behind, it costs
+          sign-ups, customers and morale.
+        </p>
+      )}
+    </Card>
   );
 }
 

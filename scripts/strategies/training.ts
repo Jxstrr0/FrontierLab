@@ -21,6 +21,8 @@ export interface TrainingHabits {
   /** Share of cash a week a run may spend. */
   cashShare: number;
   bet: TrainingBet;
+  /** Length of a run; RUN_WEEKS when left out. */
+  weeks?: number;
   /** Tests new models, and fixes those whose hidden risk is in one of these bands. */
   tests: boolean;
   fixes: RiskBand[];
@@ -60,7 +62,7 @@ export function manageTraining(state: GameState, habits: TrainingHabits): void {
   cmd.startTrainingRun(state, {
     name: `Gen ${state.training.generation + 1}`,
     focus,
-    weeks: RUN_WEEKS,
+    weeks: habits.weeks ?? RUN_WEEKS,
     weeklyBudget,
     bet,
   });

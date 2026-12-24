@@ -37,8 +37,17 @@ export interface RaceState {
   worldRisk?: number;
   /** Your run at the Threshold, beside its frontier project. */
   final?: FinalRun;
+  /** Falling behind (R4): when the warning went out, weeks spent far behind, and the buyout offers. */
+  warned?: Week;
+  behindWeeks?: number;
+  offeredWeek?: Week;
+  refused?: number;
   /** Set once somebody crosses. */
   over?: RaceResult;
+  /** Weeks in a row with world risk at the top of the gauge (R5). */
+  redWeeks?: number;
+  /** The ending's front page has been shown (R5). */
+  shown?: boolean;
 }
 
 export interface FinalRun {
@@ -52,7 +61,7 @@ export interface FinalRun {
 }
 
 export interface RaceResult {
-  /** A rival id, or 'you'. */
+  /** A rival id, 'you', or 'nobody' when governments stopped it. */
   by: string;
   week: Week;
   /** Yours only: how you ran it, and what was hiding when you crossed. */

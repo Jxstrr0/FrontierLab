@@ -74,7 +74,9 @@ export type ModalRoute =
   | { type: 'annual'; year?: number }
   /** A scenario's or daily challenge's goal, and its result once judged. */
   | { type: 'scenario' }
-  | { type: 'gameover' };
+  | { type: 'gameover' }
+  /** The end of a career: its front page and summary (race R5). */
+  | { type: 'ending' };
 
 export interface Toast {
   id: number;

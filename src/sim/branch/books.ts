@@ -17,6 +17,7 @@ import { signupChurnMult, type CampaignEffects } from './marketing';
 import { branchPrice, churnGap, isOffered } from './pricing';
 import type { BranchWeek } from './week';
 import { bankRunMult, isPulled } from '../incident/effects';
+import { dangerChurn, lagOrganic } from '../danger';
 import { outageChurnMult } from '../compute';
 import { allProducts } from '../products';
 import { inferenceMult, modelCostPerCustomer, priceHeadroom } from '../underwriting';
@@ -103,7 +104,8 @@ function runRecurring(ctx: Ctx, spec: ProductSpec, book: Book, orig: Origination
     (1 + OVERALL_CHURN.slope * Math.max(0, OVERALL_CHURN.pivot - branch.ratings.overall)) *
     signupChurnMult(branch) *
     bankRunMult(state) *
-    outageChurnMult(state);
+    outageChurnMult(state) *
+    dangerChurn(state);
   if (spec.kind === 'plan') {
     // Seats sign up as the "volume" of a plan, so a Team sign-up brings its whole team.
     book.last.newAccounts = orig.newVolume;
@@ -115,7 +117,7 @@ function runRecurring(ctx: Ctx, spec: ProductSpec, book: Book, orig: Origination
     if (book.bookRate > 0) book.balance *= price / book.bookRate;
     book.balance += orig.newVolume * price * periods;
     book.accounts += orig.newAccounts;
-    book.balance *= 1 + perWeek(spec.organic ?? 0);
+    book.balance *= 1 + perWeek(spec.organic ?? 0) * lagOrganic(state);
     book.last.churned = book.accounts * k;
     book.accounts -= book.last.churned;
     book.balance -= book.balance * k;

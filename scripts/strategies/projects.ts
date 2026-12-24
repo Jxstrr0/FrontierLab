@@ -16,25 +16,34 @@ import type { GameState } from '../../src/sim/state';
 /** Start a project only with this many times its price in cash. */
 const CASH_MULT = 2;
 
+/** The share of the final run's price in hand before it starts; the rest comes from income. */
+const FINAL_CASH = { careful: 0.6, shared: 0.6, rush: 0.35 };
+
 /** Tiers at which a strategy builds the Safety Institute before anything else. */
 const SAFETY_FIRST = new Set(['watch', 'restricted', 'critical']);
 
-export function manageProjects(state: GameState, mode: FinalMode = 'careful'): void {
+export function manageProjects(
+  state: GameState,
+  mode: FinalMode = 'careful',
+  instituteFirst = false,
+  cashMult: number = CASH_MULT,
+): void {
   if (state.projects.active) return;
   // The finish line comes first once it's in reach (race R3).
   const goal = FRONTIER_PROJECTS_BY_ID[THRESHOLD_ID]!;
   if (!projectBlock(state, goal)) {
     const how = modeBlock(state, mode) ? 'rush' : mode;
-    if (state.company.cash >= cmd.projectPrice(state, goal.id))
+    if (state.company.cash >= FINAL_CASH[mode] * cmd.projectPrice(state, goal.id))
       cmd.startProject(state, goal.id, how);
     return;
   }
-  const order = SAFETY_FIRST.has(state.company.tier)
-    ? [...FRONTIER_PROJECT_LIST].sort((a, b) => +(b.id === 'institute') - +(a.id === 'institute'))
-    : FRONTIER_PROJECT_LIST;
+  const order =
+    instituteFirst || SAFETY_FIRST.has(state.company.tier)
+      ? [...FRONTIER_PROJECT_LIST].sort((a, b) => +(b.id === 'institute') - +(a.id === 'institute'))
+      : FRONTIER_PROJECT_LIST;
   for (const spec of order) {
     if (projectBlock(state, spec)) continue;
-    if (state.company.cash < CASH_MULT * cmd.projectPrice(state, spec.id)) return;
+    if (state.company.cash < cashMult * cmd.projectPrice(state, spec.id)) return;
     cmd.startProject(state, spec.id);
     return;
   }

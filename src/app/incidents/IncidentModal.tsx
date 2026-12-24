@@ -156,7 +156,9 @@ function scopeLabel(s: GameState, inc: Incident): string {
 
 /** The rival leader putting a race question to you (race R2), if this is one. */
 const raceCaller = (s: GameState, inc: Incident) =>
-  inc.type in RACE_SPECS ? s.rivals[String(inc.data.rivalId)] : undefined;
+  inc.type in RACE_SPECS || inc.type === 'BUYOUT_OFFER'
+    ? s.rivals[String(inc.data.rivalId)]
+    : undefined;
 
 function tellerName(s: GameState, inc: Incident): string {
   const caller = raceCaller(s, inc);

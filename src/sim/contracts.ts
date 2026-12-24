@@ -22,7 +22,7 @@ import { countryOfCity } from './rates';
 import { stream, type Rng } from './rng';
 import type { Business, GameState, Rfp } from './state';
 
-export type LossReason = 'renewal' | 'outage' | 'failed' | 'office';
+export type LossReason = 'renewal' | 'outage' | 'failed' | 'office' | 'safety';
 
 const byId = (a: Business, b: Business) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
 

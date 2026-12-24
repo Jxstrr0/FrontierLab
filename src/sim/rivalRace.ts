@@ -84,7 +84,6 @@ function blowUp(state: GameState, r: RivalBank): void {
   m.quality = Math.max(1, m.quality - RACE.blowUpQuality);
   race.risk = RACE.riskAfterBlowUp;
   setBackFinal(r);
-  r.appRating = Math.max(1, r.appRating - 1) as RivalBank['appRating'];
   const quote = say(state, r, 'blowUp');
   pushEvent(
     state,

@@ -22,6 +22,7 @@ const EVENTS: Record<string, (line: string) => MomentText> = {
   MODEL_TRAINED: (line) => ({ tone: 'good', ...T.trained, line }),
   RACE_LEAD_TAKEN: (line) => ({ tone: 'grand', ...T.lead, line }),
   RACE_LEAD_LOST: (line) => ({ tone: 'bad', ...T.passed, line }),
+  FALLING_BEHIND: (line) => ({ tone: 'bad', ...T.behind, line }),
   FINAL_RUN_STARTED: (line) => ({ tone: 'grand', ...T.finalYours, line }),
   RIVAL_FINAL_STARTED: (line) => ({ tone: 'bad', ...T.finalTheirs, line }),
   THRESHOLD_YOURS: (line) => ({ tone: 'grand', ...T.crossed, line }),
@@ -94,6 +95,7 @@ function firstProfit(s: GameState): MomentText | undefined {
 
 /** The week's one big moment, or undefined for an ordinary week. */
 export function pickMoment(s: GameState, news: WeekNews[]): Picked | undefined {
+  if (s.flags.gameOver === 'absorbed') return undefined;
   if (s.flags.gameOver)
     return { tone: 'over', ...T.over, line: `${s.meta.bankName} can’t pay its bills.` };
   if (s.company.negativeCashWeeks === 1)

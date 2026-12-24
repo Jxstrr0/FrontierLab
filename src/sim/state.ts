@@ -161,7 +161,7 @@ export interface GameState {
    * `lessonsDone`: guides and first-look tips already seen (schema v24).
    */
   flags: {
-    gameOver?: 'takeover' | 'insolvency';
+    gameOver?: 'takeover' | 'insolvency' | 'absorbed';
     tutorialStep?: number;
     lesson?: { id: string; step: number };
     lessonsDone: string[];

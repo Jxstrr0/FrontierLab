@@ -17,10 +17,17 @@ export function GameOverModal() {
   const weeks = s.clock.week;
   const customers = Object.values(s.branches).reduce((n, b) => n + b.customers, 0);
 
-  const headline = takeover ? `Regulator takes over ${bank}` : `${bank} fails as the cash runs out`;
-  const standfirst = takeover
-    ? 'The lab stayed below the safety line for too long, and administrators stepped in.'
-    : 'Customers are told their service ends tonight.';
+  const sold = s.flags.gameOver === 'absorbed';
+  const headline = sold
+    ? `${bank} is sold`
+    : takeover
+      ? `Regulator takes over ${bank}`
+      : `${bank} fails as the cash runs out`;
+  const standfirst = sold
+    ? 'The founder has handed over the keys. The name stays on one of the doors.'
+    : takeover
+      ? 'The lab stayed below the safety line for too long, and administrators stepped in.'
+      : 'Customers are told their service ends tonight.';
 
   const leave = (to: 'saves' | 'title') => {
     setGame(null);
@@ -49,10 +56,13 @@ export function GameOverModal() {
         <p class="frontpage-standfirst">{standfirst}</p>
         <div class="frontpage-story">
           <p>
-            {bank} stopped trading on {date}, {weeks} weeks after its first day of business.{' '}
-            {takeover
-              ? `The regulator took control of the lab and its ${branches === 1 ? 'sales office' : 'sales offices'}.`
-              : 'The lab could not pay its way and has no credit left to draw on.'}
+            {bank} {sold ? 'changed hands' : 'stopped trading'} on {date}, {weeks} weeks after its
+            first day of business.{' '}
+            {sold
+              ? 'It had fallen too far behind the best labs to catch them alone.'
+              : takeover
+                ? `The regulator took control of the lab and its ${branches === 1 ? 'sales office' : 'sales offices'}.`
+                : 'The lab could not pay its way and has no credit left to draw on.'}
           </p>
           <p>
             At the end {bank} ran {branches} open{' '}
@@ -63,11 +73,17 @@ export function GameOverModal() {
               : '.'}
           </p>
           <p>
-            {takeover
-              ? 'Its safety record had sat too low for too long.'
-              : `Corporate cash had been below zero for ${s.company.negativeCashWeeks} weeks, standing at ${money(s.company.cash, sym)} at the end.`}
+            {sold
+              ? 'Its people start at the new lab on Monday.'
+              : takeover
+                ? 'Its safety record had sat too low for too long.'
+                : `Corporate cash had been below zero for ${s.company.negativeCashWeeks} weeks, standing at ${money(s.company.cash, sym)} at the end.`}
           </p>
-          <p>{s.meta.founderName} could not be reached for comment.</p>
+          <p>
+            {sold
+              ? `${s.meta.founderName} was last seen carrying a box and a plant.`
+              : `${s.meta.founderName} could not be reached for comment.`}
+          </p>
         </div>
       </section>
     </Modal>

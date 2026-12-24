@@ -1,6 +1,7 @@
 // HQ departments (SIMULATION §16.2–16.5): staffing, salaries, morale and skill
 // for each floor's team, the founder-mode ramp, staffing requirements and the
 // coverage every shortfall effect reads, plus HR benefits. Tick step 7.
+import { lagMorale } from './danger';
 import { hqUnits } from './branch/officeSize';
 import {
   ATTRACTION_RANGE,
@@ -325,7 +326,8 @@ function updateDepartment(state: GameState, d: Department, mods: StaffMods): voi
     MORALE.base +
       MORALE.wageSwing * dtanh(MORALE.wageSteep * (ratio - 1)) +
       mods.morale +
-      mods.hqMorale,
+      mods.hqMorale -
+      lagMorale(state),
     0,
     100,
   );

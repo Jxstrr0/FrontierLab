@@ -10,7 +10,7 @@ import { projectBlock, projectWeekly } from '../../sim/projects';
 import { modeBlock, sharedPartner, thresholdNeeds, type Need } from '../../sim/threshold';
 import { Badge, Card, Row, StatBar } from '../components';
 import { gameDate, money } from '../format/format';
-import { act, toast, useGame } from '../store';
+import { act, modal, toast, useGame } from '../store';
 
 const NEED: Record<Need['id'], string> = {
   model: 'Model quality',
@@ -156,12 +156,22 @@ function OverCard() {
     <Card>
       <div class="rc-stone-head">
         <strong>
-          {who}
-          {partner ? ` and ${partner}` : ''} crossed the Threshold in {year}
+          {over.by === 'nobody'
+            ? `Governments stopped the race in ${year}`
+            : `${who}${partner ? ` and ${partner}` : ''} crossed the Threshold in ${year}`}
         </strong>
-        <Badge tone={over.safe ? 'good' : 'bad'}>{over.safe ? 'Safely' : 'At a price'}</Badge>
+        {over.by !== 'nobody' && (
+          <Badge tone={over.safe ? 'good' : 'bad'}>{over.safe ? 'Safely' : 'At a price'}</Badge>
+        )}
       </div>
       <p class="small muted">The race is over. The lab, and the world, carry on.</p>
+      <button
+        type="button"
+        class="btn btn-secondary btn-block"
+        onClick={() => (modal.value = { type: 'ending' })}
+      >
+        Read the front page again
+      </button>
     </Card>
   );
 }

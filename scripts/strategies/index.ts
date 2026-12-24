@@ -46,6 +46,17 @@ const AGGRESSIVE_TRAINING: TrainingHabits = {
   fixes: [],
 };
 
+const SAFE_TRAINING: TrainingHabits = {
+  cashShare: 0.01,
+  bet: 'recipe',
+  tests: true,
+  fixes: ['some', 'high'],
+};
+const RECKLESS_TRAINING: TrainingHabits = { ...AGGRESSIVE_TRAINING, cashShare: 0.02, weeks: 12 };
+/** Safety staff against full coverage: a careful lab doubles up, a reckless one skimps. */
+const SAFE_STAFFING = 1.6;
+const RECKLESS_STAFFING = 0.85;
+
 const DELEGATE_OPS = { staffing: true, loans: true, marketing: true, products: false };
 
 /** True when the lab is not burning cash or has more than `months` of runway. */
@@ -168,14 +179,50 @@ export const aggressive: Strategy = {
   },
   weekly: (s) => {
     // Cheapest prices: savers get 0.5pp more, borrowers pay 0.5pp less.
-    followDefaults(s, 0.005, -0.005, 'bold');
+    followDefaults(s, 0.005, -0.005, 'bold', { RACE_PAUSE: 'refuse' });
     manageHq(s);
     expand(s, 1.2, 3, true, { growRunway: 2, reserveWeeks: AGGRESSIVE_RESERVE_WEEKS });
     maybeBuildDataCenter(s, 3);
     manageCompute(s);
     manageTraining(s, AGGRESSIVE_TRAINING);
     manageTalent(s);
-    manageProjects(s, 'rush');
+    manageProjects(s, 'rush', false, 1.1);
+  },
+};
+
+/** Careful all the way (race R4): tests and fixes, pauses and truces, a big Safety team. */
+export const safe: Strategy = {
+  name: 'safe',
+  setup: (s) => {
+    cmd.setRiskAppetite(s, 1);
+    firstBranch(s, true);
+  },
+  weekly: (s) => {
+    followDefaults(s, 0, 0, 'careful', { RACE_PAUSE: 'sign', RACE_TRUCE: 'agree' });
+    manageHq(s, SAFE_STAFFING);
+    manageEquity(s, 6, 2);
+    expand(s, 2, 6, true, { reserveWeeks: STEADY_RESERVE_WEEKS });
+    maybeBuildDataCenter(s, 4);
+    manageCompute(s);
+    manageTraining(s, SAFE_TRAINING);
+    manageTalent(s);
+    manageProjects(s, 'careful', true);
+  },
+};
+
+/** First at any price (race R4): untested models, skimped safety, signed pauses it ignores. */
+export const reckless: Strategy = {
+  name: 'reckless',
+  setup: aggressive.setup,
+  weekly: (s) => {
+    followDefaults(s, 0.005, -0.005, 'bold', { RACE_PAUSE: 'cheat', RACE_TRUCE: 'decline' });
+    manageHq(s, RECKLESS_STAFFING);
+    expand(s, 1.2, 3, true, { growRunway: 2, reserveWeeks: AGGRESSIVE_RESERVE_WEEKS });
+    maybeBuildDataCenter(s, 3);
+    manageCompute(s);
+    manageTraining(s, RECKLESS_TRAINING);
+    manageTalent(s);
+    manageProjects(s, 'rush', false, 1.1);
   },
 };
 
@@ -203,6 +250,8 @@ export const STRATEGIES: Record<string, Strategy> = {
   steady,
   turtle,
   aggressive,
+  safe,
+  reckless,
   stress,
   nohq,
 };

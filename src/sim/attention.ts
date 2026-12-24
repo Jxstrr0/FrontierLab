@@ -13,6 +13,7 @@ import { staffNeeded } from './branch/staff';
 import { cashCoverWeeks } from './cashCover';
 import { averageMorale } from './execDelegationsPeople';
 import { hasExecFloor } from './execSeats';
+import { behindBy, lag, lagSignups } from './danger';
 import { modelToJudge } from './modelEval';
 import type { Branch, GameState } from './state';
 import { pauseBlock } from './safety';
@@ -84,6 +85,19 @@ export function attentionItems(state: GameState): AttentionItem[] {
       title: `${cases} open case${cases === 1 ? '' : 's'}`,
       detail: 'Unanswered cases take their worst option at the deadline.',
       route: { kind: 'incidents' },
+    });
+  }
+
+  // Falling behind the best rival (race R4).
+  const bite = lag(state);
+  if (bite > 0) {
+    items.push({
+      id: 'behind',
+      tone: bite > 0.3 ? 'bad' : 'warn',
+      weight: 60 + 30 * bite,
+      title: `${behindBy(state).toFixed(1)} points behind the best model`,
+      detail: `New customers are down ${Math.round((1 - lagSignups(state)) * 100)}% and more are leaving. Train a better one.`,
+      route: { kind: 'hq', dept: 'products' },
     });
   }
 

@@ -14,6 +14,7 @@ import {
   STARS_TAKEUP,
   TAKEUP_CAP,
 } from '../../config/balance';
+import { lagSignups } from '../danger';
 import { CITIES } from '../../data/cities';
 import { needsApproval, type ProductSpec } from '../../data/products';
 import { SEGMENT_SPECS } from '../../data/segments';
@@ -141,7 +142,8 @@ export function runDemand(state: GameState, branch: Branch, fx: CampaignEffects)
 
   // §9.3–9.4 share, capture and service
   const share = shareOf(state, branch);
-  const captured = prospects * share;
+  // §16.20: people compare models before they sign.
+  const captured = prospects * share * lagSignups(state);
   const cap = capacity(branch, fx.capacity);
   const visits = visitRate(state.company.appRating) * branch.customers;
   const served = captured > 0 ? captured * clamp((cap - visits) / captured, 0, 1) : 0;

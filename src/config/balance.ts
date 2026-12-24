@@ -1015,10 +1015,13 @@ export const WORLD_RISK = {
   pause: -0.1,
   truce: -0.05,
   institute: -0.06,
-  strongTier: -0.0006,
+  strongTier: -0.0012,
   mid: 0.4,
   high: 0.7,
   highLift: 0.05,
+  /** Governments end the race after stopWeeks in a row at stopAt or more (race R5). */
+  stopAt: 0.9,
+  stopWeeks: 8,
 } as const;
 /**
  * The Threshold (race R3, §16.19): the last frontier project. To start you need
@@ -1036,13 +1039,17 @@ export const THRESHOLD = {
   stars: 14,
   modes: {
     careful: { weeks: 1.3, cost: 1, risk: 0.22 },
-    rush: { weeks: 0.8, cost: 1, risk: 0.55 },
+    rush: { weeks: 0.7, cost: 1, risk: 0.55 },
     shared: { weeks: 1.05, cost: 0.55, risk: 0.28 },
   },
   modelShare: 0.3,
   safeRisk: 0.4,
-  safeWorld: 0.5,
+  safeWorld: 0.6,
   minWeeksLeft: 4,
+  /** Your own run slips slipWeeks a quarter with chance hidden risk × slip, and the world notices (slipWorld). */
+  slip: 0.35,
+  slipWeeks: 12,
+  slipWorld: 0.08,
   /** A rival at rivalQuality starts its own run with chance rivalStarts a quarter, one lab at a time. */
   rivalQuality: 12.7,
   rivalStarts: 0.5,
@@ -1063,6 +1070,54 @@ export const RACE_STANDING = {
 } as const;
 /** The race chip waits this many weeks: the first ones belong to opening an office. */
 export const RACE_CHIP_FROM_WEEK = 8;
+/**
+ * Falling behind (race R4, §16.20). Within `free` points of the best rival
+ * nothing happens; from there the bite grows to full over `span` more: sign-ups
+ * × (1 − signups), churn × (1 + churn), morale targets − morale. A warning comes
+ * at warnAt (again after closing to warnAt − warnReset). Nothing in the race's
+ * first graceWeeks, which for an old save start when it loads.
+ */
+export const FALLING_BEHIND = {
+  free: 0.8,
+  span: 3.2,
+  signups: 0.85,
+  churn: 2,
+  morale: 18,
+  warnAt: 0.5,
+  warnReset: 0.3,
+  graceWeeks: 52,
+} as const;
+/**
+ * The buyout offer (race R4, D4): after afterWeeks with the bite at fromLag or
+ * more, the lab in front offers `share` of what the company is worth, less
+ * lessEach for every refusal, never under `floor`. Asked again every everyWeeks.
+ */
+export const BUYOUT = {
+  fromLag: 0.5,
+  afterWeeks: 40,
+  everyWeeks: 52,
+  share: 0.9,
+  lessEach: 0.15,
+  floor: 0.4,
+  step: 1_000,
+} as const;
+/**
+ * What a bad safety tier costs beyond the regulator (race R4, §15): churn × by
+ * tier, and each quarter, with the listed chance each, one of your topContracts
+ * walks, a researcher quits, and a listed lab's sentiment drops by `sentiment`.
+ */
+export const SAFETY_BITE = {
+  churn: { strong: 1, adequate: 1, watch: 1, restricted: 1.3, critical: 1.9 } as Record<
+    Tier,
+    number
+  >,
+  quarterly: { strong: 0, adequate: 0, watch: 0, restricted: 0.35, critical: 0.8 } as Record<
+    Tier,
+    number
+  >,
+  topContracts: 5,
+  sentiment: 0.08,
+} as const;
 /** What each answer on the final run does: weeks and hidden risk by how it leans. */
 export const FINAL_STEPS = {
   at: [0.25, 0.5, 0.75] as readonly number[],
@@ -1094,7 +1149,7 @@ export const RACE_STYLE_NUMBERS: Readonly<
 /**
  * Race moves (race R2, §16.17). A reckless lab rushGap behind the best model
  * ships rushShips likelier, × rushGain and with rushRisk more hidden risk. A
- * blow-up takes blowUpQuality off its model and a star off its reviews. A leak
+ * blow-up takes blowUpQuality off its model. A leak
  * keeps leakKeeps of your launch hype. regard moves by the listed amounts and
  * fades by regardKeeps a quarter; a grudge makes a lab grudgePull likelier to be
  * the one that bids for your people, and bids grudgeBids more often.

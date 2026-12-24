@@ -9,6 +9,7 @@ import { DATA_CENTER, FRONTIER_PROJECTS, MODEL_RADAR_MAX, WORLD_RISK } from '../
 import {
   FRONTIER_PROJECT_LIST,
   FRONTIER_PROJECTS_BY_ID,
+  THRESHOLD_ID,
   type FrontierProject,
 } from '../data/frontierProjects';
 import { companyArr } from './arr';
@@ -91,6 +92,8 @@ export function projectUpfront(state: GameState, spec: FrontierProject): number 
 
 /** The first project in list order that could start now, cash included; never the Threshold, which is yours to call. */
 export function nextStartableProject(state: GameState): FrontierProject | undefined {
+  // With your own run at the Threshold ready to go, the board keeps the slot free for it.
+  if (!projectBlock(state, FRONTIER_PROJECTS_BY_ID[THRESHOLD_ID]!)) return undefined;
   return FRONTIER_PROJECT_LIST.find(
     (p) =>
       p.reward.kind !== 'threshold' &&

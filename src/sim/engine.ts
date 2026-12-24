@@ -64,6 +64,7 @@ import { runTraining } from './training';
 import { runProjects } from './projects';
 import { runRegions } from './regions';
 import { boardCapitalReview } from './incident/capitalReview';
+import { runDanger, safetyBiteQuarter } from './danger';
 import { runRaceWorld } from './raceWorld';
 import { rivalFinalsQuarter, runThreshold } from './threshold';
 import { raceQuarter, runRace } from './rivalRace';
@@ -128,6 +129,7 @@ export function weeklyTick(state: GameState): void {
   runThreshold(state); // 7 (the final run, yours and theirs, §16.19)
   updateModels(state);
   runRaceWorld(state); // 7 (milestones and world risk, §16.18)
+  runDanger(state); // 7 (falling behind and the buyout offer, §16.20)
   runRace(state); // 7 (who leads the board, §16.17)
   updateAppRating(state);
   runBrandMarketing(state); // 8 (brand marketing)
@@ -158,6 +160,7 @@ export function weeklyTick(state: GameState): void {
     rivalsQuarter(state); // 13 (rival earnings and failures)
     talentQuarter(state); // 13 (the talent war, C6c)
     rivalModelsQuarter(state); // 13 (rival model releases, by race style, R2)
+    safetyBiteQuarter(state); // 13 (a bad safety tier costs contracts and people, §16.20)
     rivalFinalsQuarter(state); // 13 (rivals start at the Threshold, §16.19)
     raceQuarter(state); // 13 (blow-ups, copies, leaks and offers, §16.17)
     renewalSeason(state); // 13 (the renewal season for business contracts, C5b)
