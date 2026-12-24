@@ -32,7 +32,7 @@ export function RacePanel() {
         <p class="small">
           Every lab is heading for the Threshold: the first model that can do research on its own.
         </p>
-        <Card class="rc-road">
+        <Card class="rc-road" tutorial="race-road">
           <RoadHead s={s} />
           {racers.map((r) => (
             <RoadRow key={r.id} s={s} r={r} place={st.racers.indexOf(r) + 1} />

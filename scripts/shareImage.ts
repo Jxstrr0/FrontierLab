@@ -66,7 +66,7 @@ async function main(): Promise<void> {
     p { margin: 26px 0 0; font: 30px/1.3 H; color: #1b2422; }
     i { flex: 1; border-left: 3px solid #f1f4ef; background-size: cover; }
   </style>
-  <div class="words"><h1>Frontier<br>Lab</h1><p>Found an AI lab.<br>Build an empire.</p></div>
+  <div class="words"><h1>Frontier<br>Lab</h1><p>Found an AI lab.<br>Win the race.</p></div>
   ${strips.map((s, i) => `<i style="background-image:url(data:image/jpeg;base64,${s});background-position:${SHOWN[i]!.side}"></i>`).join('')}`);
   await page.evaluate(() => document.fonts.ready.then(() => undefined));
   await page.waitForTimeout(500);

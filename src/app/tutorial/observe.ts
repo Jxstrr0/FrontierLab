@@ -1,6 +1,8 @@
 // Builds the tutorial's views of the game (TutorialObs for Part 1, LessonObs
 // for Part 2) from the GameState and the open panel, modal and sheet. Pure:
 // reads only, so tests can call it on a newGame().
+import { RACE_SPECS } from '../../data/incidentsRace';
+import { trainingEventOf } from '../../data/incidentsTraining';
 import { basePrice, isOffered } from '../../sim/branch/pricing';
 import { ipoChecklist } from '../../sim/equityOffers';
 import type { DeptId, GameState, Manager } from '../../sim/state';
@@ -71,6 +73,9 @@ export function observeLessons(
     panelTab: panel?.type === 'branch' || panel?.type === 'investmentBank' ? panel.tab : undefined,
     hqDept: shownFloor(s, panel),
     modalType: modal?.type ?? null,
+    week: s.clock.week,
+    trainingOpen: s.incidents.active.some((i) => trainingEventOf(i.type)),
+    rivalOpen: s.incidents.active.some((i) => i.type in RACE_SPECS),
     priceWarOpen: s.incidents.active.some((i) => i.type === 'PRICE_WAR'),
     sheetType: sheet,
     tutorialStep: s.flags.tutorialStep,

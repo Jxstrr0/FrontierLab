@@ -8,7 +8,7 @@ Source of truth for intent. Formulas and numbers live in `SIMULATION.md`, screen
 
 ## 1. Pitch
 
-You found an AI lab with a fresh seed round: $1,500,000, all of it yours to spend. Open your first sales office, price your plans and API, hire a sales team and an office manager, and start signing up customers. Buy compute to serve them, train better models, keep the safety regulator happy, win enterprise contracts from businesses across the city, take the lab public, buy your rivals, and expand into the world's tech capitals. Your personal fortune grows alongside: homes, cars, collectibles, a jet, a sports franchise, and a climb up the rich list.
+You found an AI lab with a seed round of $1,500,000 and rivals who already have a head start. Somewhere past the best model anyone has built is the Threshold: the first lab across it changes the world, and how carefully it crosses decides what kind of world that is. Train models with real choices behind them, watch the other labs make theirs, and decide how much risk you can live with. All of that costs money, so the lab has to earn it: open sales offices, price your plans and API, sign up customers, buy compute, win enterprise contracts, go public and buy your rivals. There are six ways the race can end. Your own fortune grows on the side: homes, cars, a jet, a sports franchise and a climb up the rich list.
 
 - **Title:** Frontier Lab (forked from the bank tycoon Vault Street).
 - **Repo:** `FrontierLab`; reference fork `VaultStreet` (remote `upstream`, read-only).
