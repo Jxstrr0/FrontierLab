@@ -1,7 +1,8 @@
 // Rules for what rival leaders put on your desk (race update R2, SIMULATION
 // §16.17): a call to pause training and a research truce.
-import { RACE_ASKS as A } from '../../config/balance';
+import { RACE_ASKS as A, WORLD_RISK } from '../../config/balance';
 import { pushEvent } from '../events';
+import { moveWorldRisk } from '../raceWorld';
 import { raceOf } from '../raceRecord';
 import { warm, say } from '../rivalRace';
 import type { GameState, Incident, RivalBank } from '../state';
@@ -41,6 +42,7 @@ const RACE_PAUSE: IncidentRule = {
     if (optionId === 'cheat') state.race.cheating = true;
     else {
       delete state.race.cheating;
+      moveWorldRisk(state, WORLD_RISK.pause);
       addEffect(state, 'riskCoverage', 'company', A.pauseSafety, A.pauseSafetyWeeks);
     }
     for (const x of Object.values(state.rivals))
@@ -79,6 +81,7 @@ const RACE_TRUCE: IncidentRule = {
     const race = raceOf(state, r);
     race.truceUntil = state.clock.week + A.truceWeeks;
     warm(state, r, A.truceRegard);
+    moveWorldRisk(state, WORLD_RISK.truce);
     if (r.model) r.model.quality += A.truceGain;
     const quote = say(state, r, 'truce');
     pushEvent(

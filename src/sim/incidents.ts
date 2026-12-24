@@ -20,6 +20,7 @@ import { bankRunCondition, endBankRun, startBankRun } from './incident/capitalEv
 import { COMPANY_RULES } from './incident/companyRules';
 import { COMPUTE_RULES } from './incident/computeRules';
 import { FOUNDER_RULES } from './incident/founderRules';
+import { FINAL_RULES } from './incident/finalRules';
 import { RACE_RULES } from './incident/raceRules';
 import { cpoTrainingChoice, TRAINING_RULES } from './incident/trainingRules';
 import { VETERAN_RULES } from './incident/veteranRules';
@@ -36,6 +37,7 @@ const RULES: Record<string, IncidentRule> = {
   ...VETERAN_RULES,
   ...TRAINING_RULES,
   ...RACE_RULES,
+  ...FINAL_RULES,
 };
 
 /** True when a type has a rule (every CONTENT §22 incident does). */

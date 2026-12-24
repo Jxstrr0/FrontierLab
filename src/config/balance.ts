@@ -971,6 +971,92 @@ export const RIVAL_MODEL = {
   lateGap: 0.3,
   minGain: 0.05,
   ceiling: 14,
+  /**
+   * The field keeps a pace whatever its size (race R3): the best rival is held
+   * near its quality when the race began + perYear a year. Every gain is × 1 +
+   * pull × (that line − the best rival), within paceRange.
+   */
+  perYear: 0.55,
+  pull: 0.8,
+  paceRange: [0.35, 1.9] as readonly [number, number],
+} as const;
+/**
+ * Race milestones (race R3, §16.18): the first lab whose model reaches `at`
+ * passes one, for the whole world. Colleague: take-up × colleagueTakeup. Exam:
+ * every safety tier line + examLift. Quickening: rivals ship quickShips
+ * likelier with quickRisk more hidden risk.
+ */
+export const RACE_MILESTONE_AT = { colleague: 8, exam: 10, quickening: 12 } as const;
+export const RACE_MILESTONE_FX = {
+  colleagueTakeup: 1.08,
+  examLift: 0.05,
+  quickShips: 0.08,
+  quickRisk: 0.1,
+} as const;
+/**
+ * World risk (race R3), 0–1, from start. Each week it eases toward rest by
+ * `ease` of the gap. A launch near the front adds launch × (hidden risk −
+ * neutral), yours × mine; blow-ups, cheating and rushing at the Threshold add
+ * their own; pauses, truces and a finished Safety Institute take some off, and a
+ * Strong safety tier takes strongTier a week. From `high` governments write
+ * emergency rules: every tier line + highLift until it drops back.
+ */
+export const WORLD_RISK = {
+  start: 0.2,
+  rest: 0.25,
+  ease: 0.004,
+  nearFront: 1,
+  launch: 0.06,
+  neutral: 0.25,
+  mine: 3,
+  blowUp: 0.03,
+  cheat: 0.05,
+  pause: -0.1,
+  truce: -0.05,
+  institute: -0.06,
+  strongTier: -0.0006,
+  mid: 0.4,
+  high: 0.7,
+  highLift: 0.05,
+} as const;
+/**
+ * The Threshold (race R3, §16.19): the last frontier project. To start you need
+ * a model of `quality`, `gpus` in the pool, `researchers` on the team with
+ * `stars` between them, and the project's own ARR and price. The mode sets its
+ * length, price and starting hidden risk; a quarter of the way, half and three
+ * quarters a question comes (FINAL_STEPS). The serving model's own hidden risk
+ * adds modelShare of itself. At the end, risk under safeRisk with world risk
+ * under safeWorld is a safe crossing.
+ */
+export const THRESHOLD = {
+  quality: 11.5,
+  gpus: 250_000,
+  researchers: 5,
+  stars: 14,
+  modes: {
+    careful: { weeks: 1.3, cost: 1, risk: 0.22 },
+    rush: { weeks: 0.8, cost: 1, risk: 0.55 },
+    shared: { weeks: 1.05, cost: 0.55, risk: 0.28 },
+  },
+  modelShare: 0.3,
+  safeRisk: 0.4,
+  safeWorld: 0.5,
+  minWeeksLeft: 4,
+  /** A rival at rivalQuality starts its own run with chance rivalStarts a quarter, one lab at a time. */
+  rivalQuality: 12.7,
+  rivalStarts: 0.5,
+  rivalWeeks: { reckless: 65, careful: 100, open: 85, copycat: 80 },
+  /** A blow-up on the way sets a rival back this many weeks. */
+  rivalSetback: 26,
+} as const;
+/** What each answer on the final run does: weeks and hidden risk by how it leans. */
+export const FINAL_STEPS = {
+  at: [0.25, 0.5, 0.75] as readonly number[],
+  FINAL_DOORS: { bold: [-6, 0.16], steady: [0, 0.04], careful: [5, -0.07] },
+  FINAL_LETTER: { bold: [0, 0.1], steady: [2, -0.04], careful: [6, -0.12] },
+  FINAL_ANSWER: { bold: [-8, 0.2], steady: [3, -0.06], careful: [8, -0.14] },
+  letterHit: 0.2,
+  letterWeeks: 12,
 } as const;
 /**
  * The four race styles (race R2, §16.17). Each quarter a rival ships with

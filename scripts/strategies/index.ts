@@ -5,6 +5,7 @@
 // runs short (compute.ts, C4c), and train new models (training.ts, C6b).
 import { manageCompute } from './compute';
 import { manageProjects } from './projects';
+import { manageTalent } from './talent';
 import { manageTraining, type TrainingHabits } from './training';
 import { maybeBuildDataCenter } from './dataCenter';
 import { forceRecession } from './stress';
@@ -122,6 +123,7 @@ export const steady: Strategy = {
     maybeBuildDataCenter(s, 4);
     manageCompute(s);
     manageTraining(s, STEADY_TRAINING);
+    manageTalent(s);
     manageProjects(s);
   },
 };
@@ -172,7 +174,8 @@ export const aggressive: Strategy = {
     maybeBuildDataCenter(s, 3);
     manageCompute(s);
     manageTraining(s, AGGRESSIVE_TRAINING);
-    manageProjects(s);
+    manageTalent(s);
+    manageProjects(s, 'rush');
   },
 };
 

@@ -176,7 +176,7 @@ describe('older saves', () => {
     delete raw.rng.race;
     for (const r of Object.values(raw.rivals) as { race?: unknown }[]) delete r.race;
     const up = migrations[41]!(raw) as unknown as GameState;
-    expect(up.race).toEqual({});
+    expect(up.race.from!.week).toBe(0);
     for (const r of Object.values(up.rivals)) {
       expect(r.race!.regard).toBe(0);
       expect(r.model).toEqual(s.rivals[r.id]!.model);

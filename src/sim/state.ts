@@ -62,7 +62,7 @@ import type { AuctionHouseState, ClubState } from './personalTypes';
 import type { ModelEval, TrainingState } from './trainingTypes';
 import type { RaceState, RivalRace } from './raceTypes';
 
-export const SCHEMA_VERSION = 42;
+export const SCHEMA_VERSION = 43;
 
 export interface GameState {
   schemaVersion: number;

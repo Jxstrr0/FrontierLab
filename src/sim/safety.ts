@@ -16,6 +16,7 @@ import {
 import type { Tier } from '../data/types';
 import { capitalBufferPp } from './capital';
 import { clamp } from './math';
+import { raceTierLift } from './raceWorld';
 import { hasInstitute } from './projects';
 import type { Business, GameState } from './state';
 import { RADAR, activeModel, modelQuality, qualityBar } from './underwriting';
@@ -72,7 +73,8 @@ export function underStrictWatch(state: GameState): boolean {
 export function tierLift(state: GameState): number {
   return (
     capitalBufferPp(state) * SAFETY.bufferPerPp +
-    (underStrictWatch(state) ? LICENCE.watchBuffer : 0)
+    (underStrictWatch(state) ? LICENCE.watchBuffer : 0) +
+    raceTierLift(state)
   );
 }
 
