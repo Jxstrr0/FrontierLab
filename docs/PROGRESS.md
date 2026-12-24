@@ -3,13 +3,23 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, on the way to 1.0.0.0. R0 is done; R1 (training runs) is next. Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
+**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, on the way to 1.0.0.0. R0 and R1 are done; R2 (rivals) is next. (v0.2.0.0, save schema 41.) Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
 **Live URL:** https://frontierlab.longlight.games/
-**Determinism snapshot:** `05bc250c5d9b10` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
+**Determinism snapshot:** `11ce2a265ec3a1` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-24 — Race update R1: training runs with a story (v0.2.0.0, schema 41)
+Training was a budget, a wait and one dice roll. Now a run is a bet, things happen on the way, and what comes out can hide something.
+- **Pick a plan:** Proven recipe (narrow odds), New architecture (wide odds, a third more lift) or Efficient run (money goes further, cheaper model, less gain).
+- **Watch the curve:** the training card leads with a live loss curve against the plan. Under the dashed line is good news, and it hints at the result before the run ends.
+- **27 things can happen**, each with two or three choices that trade time, money, quality and hidden risk. At most 2 questions in a run up to 12 weeks and 4 in a longer one. A CPO trusted with training answers them, bold, balanced or careful by the Training style dial. Leave one unanswered and the team picks after two weeks, so a run never gets stuck.
+- **Judge the model:** the score is known, the hidden risk isn't. Test it (3 weeks), fix it (4 weeks), ship it or shelve it. A risky model brings more jailbreaks, lawsuits and leaks while it serves customers.
+- **Old saves:** a run under way finishes on the odds it started with. Models trained before have no hidden risk.
+- **Effect on the numbers (4 seeds; R4 does the real tuning):** steady's year-10 ARR is $3.8B, as before. Aggressive runs a little ahead of steady on model quality in years 4 to 6. Questions per year for a lab that trains all the time without a CPO: about 12 cases a year from year 4, up from about 7.
+- **Determinism snapshot:** changed because the save version is part of it and runs have new fields.
 
 ### 2026-12-24 — Race update R0: the "before" numbers (no version change)
 Kelbo's handoff for the race update is in `docs/RACE_HANDOFF.md`. This stage only measures; one newspaper headline aside, nothing in the game changed.
