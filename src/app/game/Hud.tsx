@@ -50,7 +50,7 @@ export function Hud() {
             <button
               type="button"
               class="hud-date"
-              aria-label={paused ? 'Resume' : 'Change speed'}
+              aria-label={`${gameDate(s.meta.startDate, s.clock.day)}. ${paused ? 'Resume' : `Speed ${s.clock.speed}×, change`}`}
               onClick={() => (paused ? resume() : setSpeed(NEXT_SPEED[s.clock.speed]))}
             >
               <span>{gameDate(s.meta.startDate, s.clock.day)}</span>

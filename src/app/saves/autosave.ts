@@ -7,7 +7,9 @@
 import { compressToUTF16 } from 'lz-string';
 import { serialize } from '../../sim/save/serialize';
 import type { GameState } from '../../sim/state';
-import { keepPassportStamp, saveToSlot, slotMetaFor, writeSlot, type SaveMeta } from '../saves';
+import { keepPassportStamp } from '../../sim/save/passport';
+import { saveToSlot } from '../../sim/save/saveSlot';
+import { slotMetaFor, writeSlot, type SaveMeta } from '../saves';
 
 interface Job {
   json: string;

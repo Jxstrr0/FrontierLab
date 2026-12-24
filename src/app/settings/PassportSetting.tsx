@@ -7,7 +7,12 @@
 import { useState } from 'preact/hooks';
 import type { GameState } from '../../sim/state';
 import { SectionTitle } from '../components';
-import { keepPassportStamp, openPassport, passportSupported, storedPassportStamp } from '../saves';
+import {
+  keepPassportStamp,
+  openPassport,
+  passportSupported,
+  storedPassportStamp,
+} from '../../sim/save/passport';
 
 export function PassportSetting(p: { game: GameState | null }) {
   const [note, setNote] = useState('');

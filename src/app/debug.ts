@@ -26,7 +26,8 @@ import { newGame } from '../sim/newGame';
 import { importCode } from '../sim/save/serialize';
 import { startFlight } from './airport/flight';
 import { activeMap } from './map/MapView';
-import { loadFromSlot, saveToSlot, type SlotId } from './saves';
+import { saveToSlot } from '../sim/save/saveSlot';
+import { loadFromSlot, type SlotId } from './saves';
 
 export function installDebug(): void {
   if (!new URLSearchParams(location.search).has('debug')) return;

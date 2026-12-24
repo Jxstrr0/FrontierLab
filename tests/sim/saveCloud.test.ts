@@ -12,7 +12,8 @@ import {
 } from '../../src/sim/save/cloudCode';
 import { loadCloudText, saveCloudText } from '../../src/sim/save/cloudStore';
 import { exportCode, importCode } from '../../src/sim/save/serialize';
-import { onSlotWritten, readSlotRaw, saveToSlot } from '../../src/sim/save/storage';
+import { onSlotWritten, readSlotRaw } from '../../src/sim/save/storage';
+import { saveToSlot } from '../../src/sim/save/saveSlot';
 import { resetSlotStore } from '../../src/sim/save/slotData';
 import { runScript } from '../helpers/scenario';
 

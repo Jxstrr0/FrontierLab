@@ -14,6 +14,8 @@ export type LessonTarget =
   | 'hud-bank'
   | 'hud-menu'
   | 'hud-travel'
+  | 'hud-race'
+  | 'race-road'
   | 'menu-hq'
   | 'menu-personal-wealth'
   | 'panel-close'
@@ -66,6 +68,7 @@ export type ChapterId =
   | 'compute'
   | 'exec'
   | 'training'
+  | 'race'
   | 'ipo'
   | 'travel'
   | 'wealth';
@@ -79,7 +82,9 @@ const COMPUTE_FLOOR =
 const COMPUTE_NO_FLOOR =
   'Demand has outgrown our compute. Clouds only sell so much at spot: past that we pay an emergency premium, then new customers wait and outages follow. For a lasting fix, add a Compute floor at HQ to reserve GPUs, or build a data centre on a storefront. Close this when you’ve read it.';
 const TRAINING_HERE =
-  'Training starts from the model we use now and lifts every measure, most of all the focus you pick. A longer run, a bigger budget and a skilled research team make a great result likelier. Start a run, or close HQ to wait.';
+  'Pick a plan and a focus, then watch the curve: under the dashed line is good news. Things will come up on the way, and your answers shape the result. A finished model can hide risk, so test it before you ship it. Start a run, or close HQ to wait.';
+const RACE_HERE =
+  'Every lab is heading for the Threshold: the first model that can do research on its own. The better a lab’s model, the further along it is. Fall well behind and customers start to leave. This screen says when. Close it when you’ve had a look.';
 const IPO_HERE =
   'An IPO sells part of the lab on the stock market for fresh money. Investors price us on ARR and how fast it grows. After it, the board votes on your pay and dividends. There’s no rush. Close this when you’ve had a look.';
 const RAISE_HERE =
@@ -259,6 +264,20 @@ export const CHAPTERS: Record<ChapterId, ChapterText> = {
       },
     ],
   },
+  race: {
+    title: 'The race',
+    steps: [
+      {
+        idle: 'You’re not the only lab in town. Open the menu, then The race.',
+        here: RACE_HERE,
+        lines: {
+          'race-road': RACE_HERE,
+          'hud-race': 'You’re not the only lab in town. Tap here to see where we stand.',
+          'panel-close': CLOSE_FIRST,
+        },
+      },
+    ],
+  },
   ipo: {
     title: 'Going public',
     steps: [
@@ -322,6 +341,7 @@ export const CHAPTER_COVERS: Partial<Record<ChapterId, readonly string[]>> = {
   safetyFloor: ['floor-risk'],
   exec: ['floor-executive'],
   training: ['floor-products'],
+  race: ['place-race'],
   travel: ['place-airport'],
   wealth: ['place-wealth'],
 };
@@ -336,6 +356,7 @@ export const CHAPTER_ORDER: readonly ChapterId[] = [
   'compute',
   'exec',
   'training',
+  'race',
   'ipo',
   'travel',
   'wealth',
@@ -480,6 +501,10 @@ export const PLACE_TIPS: Record<string, TipText> = {
     title: 'Portfolio',
     line: 'The lab’s holdings, or your own: shares, startup stakes and property, with what each is worth today. Tap a row to open it.',
   },
+  race: {
+    title: 'The race',
+    line: 'Where every lab stands on the way to the Threshold, how dangerous the world has become, and what your own final run will need.',
+  },
   ledger: {
     title: 'The Weekly Inference',
     line: 'Every story comes from what happened in the game: rate decisions, rivals, earnings. Back issues are here.',
@@ -503,6 +528,14 @@ export const OTHER_TIPS = {
   'modal-incident': {
     title: 'Incidents',
     line: 'Something has gone wrong. Each choice has a cost and a consequence; pick one. An office manager can handle sales office troubles for you.',
+  },
+  'modal-training': {
+    title: 'A question from training',
+    line: 'Every answer trades time, money, quality and hidden risk. Nothing here is a trick: the line under each choice says what it does. A CPO can answer these for you.',
+  },
+  'modal-rival': {
+    title: 'A rival calls',
+    line: 'Rival leaders remember how you treat them. A pause holds everybody’s training. A truce keeps them off your researchers, and lets two labs cross the Threshold together.',
   },
   'modal-price-war': {
     title: 'Price war',

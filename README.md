@@ -2,7 +2,7 @@
 
 An AI-lab tycoon for the browser, by Longlight Interactive. Forked from our bank tycoon Vault Street and converted stage by stage (the record is in [docs/archive/CONVERSION_PLAN.md](docs/archive/CONVERSION_PLAN.md)).
 
-Raise a seed round, open your first sales office, price your plans and API, and win enterprise contracts. Buy compute or build data centers, train your own models, keep the safety regulator happy, take the lab public, buy your rivals and expand across the world's tech capitals — while your personal fortune climbs the rich list.
+You run an AI lab, and so do they. Raise a seed round, train your own models and race the other labs to the Threshold: get there first, get there safely, or live in the world somebody else made. The race costs money, so you also open sales offices, price your plans and API, buy compute or build data centres, take the lab public and buy your rivals. There are six endings, four scenarios and a new daily lab every day.
 
 Plays on phones and desktops. Built with Vite, TypeScript and Preact; deployed with GitHub Pages.
 

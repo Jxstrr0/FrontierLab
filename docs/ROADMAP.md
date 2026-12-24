@@ -219,3 +219,6 @@ Eleven stages. Each one ends playable and deployed. A stage usually takes severa
 - ~~Scenario mode (start in a recession, rescue a failing lab)~~ (built 2026-12-24 as race R6, SIMULATION §27)
 - Seasonal events
 - Leaderboards via export codes
+
+## The race update (v0.2.0.0 to v1.0.0.0, 2026-12-24)
+Done: stages R0 to R7 of `RACE_HANDOFF.md`. PROGRESS.md has an entry for each.

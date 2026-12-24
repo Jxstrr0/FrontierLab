@@ -8,12 +8,12 @@ import { resetSlotStore } from '../../src/sim/save/slotData';
 import {
   deleteSlot,
   loadFromSlot,
-  saveToSlot,
   slotMeta,
   slotMetaFor,
   STORAGE_FULL,
   writeSlot,
 } from '../../src/sim/save/storage';
+import { saveToSlot } from '../../src/sim/save/saveSlot';
 import { serialize } from '../../src/sim/save/serialize';
 import { compressToUTF16 } from 'lz-string';
 import { runScript } from '../helpers/scenario';

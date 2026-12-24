@@ -126,8 +126,13 @@ export async function printCover(
   const state = choice.cover
     ? coverWorld(choice.cover)
     : newGame({ seed: COVER_NEW_PLAYER_SEED, cityId: city.id });
+  // Each step gets its own frame, so the menu answers a tap while the city is made.
+  await nextFrame();
+  if (cancelled()) return null;
   const lots = Object.values(state.world.lots).filter((l) => l.cityId === city.id);
   const map = generateCityMap(city, state.meta.seed, lots, mapPlaces(state, city.id));
+  await nextFrame();
+  if (cancelled()) return null;
   const { occupants, flags } = choice.cover
     ? savedOccupants(choice, map)
     : showcaseOccupants(state, lots, map);

@@ -27,6 +27,9 @@ const WAVES = Array.from({ length: COVER_WAVES.count }, (_, k) => {
   return d;
 });
 
+const afterPaint = () =>
+  new Promise<void>((done) => requestAnimationFrame(() => setTimeout(done, 0)));
+
 const measure = (el: HTMLElement): Size => {
   const r = el.getBoundingClientRect();
   return { width: Math.round(r.width), height: Math.round(r.height) };
@@ -71,7 +74,9 @@ export function CoverSkyline(p: { choice: CoverChoice }) {
     let cancelled = false;
     let canvas: HTMLCanvasElement | null = null;
     setPrinted(null);
-    import('./coverPrint')
+    // The name and menu are painted first; the city's code comes after them.
+    afterPaint()
+      .then(() => import('./coverPrint'))
       .then(({ printCover }) => printCover(p.choice, size, devicePixelRatio || 1, () => cancelled))
       .then((out) => {
         if (!out || cancelled) return;

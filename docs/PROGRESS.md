@@ -3,13 +3,27 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, on the way to 1.0.0.0. R0 to R6 are done; R7 (guides, pitch, phone pass) is next. (v0.6.1.0, save schema 43.) Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
+**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.0.0.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below) and the owner's choice about a newsreader's voice. Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
 **Live URL:** https://frontierlab.longlight.games/
 **Determinism snapshot:** `1dc06dec22c1e3` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-24 — Race update R7: version 1.0 (v1.0.0.0, no schema change)
+The race is now what the game says it is about, and new players are shown it.
+- **New guides:** a short one for the race, from week 16, once the first office has settled. Training questions, calls from rival leaders and the race screen each get one first-look note. The first office still opens in week one, as before.
+- **The pitch:** "Found a lab. Win the race." on the start screen, the link picture, the page description, the README and DESIGN §1.
+- **A quicker start:** the first download is about 90 KB of code, down from about 290 KB. The Passport stamp and the daily log had pulled the whole simulation into the start screen. The rest now follows once the menu is up, and a test stops it creeping back.
+- **Accessibility:** automated checks (axe) on the start screen, map, race, HQ, company, rivals, a training question, a rival's call and an ending. Fixed: small grey text on the start screen, the date button's spoken name, and long pages that a keyboard couldn't scroll. The one note left is about the monograms on map pins, which are logos.
+- **Checked on the build at 390×844:** a new lab, Continue, the daily lab sheet, and Continue with no connection. No console errors.
+
+**For the Kelbo.Website session** (never edit that repo from here), in its `projects.json` entry for Frontier Lab:
+- Status: "Polishing" to "Released".
+- Summary, suggested: "Found an AI lab and race the others to the Threshold, the first model that can do research on its own. Train models, answer for them when they go wrong, deal with rival leaders, and reach one of six endings."
+- New clip and shots: the race screen, a training question with its curve, a rival's call, and an ending's front page (The Careful Dawn). The film kit's `?debug` tools still work; add `race`, `place-race`, `modal-training` and `modal-rival` to its list of hidden guides.
+- Whether it stays on the Workbench for Supporters or goes public is the owner's call.
 
 ### 2026-12-24 — Race update R6: the medals after R4 and R5 (v0.6.1.0)
 The scenarios and the daily lab were tuned before falling behind cost anything. Played again with the scripted players (`npx tsx scripts/scenarioBaseline.ts`, 32 days and 6 seeds a scenario; it was `dailyBaseline.ts` and now does the five-year scenarios too).
@@ -422,7 +436,7 @@ Every tenth year it becomes **the decade in review**: bars of revenue and net in
 
 **Checked:** lint, 1,188 tests (new `annualReport.test.ts`), type-check and build pass. Steady, aggressive and stress on seed 42 pass every target. At 390×844 in Chromium, the report opened by itself after the 2027 results with no console errors. A faked ten-year history showed the decade edition and the archive list. Two fixes came from that check: the archive rows now have an icon, so the text isn't squeezed, and the decade bars use short year labels ('27, '28) so they don't run together. The determinism snapshot moved to `01f3204c67bc2e`. That is intended: the rich list draws from a new range.
 
-**Next:** the owner's review is done. The Kelbo.Website hub card still needs its own session in that repo.
+**Next:** the owner's review is done. 
 
 ### 2026-10-30 — Review batch 4: public-sector tenders (v0.1.56)
 

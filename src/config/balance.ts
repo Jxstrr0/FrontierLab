@@ -3116,6 +3116,8 @@ export const GUIDES = {
   wealthCash: 250_000,
   /** The "Cash is running low" guide starts below this many weeks of cash, if you've never raised. */
   runwayWeeks: 12,
+  /** The race guide starts from this week: the first office has settled in by then. */
+  raceWeek: 16,
 } as const;
 
 // ─── SAVE IMPORT LIMITS (DATA_MODEL §10) ─────────────────────────────────────

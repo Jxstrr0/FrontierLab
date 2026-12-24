@@ -4,7 +4,8 @@
 import { setSettings, setTutorialStep } from '../../sim/commands';
 import { initialTutorialStep } from '../tutorial/controller';
 import { newGame, type NewGameOptions } from '../../sim/newGame';
-import { latestSlot, loadPrefs, saveToSlot } from '../saves';
+import { saveToSlot } from '../../sim/save/saveSlot';
+import { latestSlot, loadPrefs } from '../saves';
 import { screen, setGame } from '../store';
 import { reportSaveError } from '../saves/saveError';
 import { track } from '../analytics';

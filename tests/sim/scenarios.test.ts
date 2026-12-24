@@ -5,7 +5,7 @@ import { advanceWeeks } from '../../src/sim/engine';
 import { newGame } from '../../src/sim/newGame';
 import { bestRivalModel } from '../../src/sim/rivalModels';
 import { exportCode, importCode, serialize } from '../../src/sim/save/serialize';
-import { saveToSlot } from '../../src/sim/save/storage';
+import { saveToSlot } from '../../src/sim/save/saveSlot';
 import { judgeScenario, scenarioGoal } from '../../src/sim/scenarioGoal';
 import { newDailyGame, newScenario } from '../../src/sim/scenarios';
 import { SCENARIO_IDS } from '../../src/sim/scenarioTypes';

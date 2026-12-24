@@ -5,7 +5,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { clean, countsAllowed, goodName, LIVE_HOST, stripUrl } from '../../src/app/analytics';
 import { resetSlotStore } from '../../src/sim/save/slotData';
 import { exportCode } from '../../src/sim/save/serialize';
-import { PLAY_COUNTS_KEY, readSlotRaw, saveToSlot } from '../../src/sim/save/storage';
+import { PLAY_COUNTS_KEY, readSlotRaw } from '../../src/sim/save/storage';
+import { saveToSlot } from '../../src/sim/save/saveSlot';
 import { runScript } from '../helpers/scenario';
 
 describe('clean', () => {

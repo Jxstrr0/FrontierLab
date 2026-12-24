@@ -6,11 +6,11 @@ import {
   loadFromSlot,
   SAVE_DAMAGED,
   saveCoverIndex,
-  saveToSlot,
   slotMeta,
   slotMetaFor,
   STORAGE_FULL,
 } from '../../src/sim/save/storage';
+import { saveToSlot } from '../../src/sim/save/saveSlot';
 import { resetSlotStore } from '../../src/sim/save/slotData';
 import { runScript } from '../helpers/scenario';
 

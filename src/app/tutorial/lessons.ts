@@ -49,6 +49,11 @@ export interface LessonObs {
   computeShort: boolean;
   /** A training run is under way or has finished. */
   trainingStarted: boolean;
+  /** Weeks since the lab opened (the race guide waits for the first office to settle). */
+  week?: number;
+  /** The open cases include a training question, or one from a rival leader. */
+  trainingOpen?: boolean;
+  rivalOpen?: boolean;
   /** The lab has raised a private round (undefined in tests that don't care: no money guide). */
   raised?: boolean;
   /** Weeks of cash at the current burn; null with no burn. */
@@ -104,6 +109,8 @@ export function chapterDue(id: ChapterId, o: LessonObs): boolean {
       return o.depts.includes('executive') && o.execs === 0;
     case 'training':
       return o.depts.includes('products') && !o.trainingStarted;
+    case 'race':
+      return (o.week ?? 0) >= GUIDES.raceWeek;
     case 'ipo':
       return o.ipoReady && !o.listed;
     case 'travel':
@@ -154,6 +161,8 @@ function atScreen(m: ChapterMemo, o: LessonObs): boolean | undefined {
       return computeByFloor(o) ? o.hqDept === 'treasury' : o.panelType === 'company';
     case 'training:0':
       return o.hqDept === 'products';
+    case 'race:0':
+      return o.panelType === 'race';
     case 'ipo:1':
     case 'funding:1':
     case 'runway:1':
@@ -235,7 +244,12 @@ export function tipFor(o: LessonObs): string | undefined {
   const fresh = (id: string) => (o.lessonsDone.includes(id) ? undefined : id);
   if (o.modalType === 'boardMeeting') return fresh('modal-board');
   if (o.modalType === 'incident')
-    return fresh('modal-incident') ?? (o.priceWarOpen ? fresh('modal-price-war') : undefined);
+    // Each kind of question has its own first look; it never falls through to another's.
+    return o.trainingOpen
+      ? fresh('modal-training')
+      : o.rivalOpen
+        ? fresh('modal-rival')
+        : (fresh('modal-incident') ?? (o.priceWarOpen ? fresh('modal-price-war') : undefined));
   if (o.modalType === 'annual') return fresh('modal-annual');
   if (o.modalType || o.sheetType || activeChapter(o)) return undefined;
   if (o.hqDept && FLOOR_TIPS[o.hqDept]) return fresh(`floor-${o.hqDept}`);

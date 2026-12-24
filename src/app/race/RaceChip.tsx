@@ -18,6 +18,7 @@ export function RaceChip() {
   return (
     <button
       type="button"
+      data-tutorial="hud-race"
       class={`hud-chip hud-race${alarm ? ' is-alarm' : slipping ? ' is-slipping' : ''}`}
       aria-label={`The race: ${text}${alarm ? '. A rival is on its final run' : slipping ? '. Falling behind is costing us customers' : ''}. Open the race`}
       onClick={() => openPanel({ type: 'race' })}

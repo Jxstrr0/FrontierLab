@@ -46,10 +46,15 @@ export function lazy<P extends object>(load: () => Promise<ComponentType<P>>): L
   return Lazy;
 }
 
-/** Runs `fn` when the browser is idle (or after a short delay where unsupported). */
+/** How long the start screen has the connection to itself before the rest is fetched, in ms. */
+const PRELOAD_AFTER_MS = 1500;
+
+/** Runs `fn` once the first screen has settled: a pause, then the browser's next idle moment. */
 export function whenIdle(fn: () => void): void {
-  if (typeof requestIdleCallback === 'function') requestIdleCallback(fn, { timeout: 3000 });
-  else setTimeout(fn, 500);
+  setTimeout(() => {
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(fn, { timeout: 3000 });
+    else fn();
+  }, PRELOAD_AFTER_MS);
 }
 
 /** Shown if a chunk can't be downloaded (offline before the cache was filled). */

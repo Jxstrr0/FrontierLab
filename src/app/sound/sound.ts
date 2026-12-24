@@ -3,7 +3,7 @@
 // iOS only lets a page start audio from a tap, so the AudioContext is created
 // and resumed inside the first tap after Sound is switched on (unlockAudio,
 // also called straight from the Settings toggle).
-import { DEFAULT_SETTINGS } from '../../sim/newGame';
+import { DEFAULT_SETTINGS } from '../../sim/defaultSettings';
 import type { Settings } from '../../sim/state';
 import { loadPrefs } from '../saves';
 import { peekGame } from '../store';
