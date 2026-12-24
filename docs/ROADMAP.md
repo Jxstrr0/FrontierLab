@@ -216,6 +216,6 @@ Eleven stages. Each one ends playable and deployed. A stage usually takes severa
 - An investment banking division of your own
 - Office renovations and relocations
 - A credit rating agency score for your lab
-- Scenario mode (start in a recession, rescue a failing lab)
+- ~~Scenario mode (start in a recession, rescue a failing lab)~~ (built 2026-12-24 as race R6, SIMULATION §27)
 - Seasonal events
 - Leaderboards via export codes

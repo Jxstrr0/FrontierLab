@@ -58,9 +58,11 @@ export type * from './investmentsTypes';
 export type * from './personalTypes';
 export type * from './trainingTypes';
 export type * from './raceTypes';
+export type * from './scenarioTypes';
 import type { AuctionHouseState, ClubState } from './personalTypes';
 import type { ModelEval, TrainingState } from './trainingTypes';
 import type { RaceState, RivalRace } from './raceTypes';
+import type { ScenarioState } from './scenarioTypes';
 
 export const SCHEMA_VERSION = 43;
 
@@ -91,6 +93,8 @@ export interface GameState {
   training: TrainingState;
   /** Agreements and the lead in the race between labs (race R2). */
   race: RaceState;
+  /** The scenario this game opened on (race R6); absent in an ordinary game. No schema bump: optional. */
+  scenario?: ScenarioState;
   /** Named researchers and who employs them: the talent war (stage C6c, schema 16). */
   talent: TalentState;
   /** Frontier projects: the one under way and those finished (post-C8, schema 27). */

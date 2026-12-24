@@ -1,0 +1,96 @@
+/* Scenarios and the daily lab (race update R6). */
+.replay-row .btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 52px;
+}
+.replay-row small {
+  font-size: 12px;
+  opacity: 0.8;
+}
+.replay-name {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+}
+.replay-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: var(--space-3);
+}
+.replay-verdict {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--hairline);
+  border-left: 4px solid var(--brass);
+}
+.replay-verdict b {
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+.replay-verdict.is-medal-0 {
+  border-left-color: var(--hairline);
+}
+.replay-medals,
+.replay-list {
+  list-style: none;
+  margin: var(--space-3) 0;
+  padding: 0;
+}
+.replay-medals li {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--hairline);
+}
+.replay-medals .is-won {
+  color: var(--brass);
+}
+.replay-now {
+  font-weight: 600;
+}
+.replay-week {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+.replay-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.replay-pick {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px var(--space-2);
+  width: 100%;
+  padding: var(--space-3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  background: var(--vault-raised);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.replay-pick b {
+  font-family: var(--font-display);
+  font-size: 17px;
+}
+.replay-pick em {
+  color: var(--brass);
+  font-style: normal;
+}
+.replay-pick span {
+  grid-column: 1 / -1;
+  font-size: var(--text-14);
+  line-height: 1.4;
+}

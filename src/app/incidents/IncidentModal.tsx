@@ -13,6 +13,7 @@ import { LabMedallion, Modal, Portrait } from '../components';
 import { gameDate, localizeMoney, money } from '../format/format';
 import { LossCurve } from '../hq/products/LossCurve';
 import { leaderAvatar } from '../rivals/RaceLeader';
+import { showGameOver } from '../loop';
 import { act, modal, openPanel, toast, useGame } from '../store';
 import './incidents.css';
 
@@ -38,7 +39,7 @@ export function IncidentModal() {
     if (!r.ok) return;
     const label = inc.options.find((o) => o.id === optionId)?.label ?? '';
     toast(r.outcome ?? `${spec?.title ?? 'Case'}: ${label}.`, r.outcome ? 'info' : 'good');
-    if (s.flags.gameOver) modal.value = { type: 'gameover' };
+    if (s.flags.gameOver) showGameOver(s);
     else if (s.incidents.active.length === 0) close();
   };
 

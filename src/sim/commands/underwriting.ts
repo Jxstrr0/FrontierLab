@@ -27,7 +27,11 @@ export function activateModel(state: GameState, modelId: string): CommandResult 
   u.switching = { fromId: prevId, weeksLeft: MODEL_SWITCH_WEEKS };
   u.activeModelId = modelId;
   // §16.15: the first switch to a trained model is its launch.
-  maybeLaunch(state, u.models[modelId]!, prevId);
+  const m = u.models[modelId]!;
+  maybeLaunch(state, m, prevId);
+  // The "Open weights only" scenario: whatever you train goes public the day it launches.
+  if (state.scenario?.id === 'open' && m.source === 'trained' && m.openWeek === undefined)
+    publishWeights(state, m);
   return ok();
 }
 

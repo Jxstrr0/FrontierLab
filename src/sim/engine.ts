@@ -28,6 +28,7 @@ import { runLobbying } from './lobbying';
 import { runRealEstate } from './realEstate';
 import { runVentures, venturesQuarter } from './ventures';
 import { runPersonal } from './personal';
+import { judgeScenario } from './scenarioGoal';
 import { runTravel } from './travel';
 import { insiderQuarter, recordNetWorth, runPersonalAssets } from './personalAssets';
 import { runAuctions } from './auctions';
@@ -173,6 +174,7 @@ export function weeklyTick(state: GameState): void {
   runIncidents(state); // 15
   recordNetWorth(state); // 15 (the Personal Wealth screen's weekly change, §22)
   checkMilestones(state); // 15 (DESIGN §5.18)
+  judgeScenario(state); // 15 (a scenario's deadline, §27)
   runRegions(state); // 15 (the new regions open, §20a)
   composeNews(state); // 16
 

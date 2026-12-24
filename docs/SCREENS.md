@@ -696,3 +696,10 @@ Menu → The race, or the chip under your cash on the map ("2nd, 0.4 behind", fr
 - **World risk:** a gauge from 0 to 100 with its band (Calm, Tense, Dangerous) and what moves it.
 - **On the way:** the three milestones, what each changes, and who got there first.
 - The Threshold's card on Frontier projects opens this screen instead of starting it.
+
+## 30. Scenarios and the daily lab (race R6)
+
+- **Start screen:** a second row of extras, **Daily lab #N** (under it "About ten minutes", the streak, or today's medal) and **Scenarios**. Each opens a sheet: today's lab with Start, Continue or Share; or the four scenarios with their best medal.
+- **Goal card** (`ScenarioModal`): opens on the first day with the start, the goal and the three medals; from the menu, where you stand; at the deadline, the verdict. A career plays on. A daily run ends there, with the week in squares, the streak and Share result.
+- **On the map:** a goal chip ("Bronze · 40 wks") takes the race chip's place all through a daily run and in the last year of a scenario.
+- A daily run has no Save game in the menu: it saves itself.

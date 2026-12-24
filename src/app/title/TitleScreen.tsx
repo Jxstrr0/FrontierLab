@@ -21,6 +21,7 @@ import { checkForUpdate } from '../pwa/register';
 import { BACKUP_REMINDER_TEXT, takeBackupReminder } from '../saves/backupReminder';
 import { nextCoverIndex, pickCoverCity, type CoverChoice } from './coverCity';
 import { CoverSkyline } from './CoverSkyline';
+import { ReplayButtons } from '../replay/ReplayButtons';
 import { savePlaces } from '../settings/SavesCard';
 import { savesBack, savesPart } from '../saves/savesNav';
 import { loadTutorialSeen, saveTutorialSeen } from '../saves';
@@ -109,6 +110,7 @@ export function TitleScreen() {
               Credits
             </button>
           </div>
+          <ReplayButtons />
           <div class="title-shared">
             <button
               type="button"

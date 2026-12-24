@@ -13,6 +13,7 @@ import { SAVE_CODE_MAX_CHARS, SAVE_JSON_MAX_CHARS } from '../../config/saveLimit
 import { SCHEMA_VERSION, type GameState } from '../state';
 import { SaveTooBig, decompressBounded } from './boundedLz';
 import { importProblem } from './importCheck';
+import { tidyScenario } from '../scenarioGoal';
 import { migrate } from './migrations';
 
 const REQUIRED_KEYS: (keyof GameState)[] = [
@@ -117,5 +118,6 @@ export function importCode(code: string): GameState {
   // The save's own version decides how strict the check is, not the label on the code.
   const problem = importProblem(state, fromVersion);
   if (problem) throw new Error(`That save code can't be used: ${problem}.`);
+  tidyScenario(state);
   return state;
 }

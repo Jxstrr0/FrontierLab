@@ -808,4 +808,7 @@ Add one dated line per decision. Never delete entries; supersede them.
 - 2026-12-24 (race R2): **A rival's leader is its CEO**, so a resignation changes the face in the race. The lab keeps its style and its feelings about you.
 - 2026-12-24 (race R3): **The final run is a frontier project, not a system of its own**, as the handoff asked. Cost, stalls, overruns and the weekly payment are the ones players already know.
 - 2026-12-24 (race R3): **The field of rivals keeps a pace.** A lab with offices worldwide meets 40 rivals and a small one meets 5, and the best of 40 dice climbs much faster than the best of 5. Holding the front near a line makes the race the same length for both.
+- 2026-12-24 (race R6): **A daily run is two years long and always judged on ARR.** Two years is about ten minutes at 4×. Model quality over two years mostly comes down to whether one training run landed, which is luck more than play.
+- 2026-12-24 (race R6): **A daily run can be left and picked up, and the first finish counts.** Counting the first start would punish a phone that closes the page. The run saves every week, so reloading doesn't undo a mistake.
+- 2026-12-24 (race R6): **Scenarios are ordinary games with a different first day**, except Open weights only, which is one rule at launch. They need no upkeep when the simulation changes, only their medal numbers do.
 

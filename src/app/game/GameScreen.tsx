@@ -35,6 +35,7 @@ import { OfficePanel } from '../office/OfficePanel';
 import { SavesScreen } from '../saves/SavesScreen';
 import { SettingsScreen } from '../settings/SettingsScreen';
 import { SitePanel } from '../sites/SitePanel';
+import { ScenarioModal } from '../replay/ScenarioModal';
 import { beat, modal, panel, sheet } from '../store';
 import { MomentHost } from '../moments/MomentHost';
 import { StorefrontPanel } from '../storefront/StorefrontPanel';
@@ -175,5 +176,6 @@ function ModalHost() {
   if (m.type === 'incident') return <IncidentModal />;
   if (m.type === 'boardMeeting') return <BoardMeetingModal />;
   if (m.type === 'annual') return <AnnualReport year={m.year} />;
+  if (m.type === 'scenario') return <ScenarioModal />;
   return <GameOverModal />;
 }

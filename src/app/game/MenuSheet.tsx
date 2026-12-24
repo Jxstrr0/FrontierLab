@@ -7,8 +7,8 @@ import { Sheet, Toggle } from '../components';
 import { setSettings } from '../../sim/commands';
 import { play, unlockAudio } from '../sound/sound';
 import { stopLoop } from '../loop';
-import { saveToSlot } from '../saves';
-import { act, openPanel, peekGame, rev, screen, setGame, sheet, toast } from '../store';
+import { isDaily, saveCurrent } from '../replay/replay';
+import { act, modal, openPanel, peekGame, rev, screen, setGame, sheet, toast } from '../store';
 
 export function MenuSheet() {
   void rev.value;
@@ -19,7 +19,7 @@ export function MenuSheet() {
     stopLoop();
     if (s) {
       // Wait for the save so the title's Continue card shows it.
-      const err = await saveToSlot('auto', s);
+      const err = await saveCurrent(s);
       if (err) toast(err, 'bad');
     }
     setGame(null);
@@ -35,7 +35,21 @@ export function MenuSheet() {
     { label: 'The Inference', onClick: () => openPanel({ type: 'ledger' }) },
   ];
   const top: { label: string; onClick: () => void }[] = [
-    { label: 'Save game', onClick: () => openPanel({ type: 'saves' }) },
+    ...(game?.scenario
+      ? [
+          {
+            label: isDaily(game) ? "Today's goal" : 'Scenario goal',
+            onClick: () => {
+              close();
+              modal.value = { type: 'scenario' };
+            },
+          },
+        ]
+      : []),
+    // A daily run saves itself, away from the career slots.
+    ...(game && isDaily(game)
+      ? []
+      : [{ label: 'Save game', onClick: () => openPanel({ type: 'saves' }) }]),
     { label: 'Settings', onClick: () => openPanel({ type: 'settings' }) },
   ];
   return (

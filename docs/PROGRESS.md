@@ -3,13 +3,22 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, on the way to 1.0.0.0. R0 to R3 are done; R4 (danger and balance) is next. (v0.4.0.0, save schema 43.) Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
+**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, on the way to 1.0.0.0. R0 to R3 and R6 are done; R4 (danger and balance) and R5 (endings) are next, then R6's goals get a last tuning. (v0.5.0.0, save schema 43.) Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
 **Live URL:** https://frontierlab.longlight.games/
 **Determinism snapshot:** `040da4d866f2ad` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-24 — Race update R6: scenarios and the daily lab (v0.5.0.0, no schema change)
+Two new ways to play again, side by side on the start screen.
+- **Scenarios:** Start in a recession, Rescue a failing lab, Two years behind and Open weights only. Each has one goal to reach in five years with bronze, silver and gold, and play carries on after it is judged. The best medal shows on the list.
+- **Daily lab:** one of the four a day in one of the start cities, the same lab for everyone, two years long (about ten minutes at 4×). The first finished run of the day counts, later ones are practice. There is a streak and a result to share.
+- **Your own lab is safe:** a daily run saves itself every week in a place of its own. It never touches the save slots, a save code, the cloud copy or the Passport stamp. Leave it and pick it up later.
+- **How hard:** measured with the scripted players (`npx tsx scripts/dailyBaseline.ts 24`). Doing nothing after the first office misses almost every day; steady play lands on bronze to gold. In the rescue, doing nothing went under in 4 of 7 seeds.
+- **To do:** tune the goals again once R4 and R5 have landed, because both move the numbers.
+- **Seed 42** is unchanged: an ordinary game plays exactly as before.
 
 ### 2026-12-24 — Race update R3: the race itself (v0.4.0.0, schema 43)
 There is a finish line now, everyone is heading for it, and you can see where you stand.
