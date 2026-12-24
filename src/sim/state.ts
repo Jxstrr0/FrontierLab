@@ -56,9 +56,11 @@ export type * from './competitionTypes';
 export type * from './marketsTypes';
 export type * from './investmentsTypes';
 export type * from './personalTypes';
+export type * from './trainingTypes';
 import type { AuctionHouseState, ClubState } from './personalTypes';
+import type { ModelEval, TrainingState } from './trainingTypes';
 
-export const SCHEMA_VERSION = 40;
+export const SCHEMA_VERSION = 41;
 
 export interface GameState {
   schemaVersion: number;
@@ -815,22 +817,8 @@ export interface UnderwritingModel {
   launchedWeek?: Week;
   /** Trained models: the week its weights were published (§16.16). */
   openWeek?: Week;
-}
-
-/** A training run on the Products floor (C6b, SIMULATION §16.12). */
-export interface TrainingRun {
-  id: Id;
-  name: string;
-  /** The radar axis given extra weight (RADAR index 0–4). */
-  focus: number;
-  weeks: 4 | 8 | 12 | 24 | 48;
-  weeklyBudget: Money;
-  spent: Money;
-  /** Progress in nominal weeks; done at `weeks`. */
-  progress: number;
-  /** Star odds [1★..5★] fixed at the start. */
-  odds: number[];
-  startWeek: Week;
+  /** Trained models since schema 41: result, hidden risk and any tests (§16.12). */
+  eval?: ModelEval;
 }
 
 /** A named AI researcher (stage C6c, §16.13). */
@@ -871,14 +859,6 @@ export interface ProjectsState {
 
 export interface TalentState {
   researchers: Record<Id, Researcher>;
-}
-
-export interface TrainingState {
-  run?: TrainingRun;
-  /** Models trained so far. */
-  generation: number;
-  /** The best rival model's quality when the game began; the frontier rises from here (C6b). */
-  frontierBase: number;
 }
 
 /** A rival lab's current model (C6b). */

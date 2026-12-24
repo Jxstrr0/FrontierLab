@@ -50,6 +50,7 @@ export const MOMENT_TEXT = {
   won: { stamp: 'Signed', title: 'Contract won' },
   profit: { stamp: 'In the black', title: 'First week in profit' },
   model: { stamp: 'Live', title: 'New model live' },
+  trained: { stamp: 'Trained', title: 'The run is done' },
   tender: { stamp: 'Awarded', title: 'Public contract won' },
   deal: { stamp: 'Closed', title: 'Deal closed' },
   dataCenter: { stamp: 'Online', title: 'Data centre online' },

@@ -4,42 +4,65 @@
 // and on finishing adds a lift to every radar value of the house model (more
 // on the chosen focus axis). The result is a new trained model in Manage
 // Models; using it takes the usual two-week switch. Tick step 7.
-import { DEV_MAX_STARS, TRAINING } from '../config/balance';
+// Since the race update (R1) a run is bet on a plan, things happen on the way
+// (trainingRun.ts, incident/trainingRules.ts) and the model that comes out can
+// hide risk until it is tested (modelEval.ts).
+import { TRAINING, TRAINING_RISK, TRAINING_SLOTS } from '../config/balance';
+import { trainingCase, trainingEventOf } from '../data/incidentsTraining';
+import { TRAINING_BETS, type TrainingBet } from '../data/trainingBets';
+import type { TrainingEventSpec } from '../data/trainingEvents';
 import type { Pentagon } from '../data/types';
-import { devScore, devSpeed, starOdds } from './development';
+import { devScore, devSpeed } from './development';
 import { pushEvent } from './events';
 import { frontierCostMult } from './frontier';
 import { newId } from './ids';
+import { raiseIncident, resolveWith } from './incidents';
 import { spend } from './ledger';
 import { bestRivalModel } from './rivalModels';
 import { stream } from './rng';
-import { isPaused } from './safety';
+import { isPaused, safetyStrength } from './safety';
 import { cpoTrainingBonus, researchBonus } from './talent';
+import { betOdds, dueEvent, runLift, starsAt, traceLoss } from './trainingRun';
+import { clamp } from './math';
 import type { GameState, TrainingRun, UnderwritingModel } from './state';
 import { activeModel, customFigures, modelQuality, trainedRadar } from './underwriting';
 
 /**
- * Star odds [1★..5★] for a run of `weeks` at `weeklyBudget` with today's team,
- * plus the CPO's and your researchers' lift (§16.13, C6c). Past the frontier's
- * fromQuality the budget counts as budget ÷ frontierCostMult (§16.12).
+ * The score behind a run's odds: §16.6's devScore with today's team, plus the
+ * CPO's and your researchers' lift (§16.13, C6c). Past the frontier's
+ * fromQuality the budget counts as budget ÷ frontierCostMult (§16.12), and an
+ * Efficient run gets more out of every dollar.
  */
+export function trainingScore(
+  state: GameState,
+  weeks: number,
+  weeklyBudget: number,
+  focus?: number,
+  bet?: TrainingBet,
+): number {
+  const value = bet ? TRAINING_BETS[bet].value : 1;
+  return (
+    devScore(
+      state,
+      weeks,
+      (weeklyBudget * value) / frontierCostMult(state),
+      TRAINING.minWeekly,
+      TRAINING.maxBudgetScoreAt,
+    ) +
+    cpoTrainingBonus(state) +
+    researchBonus(state, focus)
+  );
+}
+
+/** Star odds [1★..5★] for a run started now on `bet`. */
 export function trainingOdds(
   state: GameState,
   weeks: number,
   weeklyBudget: number,
   focus?: number,
+  bet?: TrainingBet,
 ): number[] {
-  return starOdds(
-    devScore(
-      state,
-      weeks,
-      weeklyBudget / frontierCostMult(state),
-      TRAINING.minWeekly,
-      TRAINING.maxBudgetScoreAt,
-    ) +
-      cpoTrainingBonus(state) +
-      researchBonus(state, focus),
-  );
+  return betOdds(trainingScore(state, weeks, weeklyBudget, focus, bet), bet);
 }
 
 /** The budget that earns the full budget score at today's frontier cost (the slider's top). */
@@ -47,12 +70,9 @@ export function trainingBudgetTop(state: GameState): number {
   return TRAINING.maxBudgetScoreAt * frontierCostMult(state);
 }
 
-/** The lift a run of `stars` gives: starLift on every axis, plus focusLift on the focus axis. */
-export function trainingLift(stars: number, focus: number): Pentagon {
-  const i = Math.min(DEV_MAX_STARS, Math.max(1, stars)) - 1;
-  const lift = Array.from({ length: 5 }, () => TRAINING.starLift[i]!) as Pentagon;
-  lift[focus] = lift[focus]! + TRAINING.focusLift[i]!;
-  return lift;
+/** The lift a run of `stars` gives on a bet, before anything happens to it. */
+export function trainingLift(stars: number, focus: number, bet?: TrainingBet): Pentagon {
+  return runLift({ focus, bet } as TrainingRun, stars);
 }
 
 /** Calendar weeks left on the run at the current Products coverage. */
@@ -70,16 +90,40 @@ export function runTraining(state: GameState): void {
   spend(state, 'development', cost);
   run.spent += cost;
   run.progress = Math.min(run.weeks, run.progress + step);
-  if (run.progress >= run.weeks) finishTraining(state, run);
+  traceLoss(state, run);
+  // A question still open when the run would end is settled first: it can buy more weeks.
+  if (run.progress >= run.weeks) settleOpen(state);
+  if (run.progress >= run.weeks) return finishTraining(state, run);
+  if (openTrainingCase(state)) return;
+  const event = dueEvent(state, run);
+  if (event) raiseEvent(state, run, event);
+}
+
+/** The training question waiting for an answer, if any. */
+export const openTrainingCase = (state: GameState) =>
+  state.incidents.active.find((i) => trainingEventOf(i.type));
+
+/** Settles an open training question with its fallback. */
+function settleOpen(state: GameState): void {
+  const open = openTrainingCase(state);
+  if (open) resolveWith(state, open, trainingEventOf(open.type)!.fallback, 'deadline');
+}
+
+function raiseEvent(state: GameState, run: TrainingRun, event: TrainingEventSpec): void {
+  run.beats?.push({ event: event.id, at: (run.curve?.length ?? 1) - 1 });
+  if (event.spike) run.bump = (run.bump ?? 0) + event.spike;
+  const type = trainingCase(event.id);
+  raiseIncident(state, type, 'company', 'company', {}, TRAINING_SLOTS.deadlineWeeks);
 }
 
 /** The run is done: a new trained model built on the house model, with the run's lift added. */
 function finishTraining(state: GameState, run: TrainingRun): void {
   delete state.training.run;
-  const items = run.odds.map((weight, i) => ({ item: i + 1, weight }));
-  const stars = stream(state, 'training').pickWeighted(items);
+  const rng = stream(state, 'training');
+  // Runs from before schema 41 have no luck of their own: they draw it now.
+  const stars = starsAt(run.odds, run.luck ?? rng.next());
   const house = activeModel(state);
-  const lift = trainingLift(stars, run.focus);
+  const lift = runLift(run, stars);
   const prior = house.lift ?? [0, 0, 0, 0, 0];
   const id = newId(state, 'model');
   const model: UnderwritingModel = {
@@ -93,6 +137,18 @@ function finishTraining(state: GameState, run: TrainingRun): void {
     generation: state.training.generation + 1,
     trainedWeek: state.clock.week,
   };
+  if (run.risk !== undefined) {
+    const R = TRAINING_RISK;
+    const cover = Math.min(1, safetyStrength(state));
+    const risk = run.risk * (1 + R.safetyCut * (1 - 2 * cover)) + rng.normal(0, R.sigma);
+    model.eval = {
+      stars,
+      spent: run.spent,
+      risk: clamp(risk, 0.02, 1),
+      bet: run.bet,
+      beats: run.beats,
+    };
+  }
   model.radar = trainedRadar(state, model);
   state.underwriting.models[id] = model;
   state.training.generation += 1;

@@ -18,6 +18,7 @@
 // and the counter-offers when rivals bid for yours stay your call.
 import { CPO_TRAINING, EXEC_DELEGATION as X, TRAINING, WEEKS_PER_YEAR } from '../config/balance';
 import { RESEARCHERS } from '../config/balance';
+import type { TrainingBet } from '../data/trainingBets';
 import { weeklyCosts } from './cashCover';
 import { hireResearcher } from './commands/talent';
 import { startTrainingRun } from './commands/training';
@@ -36,6 +37,7 @@ export interface TrainingPlan {
   weeks: number;
   weeklyBudget: number;
   focus: number;
+  bet: TrainingBet;
   /** Star odds [1★..5★] of a run started now. */
   odds: number[];
   /** Cash covers cashFloorRuns weeks of the budget, so a run would start. */
@@ -47,7 +49,7 @@ export interface TrainingPlan {
 /** The run the CPO would start now under `style`. */
 export function cpoTrainingPlan(state: GameState, style: TrainingStyle): TrainingPlan {
   const c = CPO_TRAINING;
-  const { runWeeks, budgetMult } = c.styles[style];
+  const { runWeeks, budgetMult, bet } = c.styles[style];
   const weeklyBudget = roundToStep(
     clamp(
       state.company.cash * c.cashShare * budgetMult,
@@ -63,7 +65,8 @@ export function cpoTrainingPlan(state: GameState, style: TrainingStyle): Trainin
     weeks: runWeeks,
     weeklyBudget,
     focus,
-    odds: trainingOdds(state, runWeeks, weeklyBudget, focus),
+    bet,
+    odds: trainingOdds(state, runWeeks, weeklyBudget, focus, bet),
     affordable: state.company.cash >= c.cashFloorRuns * weeklyBudget,
     atCeiling: atModelCeiling(state),
   };
@@ -78,6 +81,7 @@ export function cpoTraining(state: GameState): void {
     focus: plan.focus,
     weeks: plan.weeks,
     weeklyBudget: plan.weeklyBudget,
+    bet: plan.bet,
   });
 }
 

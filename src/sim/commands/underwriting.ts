@@ -20,6 +20,9 @@ export function activateModel(state: GameState, modelId: string): CommandResult 
   const u = state.underwriting;
   if (!u.models[modelId]) return fail('Unknown model.');
   if (u.activeModelId === modelId) return fail("That's already your AI model.");
+  const job = u.models[modelId]!.eval?.job;
+  if (job)
+    return fail(`${u.models[modelId]!.name} is still in the lab: ${job.weeksLeft} weeks to go.`);
   const prevId = u.activeModelId;
   u.switching = { fromId: prevId, weeksLeft: MODEL_SWITCH_WEEKS };
   u.activeModelId = modelId;

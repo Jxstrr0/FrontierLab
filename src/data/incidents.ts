@@ -7,6 +7,7 @@
 export { INCIDENT_PARAMS } from './incidentParams';
 import { PRICE_WAR } from '../config/balance';
 import { AI_SPECS } from './incidentsAi';
+import { TRAINING_SPECS } from './incidentsTraining';
 import { FOUNDER_SPECS } from './incidentsFounder';
 import { VETERAN_SPECS } from './incidentsVeteran';
 
@@ -16,7 +17,7 @@ export interface IncidentOptionSpec {
   /** Effect preview template shown under the button. */
   effect: string;
   /** P&L line the up-front cost goes to; 'capex' buys a fixed asset instead. */
-  line?: 'incidents' | 'fines' | 'capex';
+  line?: 'incidents' | 'fines' | 'capex' | 'development';
   /**
    * A delegated manager values this option's non-cash effects at this many weeks
    * of the branch's revenue (§17.1, expected value); for company and city cases
@@ -535,4 +536,5 @@ export const INCIDENT_SPECS: Record<string, IncidentSpec> = {
   ...AI_SPECS,
   ...FOUNDER_SPECS,
   ...VETERAN_SPECS,
+  ...TRAINING_SPECS,
 };

@@ -849,6 +849,71 @@ export const TRAINING = {
   focusLift: [0.2, 0.3, 0.4, 0.5, 0.6] as readonly number[],
 } as const;
 /**
+ * Events in a training run (race R1, §16.12): how many by term (DEV_TERMS; at
+ * most 2 up to 12 weeks, 4 beyond), spread evenly over `span` of the run from
+ * `from`, each moved by up to `jitter` of its share. The last `remember` events
+ * sit out. An unanswered one takes its fallback after deadlineWeeks.
+ */
+export const TRAINING_SLOTS = {
+  perTerm: { 4: 1, 8: 2, 12: 2, 24: 3, 48: 4 } as Readonly<Record<number, number>>,
+  from: 0.1,
+  span: 0.8,
+  jitter: 0.3,
+  longFrom: 20,
+  remember: 10,
+  /** Most questions a run may ask: up to shortTerm weeks, and beyond (D5). */
+  shortTerm: 12,
+  maxShort: 2,
+  maxLong: 4,
+  linkedAfter: 2,
+  deadlineWeeks: 2,
+} as const;
+/**
+ * The loss curve (race R1): falls from 1 to floor at `rate`; from leakFrom of
+ * the way it drifts by up to `leak` toward where the run will land.
+ */
+export const TRAINING_CURVE = {
+  floor: 0.22,
+  rate: 3.2,
+  leakFrom: 0.2,
+  leak: 0.16,
+  noise: 0.018,
+  bumpFade: 0.55,
+  min: 0.03,
+  max: 1.15,
+} as const;
+/**
+ * Hidden risk in a trained model (race R1, 0–1): base + the bet + the term
+ * (rushed runs hide more), moved by choices, then × (1 + safetyCut × (1 − 2 ×
+ * Safety cover)) and a normal(0, sigma). Below `low` reads Low, below `high` Some, else High.
+ * While the model serves customers, jailbreaks, hallucination suits and weight
+ * leaks come at × (incidentBase + incidentSlope × risk); 0.25 is neutral.
+ */
+export const TRAINING_RISK = {
+  base: 0.2,
+  perTerm: { 4: 0.12, 8: 0.05, 12: 0, 24: 0, 48: -0.05 } as Readonly<Record<number, number>>,
+  safetyCut: 0.25,
+  sigma: 0.05,
+  low: 0.25,
+  high: 0.5,
+  incidentBase: 0.5,
+  incidentSlope: 2,
+} as const;
+/**
+ * Evaluating a trained model (race R1): tests take testWeeks and testShare of
+ * what the run cost and show the hidden risk; a fix takes fixWeeks and fixShare,
+ * keeps fixKeeps of the risk and costs fixLift on every axis but Safety.
+ */
+export const MODEL_EVAL = {
+  testWeeks: 3,
+  testShare: 0.08,
+  fixWeeks: 4,
+  fixShare: 0.2,
+  fixKeeps: 0.35,
+  fixLift: 0.08,
+  minCost: 15_000,
+} as const;
+/**
  * The frontier cost curve (post-C8, SIMULATION §16.12): past fromQuality,
  * every point of house model quality makes training perPoint× dearer. A run's
  * budget counts as budget ÷ frontierCostMult on the training budget scale, and
@@ -926,12 +991,20 @@ export const CPO_TRAINING = {
   /**
    * The CPO's training style (a dial): Quantity ships a model every few weeks
    * on lean budgets, Quality runs long and well funded for better star odds.
-   * runWeeks is one of DEV_TERMS; budgetMult scales cashShare and maxWeekly.
+   * runWeeks is one of DEV_TERMS; budgetMult scales cashShare and maxWeekly. `bet`
+   * is the plan (data/trainingBets.ts); `tests` and `fixes` are what a new model
+   * goes through before the Models delegation ships it (race R1).
    */
   styles: {
-    quantity: { runWeeks: 8, budgetMult: 0.6 },
-    balanced: { runWeeks: 12, budgetMult: 1 },
-    quality: { runWeeks: 24, budgetMult: 1.5 },
+    quantity: { runWeeks: 8, budgetMult: 0.6, bet: 'efficient', tests: false, fixes: [] },
+    balanced: { runWeeks: 12, budgetMult: 1, bet: 'recipe', tests: true, fixes: ['high'] },
+    quality: {
+      runWeeks: 24,
+      budgetMult: 1.5,
+      bet: 'architecture',
+      tests: true,
+      fixes: ['some', 'high'],
+    },
   },
   defaultStyle: 'balanced' as 'quantity' | 'balanced' | 'quality',
 } as const;

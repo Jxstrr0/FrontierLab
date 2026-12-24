@@ -1,27 +1,22 @@
 // Training run card on the Products floor (SIMULATION §16.12, stage C6b):
 // pick a name, a focus, a training time and a weekly budget, see the odds of
-// each star result and the lift it gives, then start. While a run is under
-// way it shows progress, weeks left and money spent, with Cancel (asks first).
+// each star result and the lift it gives, then start. A run under way is
+// RunningRun.tsx.
 // Past the frontier cost curve's start (§16.12) the budget's top grows and a
 // note says how much dearer each step has become.
 import { useState } from 'preact/hooks';
 import { DEV_TERMS, MODEL_NAME_MAX, TRAINING } from '../../../config/balance';
+import { TRAINING_BET_ORDER, TRAINING_BETS, type TrainingBet } from '../../../data/trainingBets';
 import * as cmd from '../../../sim/commands';
 import { devSpeed } from '../../../sim/development';
 import { atModelCeiling, frontierCostMult } from '../../../sim/frontier';
-import type { TrainingRun } from '../../../sim/state';
 import { cpoTrainingBonus, researchBonus } from '../../../sim/talent';
-import {
-  trainingBudgetTop,
-  trainingLift,
-  trainingOdds,
-  trainingWeeksLeft,
-} from '../../../sim/training';
-import { Card, CoinRating, Confirm, Row, Stepper } from '../../components';
+import { trainingBudgetTop, trainingLift, trainingOdds } from '../../../sim/training';
+import { Card, CoinRating, Row, Stepper } from '../../components';
 import { moneyFull, moneyStepper } from '../../format/format';
 import { act, toast, useGame } from '../../store';
 import { NameField } from './NameField';
-import { ProjectProgress } from './ProjectProgress';
+import { RunningRun } from './RunningRun';
 import { MODEL_AXES, oddsRows, TERM_OPTIONS } from './productSelectors';
 
 type Term = (typeof DEV_TERMS)[number];
@@ -44,9 +39,10 @@ function NewRun() {
   const [focus, setFocus] = useState(0);
   const [weeks, setWeeks] = useState<Term>(DEV_TERMS[1]);
   const [budget, setBudget] = useState<number>(TRAINING.minWeekly);
+  const [bet, setBet] = useState<TrainingBet>('recipe');
   const short = s.company.cash < budget;
   const pace = Math.ceil(weeks / devSpeed(s));
-  const rows = oddsRows(trainingOdds(s, weeks, budget, focus));
+  const rows = oddsRows(trainingOdds(s, weeks, budget, focus, bet));
 
   const team = Math.round(researchBonus(s, focus) * 100);
   const chief = Math.round(cpoTrainingBonus(s) * 100);
@@ -60,7 +56,7 @@ function NewRun() {
           : '';
 
   const start = () => {
-    const r = act(cmd.startTrainingRun, { name, focus, weeks, weeklyBudget: budget });
+    const r = act(cmd.startTrainingRun, { name, focus, weeks, weeklyBudget: budget, bet });
     if (r.ok) toast(`${name.trim()}: training started.`, 'good');
   };
 
@@ -68,10 +64,27 @@ function NewRun() {
     <div class="stack">
       <p class="muted small">
         Train the next version of your AI model. It starts from the model you use now and gets
-        better on every measure, most of all on the focus you pick. A longer run, a bigger budget
-        and a skilled team make a great result more likely.
+        better on every measure, most of all on the focus you pick. Things will come up on the way,
+        and how you answer them shapes what you get.
       </p>
       <NameField label="New model name" value={name} max={MODEL_NAME_MAX} onInput={setName} />
+      <div>
+        <div class="field-label pf-label">Plan</div>
+        <div class="lc-bets" role="radiogroup" aria-label="Plan">
+          {TRAINING_BET_ORDER.map((id) => (
+            <button
+              type="button"
+              role="radio"
+              aria-checked={id === bet}
+              class={`lc-bet${id === bet ? ' is-active' : ''}`}
+              onClick={() => setBet(id)}
+            >
+              <span class="lc-bet-name">{TRAINING_BETS[id].name}</span>
+              <span class="muted small">{TRAINING_BETS[id].line}</span>
+            </button>
+          ))}
+        </div>
+      </div>
       <div>
         <div class="field-label pf-label">Focus</div>
         <div class="pf-focus" role="radiogroup" aria-label="Focus">
@@ -125,7 +138,7 @@ function NewRun() {
           Outcome estimate and what each result adds
         </div>
         {rows.map((r) => {
-          const lift = trainingLift(r.stars, focus);
+          const lift = trainingLift(r.stars, focus, bet);
           return (
             <div class="pf-odds-row" role="row">
               <span role="rowheader" aria-label={`${r.stars} stars`}>
@@ -158,52 +171,6 @@ function NewRun() {
         Start training
       </button>
     </div>
-  );
-}
-
-function RunningRun(p: { run: TrainingRun }) {
-  const s = useGame();
-  const sym = s.settings.currency;
-  const [cancelling, setCancelling] = useState(false);
-  const r = p.run;
-  const share = r.weeks > 0 ? r.progress / r.weeks : 0;
-  const left = trainingWeeksLeft(s, r);
-  const paused = !s.departments.products;
-  return (
-    <>
-      <div class="pf-dev-title">
-        <span class="pf-dev-name">{r.name}</span>
-        <span class="muted small">Training · focus on {axisName(r.focus)}</span>
-      </div>
-      <ProjectProgress
-        label={`${r.name} training progress`}
-        share={share}
-        left={left}
-        paused={paused}
-      />
-      <Row label="Weekly budget" value={moneyFull(r.weeklyBudget, sym)} />
-      <Row label="Spent so far" value={moneyFull(r.spent, sym)} tone="dim" />
-      <button
-        type="button"
-        class="btn btn-secondary btn-block pf-dev-cancel"
-        onClick={() => setCancelling(true)}
-      >
-        Cancel training
-      </button>
-      {cancelling && (
-        <Confirm
-          title={`Stop training ${r.name}?`}
-          body={`The ${moneyFull(r.spent, sym)} spent so far is gone, and the run stops for good.`}
-          confirmLabel="Stop training"
-          danger
-          onConfirm={() => {
-            setCancelling(false);
-            act(cmd.cancelTrainingRun);
-          }}
-          onCancel={() => setCancelling(false)}
-        />
-      )}
-    </>
   );
 }
 

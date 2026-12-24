@@ -8,6 +8,7 @@ import { companyArr } from '../arr';
 import { ctoExpertise } from '../execSeats';
 import { pushEvent } from '../events';
 import { spend } from '../ledger';
+import { modelRiskMult } from '../modelEval';
 import { safetyStrength } from '../safety';
 import type { GameState } from '../state';
 import { RADAR, activeModel, trainedRadar } from '../underwriting';
@@ -37,6 +38,7 @@ const JAILBREAK: IncidentRule = {
       baseP('JAILBREAK') *
       Math.max(0, P.JAILBREAK.safetyBase - safety / 10) *
       labSizeMult(state) *
+      modelRiskMult(state) *
       incidentPMult(state, 'JAILBREAK', 'company')
     );
   },
@@ -72,6 +74,7 @@ const HALLUCINATION_SUIT: IncidentRule = {
       baseP('HALLUCINATION_SUIT') *
       Math.max(0, P.HALLUCINATION_SUIT.reasoningBase - reasoning / 10) *
       labSizeMult(state) *
+      modelRiskMult(state) *
       incidentPMult(state, 'HALLUCINATION_SUIT', 'company')
     );
   },
@@ -158,6 +161,7 @@ const WEIGHTS_LEAK: IncidentRule = {
       (1 + P.WEIGHTS_LEAK.itSlope * (1 - it)) *
       (P.WEIGHTS_LEAK.ctoBase - ctoExpertise(state) / 100) *
       labSizeMult(state) *
+      modelRiskMult(state) *
       incidentPMult(state, 'WEIGHTS_LEAK', 'company')
     );
   },

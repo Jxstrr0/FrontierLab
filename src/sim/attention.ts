@@ -13,6 +13,7 @@ import { staffNeeded } from './branch/staff';
 import { cashCoverWeeks } from './cashCover';
 import { averageMorale } from './execDelegationsPeople';
 import { hasExecFloor } from './execSeats';
+import { modelToJudge } from './modelEval';
 import type { Branch, GameState } from './state';
 import { pauseBlock } from './safety';
 
@@ -83,6 +84,21 @@ export function attentionItems(state: GameState): AttentionItem[] {
       title: `${cases} open case${cases === 1 ? '' : 's'}`,
       detail: 'Unanswered cases take their worst option at the deadline.',
       route: { kind: 'incidents' },
+    });
+  }
+
+  // A trained model waiting for its verdict (race R1).
+  const waiting = modelToJudge(state);
+  if (waiting && !waiting.eval?.job) {
+    items.push({
+      id: 'model',
+      tone: 'info',
+      weight: 40,
+      title: `${waiting.name} is ready`,
+      detail: waiting.eval?.known
+        ? 'It has been tested. Ship it, fix it or shelve it.'
+        : 'Test it for hidden risk, ship it as it is, or shelve it.',
+      route: { kind: 'hq', dept: 'products' },
     });
   }
 

@@ -177,3 +177,8 @@
   background: var(--oxblood);
   border: 1.5px solid var(--ivory-dim);
 }
+
+/* The short loss curve under a training question (race R1). */
+.inc-case .lc {
+  margin-top: var(--space-3);
+}

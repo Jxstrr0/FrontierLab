@@ -5,6 +5,7 @@ import { Card, SectionTitle } from '../components';
 import { useGame } from '../store';
 import { CompanyTrend } from './products/CompanyTrend';
 import { Developments } from './products/Developments';
+import { EvalCard } from './products/EvalCard';
 import { HouseModelCard } from './products/HouseModelCard';
 import { LeaderboardCard } from './products/LeaderboardCard';
 import { ProductLineup } from './products/ProductLineup';
@@ -27,6 +28,7 @@ export function ProductsFloor() {
       <HouseModelCard />
 
       <SectionTitle>Training run</SectionTitle>
+      <EvalCard />
       <TrainingCard />
 
       <SectionTitle>Research team</SectionTitle>
