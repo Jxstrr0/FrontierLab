@@ -263,8 +263,9 @@ The engraving is still art, so the map gets a little life on top of it and a few
 - soft stamp for approvals and counterfeit reveals
 - server-room latch for opening panels
 - big moments (SCREENS §21c): a stamp, then three rising notes (good), a struck bell (grand), two low pulses (trouble) or a fall into a thud (the end)
+- the newsreader (§28c of SCREENS): recorded clips, the one exception to sounds made in code
 
-Keep everything under 30 KB each, and toggleable. On for a new lab since 0.1.71.0 (unless this phone has it off); saved games keep their setting.
+Keep everything made in code under 30 KB each, and toggleable. On for a new lab since 0.1.71.0 (unless this phone has it off); saved games keep their setting.
 
 ## 9. Do and don't
 

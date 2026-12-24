@@ -62,7 +62,8 @@ export function CreditsScreen(p: { inGame?: boolean }) {
           </ul>
           <p class="muted small">
             Made with Vite and TypeScript. Sounds are synthesized in your browser; the map, art and
-            portraits are drawn by the game's own code.
+            portraits are drawn by the game's own code. The newsreader is an AI voice made with
+            ElevenLabs (“Chris D”).
           </p>
 
           <SectionTitle>Thanks</SectionTitle>

@@ -1,4 +1,4 @@
-// What the newsreader reads out (CONTENT §15e): one line per ending, race
+// What the newsreader reads out (SCREENS §28c): one line per ending, race
 // milestone and final run. The clips are public/voice/<file>.mp3; the words are
 // shown while an ending is read. A changed line needs a new clip under a new file
 // name, because phones keep the old one.

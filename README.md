@@ -39,4 +39,4 @@ npm run build      # production build into dist/
 
 ## Credits
 
-Game systems are modeled on the tycoon genre, especially *Coffee Inc 2*. All names, writing, art and code in this repository are original.
+Game systems are modeled on the tycoon genre, especially *Coffee Inc 2*. All names, writing, art and code in this repository are original. The newsreader's voice (`public/voice/`) was made with ElevenLabs, voice "Chris D".
