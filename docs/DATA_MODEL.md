@@ -387,6 +387,8 @@ One function per action in `src/sim/commands/`. Each returns `{ ok: true } | { o
 
 **Frontier Lab schema 27 (frontier projects, SIMULATION §16.14):** `GameState.projects = { active?: ActiveProject; done: string[] }` with `ActiveProject { id, startWeek, cost, weeks, weeksDone, spent, stalled? }` (`cost` and `weeks` grow on an overrun). Migration 26 → 27 adds `{ done: [] }`. New RNG stream: `projects`.
 
+**Race R4 and R5 (still schema 43; every field optional):** `race.warned`, `race.behindWeeks`, `race.offeredWeek`, `race.refused`, `race.redWeeks`, `race.shown`; `race.over.by` can be `'nobody'`; `flags.gameOver` can be `'absorbed'`. New RNG stream `danger`. On the device, outside the save: `frontierlab.endings`, a list of ending ids.
+
 **Frontier Lab schema 43 (race R3, the Threshold):** `GameState.race` gains `from`, `milestones`, `worldRisk`, `final` (mode, risk, asked, partner) and `over` (by, week, mode, partner, risk, world, safe); `RivalRace.final?` (startWeek, weeks, done). The final run itself is `projects.active` with id `threshold`. Migration 42 → 43 sets `race.from` to the best rival's quality on the day the save loads, so an old career gets the same years to the finish as a new one.
 
 **Frontier Lab schema 42 (race R2, rivals with a face):** `RivalBank.race?: RivalRace` (style, risk, regard, said, truceUntil, copied) and `GameState.race: RaceState` (pauseUntil, cheating, lastAsk, leader), types in `src/sim/raceTypes.ts`. New RNG stream `race`. Migration 41 → 42 draws every rival a style; nothing else about them changes.

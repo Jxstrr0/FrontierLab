@@ -800,6 +800,29 @@ The finish line: the first model that can do research on its own. It is the last
 - **Standings** (`raceStanding.ts`): a lab's place on the road is its model's quality from 5 to 12.7 over the first 80%, then its final run. "Around 2038" is its average pace so far, plus 80 weeks for a final run it hasn't begun.
 - **Bids for your researchers** are capped at one a quarter (`RESEARCHERS.maxBids`).
 
+### 16.20 Danger (race R4)
+`src/sim/danger.ts`; numbers in `FALLING_BEHIND`, `BUYOUT` and `SAFETY_BITE`.
+- **Falling behind.** `gap = best rival − your model`. Nothing in the race's first 52 weeks (for an older save, the 52 after it loads). Then `lag = clamp((gap − 0.8) / 3.2, 0, 1)`:
+  - new customers × (1 − 0.85 × lag), churn × (1 + 2 × lag), usage growth × (1 − lag), every team's morale target − 18 × lag.
+  - The **warning** comes first, at a gap of 0.5 (FALLING_BEHIND), and again if you close to 0.2 and slip back.
+- **The buyout offer** (BUYOUT_OFFER, nobody settles it for you): after 40 weeks with lag at 0.5 or more, the lab with the best model offers 90% of what the company is worth. Every refusal takes 15 points off the next one (never under 40%), a year later. Selling pays your share into your own pocket and ends the career (`flags.gameOver = 'absorbed'`). No answer means no.
+- **A bad safety tier bites:** churn × 1.3 at Restricted and × 1.9 at Critical, and each quarter, with chance 0.35 or 0.8 each: one of your five biggest contracts walks, a researcher quits, and a listed lab's sentiment drops 8%.
+- **A risky final run slips:** each quarter with chance 0.35 × its hidden risk it loses 12 weeks and adds 0.08 to world risk.
+- The board never starts another frontier project while your run at the Threshold is ready to go.
+
+### 16.21 Endings (race R5)
+`src/sim/endings.ts` reads which one a career has come to; words in `src/data/endings.ts`, engravings in `src/data/endingArt.ts`.
+| Ending | When |
+|---|---|
+| The Careful Dawn | you cross first, safely (§16.19) |
+| The Shared Threshold | you cross with another lab |
+| First at Any Cost | you cross first, not safely |
+| Second Place | a rival crosses first |
+| The Long Pause | world risk stays at 0.9 or more for 8 weeks: governments end every final run and nobody wins (`race.over.by = 'nobody'`) |
+| Absorbed | you sell the lab |
+- Bankruptcy is not an ending and keeps its own page. Every ending but Absorbed can be played on from. The front page opens once by itself (`race.shown`); the race screen can open it again.
+- The Passport's `career_complete` flag is set by any ending, and stays set on this device once one has been found.
+
 ## 17. People AI
 
 ### 17.1 Sales office manager (when delegated)
