@@ -110,7 +110,7 @@ function BehindCard(p: { s: GameState }) {
 /** The road's signposts, over the lanes. */
 function RoadHead(p: { s: GameState }) {
   return (
-    <div class="rc-row rc-head" aria-hidden="true">
+    <div class="rc-row" aria-hidden="true">
       <span />
       <div class="rc-signs">
         {RACE_MILESTONES.map((m, i) => (
