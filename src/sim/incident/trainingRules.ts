@@ -9,7 +9,10 @@ import {
 } from '../../data/trainingEvents';
 import type { GameState, Incident } from '../state';
 import { applyEffect, lineUp } from '../trainingRun';
-import type { IncidentRule } from './helpers';
+import { bestRivalModel } from '../rivalModels';
+import { stream } from '../rng';
+import { yourResearchers } from '../talent';
+import type { IncidentData, IncidentRule } from './helpers';
 
 export type TrainingLean = TrainingOption['lean'];
 
@@ -21,12 +24,25 @@ const STYLE_LEAN: Record<GameState['executives']['trainingStyle'], TrainingLean>
 };
 
 /** Fills {researcher}, {model} and {rival} in what happened. */
-const fill = (text: string, inc: Incident) =>
-  text.replace(/\{(\w+)\}/g, (whole, key: string) => String(inc.data[key] ?? whole));
+const fill = (text: string, data: IncidentData) =>
+  text.replace(/\{(\w+)\}/g, (whole, key: string) => String(data[key] ?? whole));
 
 function ruleFor(event: TrainingEventSpec): IncidentRule {
   const option = (id: string) => event.options.find((o) => o.id === id)!;
   return {
+    prepare(state, _scope, data) {
+      const run = state.training.run;
+      data.runId = run?.id ?? '';
+      data.model = run?.name ?? 'the new model';
+      const team = yourResearchers(state);
+      if (team.length > 0) data.researcher = stream(state, 'trainingEvents').pick(team).name;
+      const best = bestRivalModel(state);
+      const rival = Object.values(state.rivals).find(
+        (r) => r.status === 'active' && r.model?.quality === best,
+      );
+      if (rival) data.rival = rival.name;
+      data.title = fill(event.title, data);
+    },
     costs: (state) =>
       Object.fromEntries(
         event.options.map((o) => [o.id, (o.cost ?? 0) * (state.training.run?.weeklyBudget ?? 0)]),
@@ -41,11 +57,11 @@ function ruleFor(event: TrainingEventSpec): IncidentRule {
       if (o.then) lineUp(run, o.then);
       const beat = run.beats?.find((b) => b.event === event.id);
       if (beat) beat.option = o.id;
-      if (!o.gamble) return o.after && fill(o.after, inc);
+      if (!o.gamble) return o.after && fill(o.after, inc.data);
       const won = rng.chance(o.gamble.p);
       applyEffect(run, won ? o.gamble.win : o.gamble.lose);
       if (beat) beat.won = won;
-      return fill(won ? o.gamble.won : o.gamble.lost, inc);
+      return fill(won ? o.gamble.won : o.gamble.lost, inc.data);
     },
   };
 }

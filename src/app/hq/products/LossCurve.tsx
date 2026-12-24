@@ -7,7 +7,9 @@ import { TRAINING_CURVE } from '../../../config/balance';
 import './lossCurve.css';
 
 const W = 320;
-const H = 150;
+/** Full height on the training card, short in the question sheet. */
+const TALL = 150;
+const SHORT = 84;
 const PAD = { left: 8, right: 10, top: 10, bottom: 20 };
 const TOP = 1.1;
 /** Gap to the plan, in loss, before the run counts as ahead or behind. */
@@ -16,14 +18,12 @@ const CLEAR = 0.03;
 const RECENT = 3;
 
 const x = (share: number) => PAD.left + share * (W - PAD.left - PAD.right);
-const y = (loss: number) =>
+const yIn = (H: number) => (loss: number) =>
   PAD.top + (1 - Math.max(0, Math.min(TOP, loss)) / TOP) * (H - PAD.top - PAD.bottom);
 const path = (pts: [number, number][]) =>
   pts.map(([a, b], i) => `${i ? 'L' : 'M'}${a.toFixed(1)} ${b.toFixed(1)}`).join('');
 
-const PLAN = path(
-  Array.from({ length: 41 }, (_, i) => [x(i / 40), y(expectedLoss(i / 40))] as [number, number]),
-);
+const PLAN = Array.from({ length: 41 }, (_, i) => i / 40);
 
 /** How the run is doing against its plan, from its last few points. */
 export function curveReading(run: TrainingRun): string {
@@ -40,8 +40,10 @@ export function curveReading(run: TrainingRun): string {
   return 'Close to the plan.';
 }
 
-export function LossCurve(p: { run: TrainingRun }) {
+export function LossCurve(p: { run: TrainingRun; short?: boolean }) {
   const { run } = p;
+  const H = p.short ? SHORT : TALL;
+  const y = yIn(H);
   const curve = run.curve;
   if (!curve) return null;
   const share = Math.min(1, run.progress / run.weeks);
@@ -61,7 +63,7 @@ export function LossCurve(p: { run: TrainingRun }) {
         {[0.25, 0.5, 0.75, 1].map((v) => (
           <line class="lc-rule" x1={PAD.left} x2={W - PAD.right} y1={y(v)} y2={y(v)} />
         ))}
-        <path class="lc-plan" d={PLAN} />
+        <path class="lc-plan" d={path(PLAN.map((v) => [x(v), y(expectedLoss(v))]))} />
         {line.length > 1 && (
           <path
             class="lc-wash"

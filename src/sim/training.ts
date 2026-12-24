@@ -21,7 +21,7 @@ import { spend } from './ledger';
 import { bestRivalModel } from './rivalModels';
 import { stream } from './rng';
 import { isPaused, safetyStrength } from './safety';
-import { cpoTrainingBonus, researchBonus, yourResearchers } from './talent';
+import { cpoTrainingBonus, researchBonus } from './talent';
 import { betOdds, dueEvent, runLift, starsAt, traceLoss } from './trainingRun';
 import { clamp } from './math';
 import type { GameState, TrainingRun, UnderwritingModel } from './state';
@@ -110,20 +110,10 @@ function settleOpen(state: GameState): void {
 }
 
 function raiseEvent(state: GameState, run: TrainingRun, event: TrainingEventSpec): void {
-  const rng = stream(state, 'trainingEvents');
-  const team = yourResearchers(state);
-  const data: Record<string, string> = { runId: run.id, model: run.name };
-  if (team.length > 0) data.researcher = rng.pick(team).name;
-  const best = bestRivalModel(state);
-  const rival = Object.values(state.rivals).find(
-    (r) => r.status === 'active' && r.model?.quality === best,
-  );
-  if (rival) data.rival = rival.name;
-  data.title = event.title.replace(/\{(\w+)\}/g, (whole, key: string) => data[key] ?? whole);
   run.beats?.push({ event: event.id, at: (run.curve?.length ?? 1) - 1 });
   if (event.spike) run.bump = (run.bump ?? 0) + event.spike;
   const type = trainingCase(event.id);
-  raiseIncident(state, type, 'company', 'company', data, TRAINING_SLOTS.deadlineWeeks);
+  raiseIncident(state, type, 'company', 'company', {}, TRAINING_SLOTS.deadlineWeeks);
 }
 
 /** The run is done: a new trained model built on the house model, with the run's lift added. */

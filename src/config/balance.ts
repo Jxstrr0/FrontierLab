@@ -876,7 +876,7 @@ export const TRAINING_CURVE = {
   floor: 0.22,
   rate: 3.2,
   leakFrom: 0.2,
-  leak: 0.13,
+  leak: 0.16,
   noise: 0.018,
   bumpFade: 0.55,
   min: 0.03,

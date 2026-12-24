@@ -74,7 +74,7 @@ export function IncidentModal() {
           </div>
         </div>
         <p class="inc-text">{String(inc.data.text ?? '')}</p>
-        {run && <LossCurve run={run} />}
+        {run && <LossCurve run={run} short />}
       </section>
       <div class="inc-options">
         {inc.options.map((o) => {
