@@ -941,6 +941,10 @@ The small cases a young lab gets. Each is a company case that fires **once a gam
 | HACKATHON | A hackathon wants a sponsor | — | Sponsor it ($15k → API take-up ×1.25 for 12 wk, awareness +0.05 in the city you're in) · Pass |
 | CAMPUS_CREDITS | A professor asks for course credits | — | Give the credits ($10k → Plus take-up ×1.15 for 12 wk) · Decline |
 
+## 22a. Rivals' questions (race R2)
+
+RACE_PAUSE (a careful lab asks every lab to stop for 10 weeks: Sign, and mean it / Sign, and keep training / Say no) and RACE_TRUCE (an open lab offers a year's truce: Shake on it / We work alone). `src/data/incidentsRace.ts`, rules in SIMULATION §16.17. What leaders say is in `src/data/raceStyles.ts`: two lines for each of eight occasions in each style.
+
 ## 22b. Training events (race R1)
 
 Questions a training run can ask (`src/data/trainingEvents.ts`, rules in SIMULATION §16.12). A price is in weeks of the run's budget. The effect lines are built from the numbers in the data file.

@@ -4,7 +4,8 @@ export function ProjectProgress(p: {
   label: string;
   share: number;
   left: number;
-  paused: boolean;
+  /** Why it stands still, or false while it moves. */
+  paused: boolean | string;
 }) {
   const pctDone = Math.round(p.share * 100);
   return (
@@ -23,7 +24,9 @@ export function ProjectProgress(p: {
         <span>{pctDone}% done</span>
         <span class={p.paused ? 'tone-bad' : ''}>
           {p.paused
-            ? 'Paused: no Products floor'
+            ? typeof p.paused === 'string'
+              ? p.paused
+              : 'Paused: no Products floor'
             : `${p.left} ${p.left === 1 ? 'week' : 'weeks'} left`}
         </span>
       </div>

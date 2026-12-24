@@ -19,6 +19,8 @@ const MILESTONE_BONUS = 1;
 const EVENTS: Record<string, (line: string) => MomentText> = {
   MODEL_LAUNCHED: (line) => ({ tone: 'grand', ...T.model, line }),
   MODEL_TRAINED: (line) => ({ tone: 'good', ...T.trained, line }),
+  RACE_LEAD_TAKEN: (line) => ({ tone: 'grand', ...T.lead, line }),
+  RACE_LEAD_LOST: (line) => ({ tone: 'bad', ...T.passed, line }),
   TENDER_WON: (line) => ({ tone: 'good', ...T.tender, line }),
   ACQUISITION_CLOSED: (line) => ({ tone: 'good', ...T.deal, line }),
   DATA_CENTER_OPENED: (line) => ({ tone: 'good', ...T.dataCenter, line }),

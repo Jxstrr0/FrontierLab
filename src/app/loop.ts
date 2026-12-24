@@ -373,6 +373,9 @@ function expiringRfps(s: GameState): number {
   ).length;
 }
 
+/** A rival leader's line, with who said it. */
+const says = (p: Record<string, unknown>) => `${String(p.leader)}: “${String(p.quote)}”`;
+
 const EVENT_TEXT: Record<string, (p: Record<string, unknown>) => string> = {
   ...MNA_EVENT_TEXT,
   ...VENTURE_EVENT_TEXT,
@@ -393,6 +396,12 @@ const EVENT_TEXT: Record<string, (p: Record<string, unknown>) => string> = {
     p.policyId === CAPITAL_BUFFER_POLICY
       ? `Lawmakers passed an AI safety buffer: every safety tier line rises by ${Math.round(CAPITAL_BUFFER_PP * SAFETY.bufferPerPp * 100)} points for a year.`
       : '',
+  RACE_LEAD_TAKEN: (p) => `You have the best model there is. ${says(p)}`,
+  RACE_LEAD_LOST: (p) => `${String(p.rival)} has passed you with ${String(p.model)}. ${says(p)}`,
+  RIVAL_LEAK: (p) => `${String(p.rival)} leaked its numbers on top of your launch.`,
+  RIVAL_GRUDGE: (p) => says(p),
+  RACE_CAUGHT: (p) => `Word is out that you trained through the pause. ${says(p)}`,
+  RIVAL_COPIED: (p) => `${String(p.rival)} has built on your open weights.`,
   MODEL_TRAINED: (p) =>
     `${String(p.name)} is trained: ${Number(p.stars)} of 5 stars. Test it or ship it on the Products floor.`,
   MODEL_TESTED: (p) =>
@@ -467,6 +476,8 @@ const BAD_EVENTS = new Set([
   'PROJECT_OVERRUN',
   'PROJECT_STALLED',
   'TENDER_LOST',
+  'RACE_LEAD_LOST',
+  'RACE_CAUGHT',
   'TENDER_CANCELLED',
   ...MNA_BAD_EVENTS,
   ...VENTURE_BAD_EVENTS,

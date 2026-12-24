@@ -3,13 +3,23 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, on the way to 1.0.0.0. R0 and R1 are done; R2 (rivals) is next. (v0.2.0.0, save schema 41.) Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
+**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, on the way to 1.0.0.0. R0 to R2 are done; R3 (the race itself) is next. (v0.3.0.0, save schema 42.) Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. The Kelbo.Website hub card still needs its own session in that repo.
 **Live URL:** https://frontierlab.longlight.games/
-**Determinism snapshot:** `11ce2a265ec3a1` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
+**Determinism snapshot:** `0b60b1996b3613` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-24 — Race update R2: rivals with a face (v0.3.0.0, schema 42)
+Rival labs were names on a list that crept up 0.15 a year. Now they are people in a race.
+- **Four styles:** Reckless, Careful, Open and Copycat, from the strategy each lab already had. The leader's face, name and style are on the leaderboard and the rival's head office.
+- **They do things:** a reckless lab that falls behind rushes, and sometimes its model blows up. Labs build on your open weights. A loud one may leak its numbers on top of your launch. When the lead changes hands, the other leader has something to say in the paper.
+- **They remember:** hire a researcher away and that lab comes after yours.
+- **They ask:** a careful leader may call for a 10-week pause (sign it, cheat, or refuse), and an open one may offer a year's truce. Once a year at most, never in the first two years.
+- **The pace:** the best rival now gains about half a point a year instead of a quarter. On 4 seeds of steady play the best rival is level with you from year 3 to year 10 and ahead after that; before, nobody ever caught you.
+- **Still true:** a model far behind costs almost nothing. Idle's ARR barely noticed. That is R4's job.
+- **Old saves:** each rival gets a style on loading. Their models stay as they were.
 
 ### 2026-12-24 — Race update R1: training runs with a story (v0.2.0.0, schema 41)
 Training was a budget, a wait and one dice roll. Now a run is a bet, things happen on the way, and what comes out can hide something.

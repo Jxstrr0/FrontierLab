@@ -2,7 +2,13 @@
 // shapes the odds, how choices move them, which event comes next, and the loss
 // curve. A run's place in its odds (`luck`) is fixed the week it starts; the
 // curve leaks it as the run goes on, and the choices move the odds around it.
-import { TRAINING, TRAINING_CURVE, TRAINING_RISK, TRAINING_SLOTS } from '../config/balance';
+import {
+  RACE_ASKS,
+  TRAINING,
+  TRAINING_CURVE,
+  TRAINING_RISK,
+  TRAINING_SLOTS,
+} from '../config/balance';
 import { TRAINING_BETS, type TrainingBet } from '../data/trainingBets';
 import {
   TRAINING_EVENTS,
@@ -44,6 +50,9 @@ export function openRun(
   bet: TrainingBet,
 ): Pick<TrainingRun, 'bet' | 'luck' | 'curve' | 'risk' | 'slots' | 'beats'> {
   const rng = stream(state, 'trainingEvents');
+  const truce = Object.values(state.rivals).some(
+    (r) => (r.race?.truceUntil ?? -1) > state.clock.week,
+  );
   const n = TRAINING_SLOTS.perTerm[weeks] ?? 2;
   const slots = Array.from({ length: n }, (_, i) => {
     const share = (i + 0.5 + rng.range(-TRAINING_SLOTS.jitter, TRAINING_SLOTS.jitter)) / n;
@@ -53,7 +62,11 @@ export function openRun(
     bet,
     luck: rng.next(),
     curve: [1],
-    risk: TRAINING_RISK.base + TRAINING_BETS[bet].risk + (TRAINING_RISK.perTerm[weeks] ?? 0),
+    risk:
+      TRAINING_RISK.base +
+      TRAINING_BETS[bet].risk +
+      (TRAINING_RISK.perTerm[weeks] ?? 0) -
+      (truce ? RACE_ASKS.truceRisk : 0),
     slots,
     beats: [],
   };

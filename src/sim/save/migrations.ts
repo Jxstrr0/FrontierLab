@@ -4,6 +4,7 @@
 // Frontier Lab's chain starts at schema 1 (stage C0, DESIGN decision A6).
 // Vault Street's 37 steps were dropped: its saves live in a separate store
 // and its export codes are turned away, so none can reach this chain.
+import { seedRace } from '../raceRecord';
 import { rescaleFortunes } from '../richList';
 import { CPO_TRAINING, CTO_COMPUTE, EXEC_DELEGATION } from '../../config/balance';
 import { foldRivalCity } from '../rivalOffices';
@@ -293,6 +294,14 @@ export const migrations: Record<number, (s: RawSave) => RawSave> = {
   // trained models an evaluation. All of it is optional: a run under way in an older
   // save finishes on its own odds, and models trained before stay as they were.
   40: (s) => s,
+  // Schema 42 (race update R2): every rival gets a race style, and there is a
+  // place to keep agreements between labs.
+  41: (s) => {
+    const state = s as unknown as GameState;
+    if (state.rivals && state.rng) seedRace(state);
+    else state.race ??= {};
+    return s;
+  },
 };
 
 /** Upgrades a raw save to the current schema, or throws if it can't. */

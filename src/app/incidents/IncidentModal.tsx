@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { avatarFromSeed } from '../../art/portraits';
 import { INCIDENT_SPECS } from '../../data/incidents';
+import { RACE_SPECS } from '../../data/incidentsRace';
 import { trainingEventOf } from '../../data/incidentsTraining';
 import * as cmd from '../../sim/commands';
 import { optionBlocker, troublesDelegated } from '../../sim/incidents';
@@ -11,6 +12,7 @@ import type { GameState, Incident } from '../../sim/state';
 import { LabMedallion, Modal, Portrait } from '../components';
 import { gameDate, localizeMoney, money } from '../format/format';
 import { LossCurve } from '../hq/products/LossCurve';
+import { leaderAvatar } from '../rivals/RaceLeader';
 import { act, modal, openPanel, toast, useGame } from '../store';
 import './incidents.css';
 
@@ -42,7 +44,7 @@ export function IncidentModal() {
 
   return (
     <Modal
-      title={run ? 'Training run' : 'Incident'}
+      title={run ? 'Training run' : raceCaller(s, inc) ? 'A rival calls' : 'Incident'}
       class="incident-modal"
       onClose={close}
       icon={<LabMedallion meta={s.meta} size={30} />}
@@ -151,7 +153,13 @@ function scopeLabel(s: GameState, inc: Incident): string {
   return s.meta.bankName;
 }
 
+/** The rival leader putting a race question to you (race R2), if this is one. */
+const raceCaller = (s: GameState, inc: Incident) =>
+  inc.type in RACE_SPECS ? s.rivals[String(inc.data.rivalId)] : undefined;
+
 function tellerName(s: GameState, inc: Incident): string {
+  const caller = raceCaller(s, inc);
+  if (caller) return `${caller.ceo}, ${caller.name}`;
   if (trainingEventOf(inc.type))
     return s.executives.seats.cpo?.name ?? String(inc.data.researcher ?? 'Head of training');
   if (inc.scopeKind !== 'branch') return 'Your chief of staff';
@@ -163,6 +171,8 @@ function tellerName(s: GameState, inc: Incident): string {
 
 /** The speaker's portrait: the branch manager's own, otherwise one drawn from the role. */
 function tellerAvatar(s: GameState, inc: Incident) {
+  const caller = raceCaller(s, inc);
+  if (caller) return leaderAvatar(caller);
   const b = inc.scopeKind === 'branch' ? s.branches[inc.scope] : undefined;
   const mgr = b?.managerId ? s.people.managers[b.managerId] : undefined;
   return mgr?.portrait ?? avatarFromSeed(`${tellerName(s, inc)}:${inc.scope}`);

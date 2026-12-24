@@ -961,20 +961,90 @@ export const BOARD_CAPITAL = {
   sentiment: { bank: -0.04, buyback: 0.02, dividend: 0.04, project: 0.03 },
 } as const;
 /**
- * Rival model releases (§16.12): each quarter an active rival ships a new
- * generation with chance releaseQuarterly, gaining normal(gainMean, gainSigma)
- * quality (at least minGain, capped at MODEL_RADAR_MAX). Rivals start at
- * startQuality + U(startSpread); a rival founded later starts lateGap under the
- * best rival model. The frontier is the best rival model.
+ * Rival models (§16.12): rivals start at startQuality + U(startSpread); one
+ * founded later starts lateGap under the best rival model. No rival passes
+ * ceiling. How often and how far they ship is their race style's.
  */
 export const RIVAL_MODEL = {
-  releaseQuarterly: 0.2,
-  gainMean: 0.18,
-  gainSigma: 0.12,
-  minGain: 0.05,
   startQuality: 5.8,
   startSpread: [-0.5, 0.1] as readonly [number, number],
   lateGap: 0.3,
+  minGain: 0.05,
+  ceiling: 14,
+} as const;
+/**
+ * The four race styles (race R2, §16.17). Each quarter a rival ships with
+ * chance `ships`, gaining normal(gain, sigma) quality; a copycat instead closes
+ * `chases` of its gap to the best model anywhere when that is more. A release
+ * sets its hidden risk to `risk` ± riskSigma, and each quarter it blows up with
+ * chance risk × RACE.blowUp. `copies` is the quarterly chance it builds on a
+ * better open-weights model of yours.
+ */
+export const RACE_STYLE_NUMBERS: Readonly<
+  Record<
+    'reckless' | 'careful' | 'open' | 'copycat',
+    { ships: number; gain: number; sigma: number; chases: number; risk: number; copies: number }
+  >
+> = {
+  reckless: { ships: 0.42, gain: 0.2, sigma: 0.14, chases: 0, risk: 0.6, copies: 0.4 },
+  careful: { ships: 0.2, gain: 0.42, sigma: 0.12, chases: 0, risk: 0.1, copies: 0.15 },
+  open: { ships: 0.3, gain: 0.26, sigma: 0.12, chases: 0, risk: 0.25, copies: 0.5 },
+  copycat: { ships: 0.3, gain: 0.12, sigma: 0.08, chases: 0.5, risk: 0.35, copies: 0.8 },
+};
+/**
+ * Race moves (race R2, §16.17). A reckless lab rushGap behind the best model
+ * ships rushShips likelier, × rushGain and with rushRisk more hidden risk. A
+ * blow-up takes blowUpQuality off its model and a star off its reviews. A leak
+ * keeps leakKeeps of your launch hype. regard moves by the listed amounts and
+ * fades by regardKeeps a quarter; a grudge makes a lab grudgePull likelier to be
+ * the one that bids for your people, and bids grudgeBids more often.
+ */
+export const RACE = {
+  blowUp: 0.25,
+  blowUpQuality: 0.3,
+  riskSigma: 0.08,
+  riskAfterBlowUp: 0.1,
+  rushGap: 0.5,
+  rushShips: 0.25,
+  rushGain: 1.5,
+  rushRisk: 0.25,
+  copyGap: 0.1,
+  copyShort: 0.25,
+  leakChance: 0.2,
+  leakWithinWeeks: 13,
+  leakKeeps: 0.6,
+  regardKeeps: 0.9,
+  poachRegard: -0.12,
+  openWeightsRegard: 0.15,
+  grudgeFrom: -0.2,
+  grudgePull: 4,
+  grudgeBids: 0.8,
+} as const;
+/**
+ * What rival leaders ask of you (race R2): from fromWeek, at most one every
+ * everyWeeks, with chance quarterly each quarter. A pause stops training
+ * pauseWeeks; signing and cheating comes out with chance caught when it ends. A
+ * truce lasts truceWeeks, gives the other lab truceGain quality and starts your
+ * runs with truceRisk less hidden risk.
+ */
+export const RACE_ASKS = {
+  fromWeek: 104,
+  everyWeeks: 52,
+  quarterly: 0.35,
+  pauseWeeks: 10,
+  pauseSafety: 0.15,
+  pauseSafetyWeeks: 26,
+  caught: 0.45,
+  caughtOverall: 0.3,
+  caughtWeeks: 12,
+  signRegard: 0.3,
+  refuseRegard: -0.1,
+  caughtRegard: -0.6,
+  truceWeeks: 52,
+  truceGain: 0.1,
+  truceRisk: 0.05,
+  truceRegard: 0.4,
+  declineRegard: -0.05,
 } as const;
 /**
  * The CPO and training (§16.13; the Chief Scientist's until schema 22): a

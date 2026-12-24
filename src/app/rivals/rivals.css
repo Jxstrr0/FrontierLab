@@ -62,3 +62,7 @@
 .rv-q {
   grid-template-columns: 1fr 6em 6em;
 }
+.rv-said {
+  margin-top: var(--space-2);
+  font-style: italic;
+}

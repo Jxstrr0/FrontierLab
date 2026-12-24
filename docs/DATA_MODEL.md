@@ -386,6 +386,8 @@ One function per action in `src/sim/commands/`. Each returns `{ ok: true } | { o
 
 **Frontier Lab schema 27 (frontier projects, SIMULATION §16.14):** `GameState.projects = { active?: ActiveProject; done: string[] }` with `ActiveProject { id, startWeek, cost, weeks, weeksDone, spent, stalled? }` (`cost` and `weeks` grow on an overrun). Migration 26 → 27 adds `{ done: [] }`. New RNG stream: `projects`.
 
+**Frontier Lab schema 42 (race R2, rivals with a face):** `RivalBank.race?: RivalRace` (style, risk, regard, said, truceUntil, copied) and `GameState.race: RaceState` (pauseUntil, cheating, lastAsk, leader), types in `src/sim/raceTypes.ts`. New RNG stream `race`. Migration 41 → 42 draws every rival a style; nothing else about them changes.
+
 **Frontier Lab schema 41 (race R1, training choices):** types in `src/sim/trainingTypes.ts`. `TrainingRun` gains optional `bet`, `score`, `luck`, `curve`, `bump`, `axis`, `liftBonus`, `risk`, `slots`, `beats`, `next`, and `weeks` can now move; `UnderwritingModel.eval?: ModelEval` (stars, spent, risk, known, fixed, job, shelved, bet, beats); `training.seen?` (recent event ids). Training questions sit in `incidents.active` as `TRAIN_…` types. New RNG stream `trainingEvents`. Migration 40 → 41 changes nothing: a run under way finishes on its own odds, and older models have no evaluation.
 
 **Frontier Lab schema 26 (CPO training style):** `executives.trainingStyle` (`'quantity' | 'balanced' | 'quality'`), the CPO's training style dial. Migration 25 → 26 sets Balanced, the old fixed 12-week runs.

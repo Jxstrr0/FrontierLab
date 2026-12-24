@@ -57,10 +57,12 @@ export type * from './marketsTypes';
 export type * from './investmentsTypes';
 export type * from './personalTypes';
 export type * from './trainingTypes';
+export type * from './raceTypes';
 import type { AuctionHouseState, ClubState } from './personalTypes';
 import type { ModelEval, TrainingState } from './trainingTypes';
+import type { RaceState, RivalRace } from './raceTypes';
 
-export const SCHEMA_VERSION = 41;
+export const SCHEMA_VERSION = 42;
 
 export interface GameState {
   schemaVersion: number;
@@ -87,6 +89,8 @@ export interface GameState {
   underwriting: UnderwritingState;
   /** Training runs and the frontier (stage C6b). */
   training: TrainingState;
+  /** Agreements and the lead in the race between labs (race R2). */
+  race: RaceState;
   /** Named researchers and who employs them: the talent war (stage C6c, schema 16). */
   talent: TalentState;
   /** Frontier projects: the one under way and those finished (post-C8, schema 27). */
@@ -943,6 +947,8 @@ export interface RivalBank {
   dps?: Money;
   /** Its current AI model (C6b); set when it is founded, or at its first quarter. */
   model?: RivalModel;
+  /** Its style and how it feels about you (race R2); made when first asked for (raceRecord.ts). */
+  race?: RivalRace;
 }
 
 /** A rival lab's sales office: one per city (C2b), sized like yours. */
