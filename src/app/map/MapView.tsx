@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { CITIES } from '../../data/cities';
 import type { LandmarkId } from '../../config/map';
 import { BRANCH_ZOOM, CLUSTER_EXPAND_ZOOM } from '../../config/mapView';
+import type { GameState } from '../../sim/state';
 import { cityLots } from '../city/lotInfo';
 import { openPanel, useGame } from '../store';
 import { initialCamera, mapPlaces, rememberCamera, sceneFor } from './mapScene';
@@ -13,7 +14,7 @@ import { MapController } from './mapController';
 import { landmarkCentre } from './landmarkPins';
 import { cityMood, moodKey } from './cityMood';
 import { occupantsKey, occupantsOf } from './mapOccupants';
-import { buildPins, pinsKey } from './pins';
+import { buildPins, pinsKey, type PinKind, type PinSpec } from './pins';
 import './map.css';
 
 let active: MapController | null = null;
@@ -29,6 +30,20 @@ export function focusLandmark(id: LandmarkId): boolean {
   const at = map && landmarkCentre(map, id);
   if (!active || !at) return false;
   active.flyTo(at, Math.max(BRANCH_ZOOM, active.camera.zoom));
+  return true;
+}
+
+/** Glides the map to the nearest pin of a kind (a guide's bank, an office for lease); false if none shows. */
+export function focusPin(s: GameState, kind: PinKind): boolean {
+  const map = active?.cityMap;
+  if (!active || !map) return false;
+  const cam = active.camera;
+  const far = (p: PinSpec) => Math.hypot(p.x - cam.cx, p.y - cam.cy);
+  const [pin] = buildPins(s, map, cityLots(s))
+    .filter((p) => p.kind === kind)
+    .sort((a, b) => far(a) - far(b));
+  if (!pin) return false;
+  active.flyTo(pin, Math.max(BRANCH_ZOOM, cam.zoom));
   return true;
 }
 
