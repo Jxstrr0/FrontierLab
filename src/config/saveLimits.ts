@@ -12,3 +12,5 @@ export const SAVE_JSON_MAX_CHARS = 32_000_000;
 export const BACKUP_FILE_MAX_BYTES = SAVE_CODE_MAX_CHARS + 1024;
 /** The crash screen's small line of detail for a bug report is cut to this (characters). */
 export const CRASH_DETAIL_MAX_CHARS = 200;
+/** How long after a decision the game is saved: a run of taps on a stepper makes one save. */
+export const KEEP_SAVED_MS = 1000;
