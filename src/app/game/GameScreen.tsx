@@ -51,6 +51,7 @@ import { BusinessPanel } from '../business/BusinessPanel';
 import { UniversityPanel } from '../partners/UniversityPanel';
 import { RivalBranchPanel } from '../rivals/RivalBranchPanel';
 import { RivalHqPanel } from '../rivals/RivalHqPanel';
+import { keepSaved } from '../saves/keepSaved';
 import { watchSoundCues } from '../sound/cues';
 import { watchTutorial } from '../tutorial/controller';
 import { TutorialOverlay } from '../tutorial/TutorialOverlay';
@@ -64,10 +65,12 @@ export function GameScreen() {
     startLoop();
     const stopTutorial = watchTutorial();
     const stopSounds = watchSoundCues();
+    const stopSaving = keepSaved();
     return () => {
       stopLoop();
       stopTutorial();
       stopSounds();
+      stopSaving();
     };
   }, []);
   return (

@@ -430,7 +430,7 @@ Investment banks on the map, with tabs Market / Equity / Debt / M&A:
 
 ### 5.19 Settings and saves
 - Settings: currency symbol, distance units, weekly results frequency, default speed, auto-pause, sound, reduced motion, text size, founder avatar.
-- Autosave every week plus three manual slots, under Frontier Lab's own storage keys (separate from Vault Street on the same site).
+- Autosave every week, a moment after each decision and when the page is hidden, plus three manual slots, under Frontier Lab's own storage keys (separate from Vault Street on the same site).
 - Export/import save code to move a game between devices. A Vault Street code is turned away with a clear message.
 
 ### 5.20 Onboarding

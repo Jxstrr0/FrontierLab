@@ -94,6 +94,8 @@ export const toasts = signal<Toast[]>([]);
 
 /** Bumped after every mutation of the current game. */
 export const rev = signal(0);
+/** Bumped after every command that went through: something worth saving (saves/keepSaved.ts). */
+export const decided = signal(0);
 let current: GameState | null = null;
 
 export function setGame(state: GameState | null): void {
@@ -203,6 +205,7 @@ export function act<A extends unknown[], R extends CommandResult>(
   if (!current) throw new Error('No game loaded');
   const result = fn(current, ...args);
   if (!result.ok) toast(result.reason, 'bad');
+  else decided.value++;
   bump();
   return result;
 }

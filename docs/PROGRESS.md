@@ -3,13 +3,18 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.1.3.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below). Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
+**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.1.4.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below). Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
 **Live URL:** https://frontierlab.longlight.games/
 **Determinism snapshot:** `1dc06dec22c1e3` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-25 — Leaving mid-week keeps your decisions (v1.1.4.0, no schema change)
+The game only saved at each week's close, so an answered case, a new price or a training run started since then was gone after a reload, or when the phone closed the page in the background.
+- The game now also saves a second after each decision, and at once when the page is hidden: locking the phone, switching apps, closing the tab (`src/app/saves/keepSaved.ts`). A daily lab too.
+- It only moves the autosave forward. Opening an older slot or another lab for a look leaves the autosave alone until you play a week of it, as before, and so does a tab that has fallen behind.
 
 ### 2026-12-25 — A new lab knows what it is racing for (v1.1.3.0, no schema change)
 The tutorial ended with no word about the race, and the race guide came in week 16. A newcomer had nothing to aim for in between.
