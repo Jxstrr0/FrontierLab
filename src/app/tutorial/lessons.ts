@@ -49,7 +49,7 @@ export interface LessonObs {
   computeShort: boolean;
   /** A training run is under way or has finished. */
   trainingStarted: boolean;
-  /** Weeks since the lab opened (the race guide waits for the first office to settle). */
+  /** Weeks since the lab opened (the race, money and travel guides each wait for theirs). */
   week?: number;
   /** The open cases include a training question, or one from a rival leader. */
   trainingOpen?: boolean;
@@ -91,7 +91,12 @@ export function chapterDue(id: ChapterId, o: LessonObs): boolean {
       return WEAK_TIERS.includes(o.tier);
     case 'funding':
       // Skipped when the low-cash guide already explained the same screen.
-      return o.raised === false && !o.listed && !o.lessonsDone.includes('runway');
+      return (
+        o.raised === false &&
+        !o.listed &&
+        !o.lessonsDone.includes('runway') &&
+        (o.week ?? Infinity) >= GUIDES.fundingWeek
+      );
     case 'runway':
       return (
         o.raised === false &&
@@ -114,7 +119,7 @@ export function chapterDue(id: ChapterId, o: LessonObs): boolean {
     case 'ipo':
       return o.ipoReady && !o.listed;
     case 'travel':
-      return o.cityCovered && o.flights === 0;
+      return o.cityCovered && o.flights === 0 && (o.week ?? Infinity) >= GUIDES.travelWeek;
     case 'wealth':
       return o.personalCash >= GUIDES.wealthCash;
   }

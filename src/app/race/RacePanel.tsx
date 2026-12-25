@@ -12,6 +12,7 @@ import { gameDate } from '../format/format';
 import { LeaderPortrait, styleName } from '../rivals/RaceLeader';
 import { closePanel, useGame } from '../store';
 import { FinalRunCard } from './FinalRunCard';
+import { NextStep } from './NextStep';
 import { placeText } from './raceText';
 import './race.css';
 
@@ -38,6 +39,7 @@ export function RacePanel() {
             <RoadRow key={r.id} s={s} r={r} place={st.racers.indexOf(r) + 1} />
           ))}
         </Card>
+        <NextStep s={s} />
         <BehindCard s={s} />
         <SectionTitle>Your final run</SectionTitle>
         <FinalRunCard />

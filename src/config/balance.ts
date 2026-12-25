@@ -1069,7 +1069,7 @@ export const RACE_STANDING = {
   finalWeeks: 80,
 } as const;
 /** The race chip waits this many weeks: the first ones belong to opening an office. */
-export const RACE_CHIP_FROM_WEEK = 8;
+export const RACE_CHIP_FROM_WEEK = 4;
 /**
  * Falling behind (race R4, §16.20). Within `free` points of the best rival
  * nothing happens; from there the bite grows to full over `span` more: sign-ups
@@ -3116,8 +3116,10 @@ export const GUIDES = {
   wealthCash: 250_000,
   /** The "Cash is running low" guide starts below this many weeks of cash, if you've never raised. */
   runwayWeeks: 12,
-  /** The race guide starts from this week: the first office has settled in by then. */
-  raceWeek: 16,
+  /** The race comes first, so a new lab has something to aim for; money and travel wait their turn. */
+  raceWeek: 4,
+  fundingWeek: 8,
+  travelWeek: 12,
 } as const;
 
 // ─── SAVE IMPORT LIMITS (DATA_MODEL §10) ─────────────────────────────────────

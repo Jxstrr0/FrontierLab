@@ -3,13 +3,22 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.1.2.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below). Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
+**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.1.3.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below). Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
 **Live URL:** https://frontierlab.longlight.games/
 **Determinism snapshot:** `1dc06dec22c1e3` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-25 — A new lab knows what it is racing for (v1.1.3.0, no schema change)
+The tutorial ended with no word about the race, and the race guide came in week 16. A newcomer had nothing to aim for in between.
+- **The tutorial's last card** names the race, what wins it, and the first aim: an office in profit.
+- **Guides:** the race comes first, in week 4 (was 16). Raising money waits until week 8 and a second city until week 12; they used to open back to back in week 4.
+- **Your next step** on the race screen, until the first model is out: get into profit, open a Products floor, train, ship. Each has a button to where it is done (`src/sim/raceNext.ts`).
+- **Why profit first:** three test labs that built an HQ and trained in week 5 were compared with three that waited. Two of the early three were out of cash inside two years, with only one plain office earning. No balance number changed.
+- **The race chip** says "Race" over the place, and shows from week 4 (was 8).
+- **Words:** the guides said the menu was top right and the city name at the top. Both are at the foot of the map.
 
 ### 2026-12-25 — Guides bring the map to the place (v1.1.2.0, no schema change)
 A newcomer following the "Raising money" guide could get stuck: the bank was off the screen, and the guide's own card covered the Layers button it told you to tap. The low-cash guide had the same dead end.
