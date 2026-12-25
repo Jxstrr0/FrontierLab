@@ -3,13 +3,19 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.1.5.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below). Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
+**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.1.6.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below). Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
 **Live URL:** https://frontierlab.longlight.games/
 **Determinism snapshot:** `1dc06dec22c1e3` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-25 — A warning before an HQ you can't afford (v1.1.6.0, no schema change)
+The owner's pick after the playtest: warn, and change no prices. Two of three plain labs that built an HQ in week 5 went broke inside two years.
+- **Office for lease** now shows what the teams will cost a week and how long the cash would last. Under 12 months (`RUNWAY.gateMonths`, the bar the game already uses for big spending) a "Careful" note sits above the button. It never blocks the lease.
+- The map glides to an office or bank with no other pin on top of it. The nearest one could sit under a rival's pin, which took the tap.
+- The pay estimate uses the same starting team and salary a new floor gets (`startingPayroll` in `hq.ts`).
 
 ### 2026-12-25 — Three messages that weren't true (v1.1.5.0, no schema change)
 - **"Top of the leaderboard"** could be stamped in a new lab's first week, for the model it rents. It now needs a model you trained. A lab that already has the milestone keeps it.

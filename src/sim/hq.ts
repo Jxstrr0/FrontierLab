@@ -383,19 +383,33 @@ export function runHq(state: GameState): void {
   updateCoverage(state);
 }
 
-/** A fresh department for a new floor, starting with a target that covers its requirement. */
-export function newDepartment(state: GameState, id: DeptId): Department {
-  const desks = deptDesks(state, id);
+/** The team a new floor starts hiring towards, with this many desks: enough to cover its requirement. */
+function startingTeam(state: GameState, id: DeptId, desks: number) {
   const required = (HQ_DEPTS as readonly string[]).includes(id)
     ? requiredStaff(state, id as HqDeptId)
     : 0;
   return {
-    id,
-    staff: 0,
     // The Executive suite's desks are you and the executive seats, not hired staff.
     target:
       id === 'executive' ? 0 : Math.min(desks, Math.max(1, Math.ceil(required / DEPT_DEFAULT_EFF))),
     salary: Math.round(deptMarketSalary(state, id) / 1000) * 1000,
+  };
+}
+
+/** Weekly pay for the teams of new floors once they are hired, before you change anything. */
+export function startingPayroll(state: GameState, depts: DeptId[], desksPerFloor: number): number {
+  return depts.reduce((sum, id) => {
+    const t = startingTeam(state, id, DEPARTMENTS[id].fixedDesks ?? desksPerFloor);
+    return sum + (t.target * t.salary) / WEEKS_PER_YEAR;
+  }, 0);
+}
+
+/** A fresh department for a new floor, starting with a target that covers its requirement. */
+export function newDepartment(state: GameState, id: DeptId): Department {
+  return {
+    id,
+    staff: 0,
+    ...startingTeam(state, id, deptDesks(state, id)),
     skill: DEPT_SKILL.base,
     morale: START_STAFF_MORALE,
     quitAccumulator: 0,

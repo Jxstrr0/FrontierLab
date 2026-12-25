@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { clusterLevel, clusterPins, clusterRadius } from '../../src/app/map/cluster';
 import { occupantsOf } from '../../src/app/map/mapOccupants';
-import { buildPins } from '../../src/app/map/pins';
+import { buildPins, pinToShow } from '../../src/app/map/pins';
 import { generateCityMap } from '../../src/art/citygen';
 import { roofAnchor } from '../../src/art/iso';
 import { CLUSTER_RADIUS_PX } from '../../src/config/mapView';
@@ -256,6 +256,19 @@ describe('Stage 6 pins', () => {
 });
 
 describe('guides that point at the map', () => {
+  it('goes to the nearest pin that no other pin sits on top of', () => {
+    const pin = (id: string, kind: 'office' | 'rivalHq', x: number) =>
+      ({ id, kind, x, y: 0, label: id, ink: '', monogram: '', badge: false }) as const;
+    const near = pin('near', 'office', 10);
+    const over = pin('over', 'rivalHq', 20);
+    const clear = pin('clear', 'office', 200);
+    const from = { x: 0, y: 0 };
+    expect(pinToShow([near, over, clear], 'office', from)?.id).toBe('clear');
+    expect(pinToShow([near, clear], 'office', from)?.id).toBe('near');
+    expect(pinToShow([near, over], 'office', from)?.id).toBe('near');
+    expect(pinToShow([over], 'office', from)).toBeUndefined();
+  });
+
   it('names a real kind of pin for each place, so the map can glide to it', () => {
     const s = newGame({ seed: 42, cityId: 'cal' });
     const lots = Object.values(s.world.lots);

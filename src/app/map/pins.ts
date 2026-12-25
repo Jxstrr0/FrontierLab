@@ -8,6 +8,7 @@
 // on each lot in mapOccupants.ts. Read-only views of GameState.
 import type { CityMap } from '../../art/citygen';
 import { MERGERS } from '../../config/balance';
+import { BRANCH_ZOOM, CLUSTER_RADIUS_PX } from '../../config/mapView';
 import { LEASE_ONLY_KEY, layerOn } from '../../data/mapLayers';
 import type { Business, GameState, Lot, OfficeListing } from '../../sim/state';
 import { vendorCaption, vendorName } from '../business/businessView';
@@ -225,4 +226,23 @@ export function pinsKey(pins: PinSpec[]): string {
         `${p.id}|${p.kind}|${p.ink}|${p.monogram}|${p.label}|${p.muted ? 1 : 0}|${p.converting?.weeksLeft ?? ''}|${p.tag ?? ''}|${p.partner ? 1 : 0}|${p.owned ? 1 : 0}|${p.caption ?? ''}`,
     )
     .join(';');
+}
+
+/**
+ * The pin of a kind to glide the map to: the nearest one with room around it, so
+ * a neighbour's pin never sits on top and takes the tap; else just the nearest.
+ */
+export function pinToShow(
+  pins: PinSpec[],
+  kind: PinKind,
+  from: { x: number; y: number },
+): PinSpec | undefined {
+  const apart = (a: { x: number; y: number }, b: { x: number; y: number }) =>
+    Math.hypot(a.x - b.x, a.y - b.y);
+  const crowded = (p: PinSpec) =>
+    pins.some((q) => q !== p && apart(p, q) * BRANCH_ZOOM < CLUSTER_RADIUS_PX);
+  return pins
+    .filter((p) => p.kind === kind)
+    .map((pin) => ({ pin, far: apart(pin, from), crowded: crowded(pin) }))
+    .sort((a, b) => Number(a.crowded) - Number(b.crowded) || a.far - b.far)[0]?.pin;
 }

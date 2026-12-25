@@ -259,7 +259,8 @@ No tabs: one overview page.
 - **Hero:** building vignette.
 - **Stats:** floors, area m².
 - **Department list:** one Add toggle per department (description + desks). You can't select more departments than there are floor slots.
-- **Costs:** weekly rent, security deposit, fit-out total.
+- **Costs:** weekly rent, the teams' pay once hired, how long the cash would last at a loss, security deposit, fit-out total.
+- **Careful** (above the button, owner's pick 25 December 2026): when the cash would last under `RUNWAY.gateMonths` (12) with this office, the weekly cost, how long the cash lasts, the least a training run costs when Products is picked, and that an office in profit first is safer. It never blocks.
 - **Rent office** button, with available cash shown under it. Above it, a blocker line when the lease isn't allowed: two main offices already, or a second office in the same country as the first.
 
 ## 10. HQ
