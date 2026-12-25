@@ -3,6 +3,9 @@
 // a demo clip going viral, a customer asking for a feature, an angel's cheque,
 // a reporter's call, a rival after your office manager, your GPU cloud going
 // down, a hackathon wanting a sponsor and a professor asking for course credits.
+// Four more (2026-12-25) only come in the first quarter, on
+// FOUNDER_DESK.earlyWeeks: a rush job, a tired team, a bad review and a rival's
+// giveaway.
 // Same shape as the catalog in incidents.ts; numbers in incidentParams.ts;
 // rules in src/sim/incident/founderRules.ts.
 import { FOUNDER_DESK, INCIDENTS } from '../config/balance';
@@ -13,6 +16,15 @@ const founder = (spec: Omit<IncidentSpec, 'scope' | 'trigger' | 'baseP' | 'coold
     scope: 'company',
     trigger: 'rolled',
     baseP: FOUNDER_DESK.baseP,
+    cooldownWeeks: INCIDENTS.onceWeeks,
+    ...spec,
+  }) satisfies IncidentSpec;
+
+/** A case only the first quarter's schedule raises (founderRules.ts); it never rolls. */
+const early = (spec: Omit<IncidentSpec, 'scope' | 'trigger' | 'baseP' | 'cooldownWeeks'>) =>
+  ({
+    scope: 'company',
+    trigger: 'triggered',
     cooldownWeeks: INCIDENTS.onceWeeks,
     ...spec,
   }) satisfies IncidentSpec;
@@ -209,5 +221,114 @@ export const FOUNDER_SPECS: Record<string, IncidentSpec> = {
       },
     ],
     worst: 'decline',
+  }),
+  RUSH_JOB: early({
+    id: 'RUSH_JOB',
+    title: 'A client wants a rush job',
+    hideCosts: true,
+    text: 'A local firm has a board meeting on Friday and wants a custom tool on our model before then. It pays {fee}, and the team would work the weekend.',
+    texts: [
+      'A law office needs ten years of files sorted by Monday and will pay {fee} for it. Nobody here would be going home early.',
+    ],
+    money: ['fee'],
+    options: [
+      {
+        id: 'take',
+        label: 'Take the job',
+        effect: '{fee} in corporate cash. Morale −10 at every sales office.',
+      },
+      {
+        id: 'decline',
+        label: 'Turn it down',
+        effect: 'Nothing changes.',
+        penaltyWeeks: 0.5,
+      },
+    ],
+    worst: 'decline',
+  }),
+  TEAM_TIRED: early({
+    id: 'TEAM_TIRED',
+    title: 'The team is worn out',
+    text: 'Opening the lab took everything the team had, and it shows. Two people fell asleep in the same meeting. What do we do?',
+    texts: [
+      'Your office manager says people are answering customers at midnight and arriving at seven. They won’t ask for a break themselves.',
+    ],
+    money: ['dinner'],
+    options: [
+      {
+        id: 'rest',
+        label: 'Give them Friday off',
+        effect: 'Morale +10 at every sales office. Service rating −0.1 for 2 weeks.',
+      },
+      {
+        id: 'dinner',
+        label: 'Take everyone to dinner',
+        effect: '{dinner}. Morale +5 at every sales office.',
+      },
+      {
+        id: 'push',
+        label: 'Keep pushing',
+        effect: 'Morale −6 at every sales office.',
+        penaltyWeeks: 1,
+      },
+    ],
+    worst: 'push',
+  }),
+  BAD_REVIEW: early({
+    id: 'BAD_REVIEW',
+    title: 'A reviewer gives us two stars',
+    text: 'A reviewer people trust gave our assistant two stars, with a list of the answers it got wrong. Some of them are fair.',
+    texts: [
+      'A video called “I let this AI plan my week” ends with the host in the wrong city. It’s our AI, and people are watching.',
+    ],
+    money: ['fix'],
+    options: [
+      {
+        id: 'fix',
+        label: 'Fix what they found',
+        effect: '{fix} of engineering time. Overall rating +0.1 for 8 weeks.',
+      },
+      {
+        id: 'reply',
+        label: 'Answer them in public',
+        effect:
+          'Awareness +5 points at every sales office. One reply in three goes down badly: Overall −0.1 for 4 weeks.',
+      },
+      {
+        id: 'leave',
+        label: 'Leave it alone',
+        effect: 'Overall rating −0.05 for 8 weeks.',
+        penaltyWeeks: 1,
+      },
+    ],
+    worst: 'leave',
+  }),
+  RIVAL_STUNT: early({
+    id: 'RIVAL_STUNT',
+    title: 'A rival is giving it away',
+    text: '{rival} has a stall outside the station with free three-month trials and free coffee. The queue goes round the corner.',
+    texts: [
+      '{rival} just gave every student in the city three months free. Our own sign-up desk has gone quiet.',
+    ],
+    money: ['match', 'ads'],
+    options: [
+      {
+        id: 'match',
+        label: 'Match the free trial',
+        effect: '{match} of free usage. Plus sign-ups ×1.15 for 8 weeks.',
+      },
+      {
+        id: 'ads',
+        label: 'Run ads next to the stall',
+        effect: '{ads}. Awareness +5 points at every sales office.',
+      },
+      {
+        id: 'ignore',
+        label: 'Let them have the day',
+        effect: 'Plus sign-ups ×0.95 for 4 weeks.',
+        penaltyWeeks: 1,
+      },
+    ],
+    worst: 'ignore',
   }),
 };

@@ -3,13 +3,21 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.1.6.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below). Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
+**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.2.0.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below). Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
 **Live URL:** https://frontierlab.longlight.games/
-**Determinism snapshot:** `1dc06dec22c1e3` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
+**Determinism snapshot:** `0a28f945a3614c` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-25 — Something to decide in weeks 5 to 12 (v1.2.0.0, no schema change)
+A playtest found the first quarter empty once the tutorial ended. Over 100 simulated labs, 39 got no decision at all in weeks 5 to 12. The owner picked "a decision every second week" from four ideas.
+- **A founder's case lands in weeks 5, 7, 9 and 11** (`FOUNDER_DESK.earlyWeeks`, `earlyCase` in `founderRules.ts`), a different one each time, drawn from seven. It waits for an office with customers and for the last case to be answered.
+- **Four new cases** for those weeks only: a rush job, a worn-out team, a two-star review and a rival's giveaway. The interview, the cloud outage and the course credits were already written. The other five stay for later, when the desk rolls as before.
+- **Scenarios and the daily lab don't get the schedule**, so their medals and today's lab are unchanged (five daily labs played to week 104, identical before and after). A scenario is now marked before its setup, because the rescue lab's first half year is played there.
+- **Balance**: with all ten cases in the draw, year-one ARR went over its target ($8.3M, target $3–8M), so the three biggest lifts were left out. Now, median of 20 cities: $7.6M (was $7.5M) at week 52 and $16.1M (was $17.7M) at week 104, every checkpoint in range. Over 150 Calgary labs, year-one ARR is up about 4% and cash about 2%.
+- The determinism snapshot changed on purpose, because the cases are new.
 
 ### 2026-12-25 — A warning before an HQ you can't afford (v1.1.6.0, no schema change)
 The owner's pick after the playtest: warn, and change no prices. Two of three plain labs that built an HQ in week 5 went broke inside two years.

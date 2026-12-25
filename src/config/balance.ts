@@ -1783,6 +1783,8 @@ export const INCIDENT_SIZE = { refCustomers: 10_000, exp: 0.5, min: 0.6, max: 4 
 export const FOUNDER_DESK = {
   untilWeek: 156,
   gapWeeks: 6,
+  /** The quiet first quarter (2026-12-25): one case lands in each of these weeks, then the desk rolls. */
+  earlyWeeks: [5, 7, 9, 11] as readonly number[],
   baseP: 0.012,
   /** The angel's cheque: this share of the lab at this discount to the private valuation. */
   angelPct: 0.05,

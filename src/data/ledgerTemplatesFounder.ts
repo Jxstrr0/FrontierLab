@@ -95,4 +95,44 @@ export const FOUNDER_TEMPLATES = {
       b: 'A professor wants a semester of students building on the lab’s API, for free.',
     },
   ],
+  INCIDENT_RUSH_JOB: [
+    {
+      h: '{bank} asked for a weekend miracle',
+      b: 'A local firm wants the young lab to build it a tool in days, and is offering to pay for the hurry.',
+    },
+    {
+      h: 'Rush work finds {bank}',
+      b: 'Word is getting round that the new lab can turn a job over quickly. Its staff may have views on that.',
+    },
+  ],
+  INCIDENT_TEAM_TIRED: [
+    {
+      h: 'Lights on late at {bank}',
+      b: 'Neighbours say the young lab’s windows are lit past midnight most nights. Its staff look as if they know.',
+    },
+    {
+      h: 'Long hours at the city’s newest lab',
+      b: 'People at {bank} have barely stopped since it opened, and the coffee shop next door has noticed.',
+    },
+  ],
+  INCIDENT_BAD_REVIEW: [
+    {
+      h: 'Two stars for {bank}',
+      b: 'A widely read reviewer was not impressed by the lab’s assistant and published the wrong answers to prove it.',
+    },
+    {
+      h: 'Reviewer picks {bank} apart',
+      b: 'The young lab’s model got a rough write-up this week, with examples.',
+    },
+  ],
+  INCIDENT_RIVAL_STUNT: [
+    {
+      h: 'Free trials crowd {bank}',
+      b: 'A competing lab has been handing out months of free access on the young lab’s doorstep.',
+    },
+    {
+      h: 'Giveaway puts {bank} on the spot',
+      b: 'A rival’s free trial has the city’s students queueing. The newer lab has yet to answer.',
+    },
+  ],
 } satisfies Record<string, LedgerTemplate[]>;

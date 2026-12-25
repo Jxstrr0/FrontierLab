@@ -928,7 +928,9 @@ Later-game cases, built like the founder's desk: company cases that fire **once 
 
 ### 22b. The founder's desk (`src/data/incidentsFounder.ts`, 2026-10-30)
 
-The small cases a young lab gets. Each is a company case that fires **once a game**, only in the first `FOUNDER_DESK.untilWeek` (156) weeks, while you have an open sales office, with no founder case pending and at least `gapWeeks` (6) since the last one; each rolls at `FOUNDER_DESK.baseP` (1.2%) a week, so a founder meets about five of the eight in year one and the rest by year three. Flat costs grow with the lab like the AI cases (`INCIDENT_SCALE`, ×1 for a founder). Rules in `src/sim/incident/founderRules.ts`; each has two case texts and two Ledger templates (`INCIDENT_{id}`, `src/data/ledgerTemplatesFounder.ts`). A COO trusted with Company troubles settles them like any company case.
+**The first quarter (2026-12-25).** In an ordinary game one case lands in each of weeks 5, 7, 9 and 11 (`FOUNDER_DESK.earlyWeeks`), picked from PRESS_INTERVIEW, CLOUD_OUTAGE, CAMPUS_CREDITS and the last four in the table, and nothing rolls until week 12. Those last four only come then. Scenarios and the daily lab skip the schedule.
+
+The small cases a young lab gets. Each is a company case that fires **once a game**, only in the first `FOUNDER_DESK.untilWeek` (156) weeks, while you have an open sales office, with no founder case pending and at least `gapWeeks` (6) since the last one; each rolls at `FOUNDER_DESK.baseP` (1.2%) a week, so a founder meets four in the first quarter and the rest by year three. Flat costs grow with the lab like the AI cases (`INCIDENT_SCALE`, ×1 for a founder). Rules in `src/sim/incident/founderRules.ts`; each has two case texts and two Ledger templates (`INCIDENT_{id}`, `src/data/ledgerTemplatesFounder.ts`). A COO trusted with Company troubles settles them like any company case.
 
 | id | Title | Condition | Options (cost → effect) |
 |---|---|---|---|
@@ -940,6 +942,10 @@ The small cases a young lab gets. Each is a company case that fires **once a gam
 | CLOUD_OUTAGE | Your GPU cloud goes down | no GPUs of your own, compute demand > 0 | Pay for burst capacity (demand × spot × 0.6, at least $5k) · Ride it out (1 week of compute outage, §13.0; a press angle) |
 | HACKATHON | A hackathon wants a sponsor | — | Sponsor it ($15k → API take-up ×1.25 for 12 wk, awareness +0.05 in the city you're in) · Pass |
 | CAMPUS_CREDITS | A professor asks for course credits | — | Give the credits ($10k → Plus take-up ×1.15 for 12 wk) · Decline |
+| RUSH_JOB | A client wants a rush job | first quarter only | Take the job (+$15k other income, morale −10) · Turn it down |
+| TEAM_TIRED | The team is worn out | first quarter only | Give them Friday off (morale +10, Service −0.1 for 2 wk) · Take everyone to dinner ($4k → morale +5) · Keep pushing (morale −6) |
+| BAD_REVIEW | A reviewer gives us two stars | first quarter only | Fix what they found ($12k → Overall +0.1 for 8 wk) · Answer them in public (awareness +0.05; 1 in 3: Overall −0.1 for 4 wk) · Leave it alone (Overall −0.05 for 8 wk) |
+| RIVAL_STUNT | A rival is giving it away | first quarter only, a rival with an office in the city | Match the free trial ($12k → Plus take-up ×1.15 for 8 wk) · Run ads next to the stall ($5k → awareness +0.05) · Let them have the day (Plus take-up ×0.95 for 4 wk) |
 
 ## 22a. Rivals' questions (race R2)
 

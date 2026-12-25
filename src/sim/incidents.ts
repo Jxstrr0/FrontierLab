@@ -19,7 +19,7 @@ import { BRANCH_RULES } from './incident/branchRules';
 import { bankRunCondition, endBankRun, startBankRun } from './incident/capitalEvents';
 import { COMPANY_RULES } from './incident/companyRules';
 import { COMPUTE_RULES } from './incident/computeRules';
-import { FOUNDER_RULES } from './incident/founderRules';
+import { earlyCase, FOUNDER_RULES } from './incident/founderRules';
 import { DANGER_RULES } from './incident/dangerRules';
 import { FINAL_RULES } from './incident/finalRules';
 import { RACE_RULES } from './incident/raceRules';
@@ -261,7 +261,16 @@ export function runIncidents(state: GameState): void {
   // §15: a letter on entering the Restricted band.
   if (state.company.tier === 'restricted' && state.company.tierWeeks === 0)
     raiseIncident(state, 'REGULATOR_LETTER', 'company', 'company');
+  raiseEarlyCase(state);
   rollIncidents(state);
+}
+
+/** The founder's desk in the first quarter: a case on a set week (§23, FOUNDER_DESK.earlyWeeks). */
+function raiseEarlyCase(state: GameState): void {
+  const rng = stream(state, 'incidents');
+  const type = earlyCase(state, rng);
+  if (!type) return;
+  raiseIncident(state, type, 'company', 'company', RULES[type]?.roll?.(state, 'company', rng));
 }
 
 /** §13.8: a running bank run counts down; otherwise one may start. */

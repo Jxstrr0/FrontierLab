@@ -28,14 +28,14 @@ export function newScenario(opts: NewGameOptions, id: ScenarioId, daily?: string
       ? SCENARIO.recession.startCash
       : (opts.startCash ?? (daily ? DAILY.startCash : undefined));
   const state = newGame({ ...opts, startCash });
+  const weeks = daily ? DAILY.weeks : SCENARIO.weeks;
+  // Marked before the setup, so weeks played there (rescue) already count as a
+  // scenario's; its clock starts once the setup is done.
+  const scenario = { id, startWeek: 0, endWeek: Infinity, ...(daily ? { daily } : {}) };
+  state.scenario = scenario;
   SETUPS[id](state);
-  const startWeek = state.clock.week;
-  state.scenario = {
-    id,
-    startWeek,
-    endWeek: startWeek + (daily ? DAILY.weeks : SCENARIO.weeks),
-    ...(daily ? { daily } : {}),
-  };
+  scenario.startWeek = state.clock.week;
+  scenario.endWeek = state.clock.week + weeks;
   return state;
 }
 

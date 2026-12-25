@@ -382,7 +382,7 @@ Investment banks on the map, with tabs Market / Equity / Debt / M&A:
   - outage rumour, the regulator's letter and the mandated pause
   - dividend reminders
   - the AI-native cases (2026-10-27): a jailbreak going viral, a hallucination lawsuit, a training-data copyright suit, a model weights leak, deepfake misuse of the Creative Suite in a city, a data-centre fire and a grid failure at an energy site
-  - **the founder's desk (2026-10-30, CONTENT §22b):** eight small cases for the first three years, each once a game: a demo clip goes viral, a customer asks for a feature, an angel offers a cheque, a reporter wants an interview, a rival wants your office manager, your GPU cloud goes down, a hackathon wants a sponsor, a professor asks for course credits
+  - **the founder's desk (2026-10-30, CONTENT §22b):** twelve small cases for the first three years, each once a game, four of them on set weeks of the first quarter (2026-12-25): a demo clip goes viral, a customer asks for a feature, an angel offers a cheque, a reporter wants an interview, a rival wants your office manager, your GPU cloud goes down, a hackathon wants a sponsor, a professor asks for course credits
 - Company-wide cases grow with the lab's customers, so a founder meets a few a year and a worldwide lab a few more, never a flood. The bank-branch break-in and heatwave are retired.
 - Sales office incidents can be delegated to managers. The code keeps the bank-era case ids (CONTENT §22).
 
@@ -817,3 +817,4 @@ Add one dated line per decision. Never delete entries; supersede them.
 - 2026-12-24 (race R4): **The board leaves the project slot free once you can start on the Threshold.** Otherwise a delegated lab could lock itself out of the finish line for a year.
 - 2026-12-24 (race R5): **Several endings, and play can go on after all but Absorbed** (owner's call). Bankruptcy keeps its own page and is not an ending.
 - 2026-12-24: **A recorded newsreader reads the endings and the race's big news** (owner's call, first recorded sound in the game). It follows the Sound setting, an ending's words show as they are read, and the other lines only repeat news the stamped card already gives.
+- 2026-12-25 (owner's pick of four ideas): **A founder's decision every second week in weeks 5 to 11**, so the stretch between the tutorial and the first profit isn't empty. Set weeks, not better odds, because odds left four labs in ten with nothing. Scenarios and the daily lab are left out to keep their medals.
