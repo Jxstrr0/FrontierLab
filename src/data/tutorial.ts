@@ -186,7 +186,7 @@ export const TUTORIAL_TEXT = {
   offerYes: 'Show me',
   offerNo: 'No thanks',
   finale:
-    'Our first contract. The lab is yours now, boss. I’ll be back whenever something new opens up. Let’s start the clock.',
+    'Our first contract. The lab is yours now, boss. The prize is the race: the first lab to train a model that can do research on its own wins. We start by getting this office into profit.',
   finaleDone: 'Let’s go',
   /** A modal the step doesn't need (an incident, the board) is open. */
   waitModal: 'Deal with this first. I’ll wait.',

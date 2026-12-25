@@ -60,6 +60,16 @@ describe('when guides start', () => {
     expect(chapterToStart(base({ depts: ['products'] }))).toBe('training');
   });
 
+  it('opens on the race, and spaces the money and travel guides out after it', () => {
+    const o = (week: number, lessonsDone: string[] = []) =>
+      chapterToStart(base({ week, lessonsDone, raised: false, cityCovered: true }));
+    expect(o(GUIDES.firstWeek)).toBe('race');
+    expect(o(GUIDES.firstWeek, ['race'])).toBeUndefined();
+    expect(o(GUIDES.fundingWeek, ['race'])).toBe('funding');
+    expect(o(GUIDES.travelWeek - 1, ['race', 'funding'])).toBeUndefined();
+    expect(o(GUIDES.travelWeek, ['race', 'funding'])).toBe('travel');
+  });
+
   it('skips the new AI guides once their point is met', () => {
     const hq = { hqRamp: 0.25, offices: 1 };
     expect(chapterDue('safetyFloor', base({ ...hq, depts: ['risk'] }))).toBe(false);

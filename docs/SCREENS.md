@@ -649,7 +649,7 @@ Runs from the seed round (your starting cash) to the first enterprise contract, 
 8. Meet the lab (open the Company summary from your cash, top left: the safety ratio and tier, then cash, ARR and compute; done when you close it)
 9. Win your first contract (Deal Desk tab: bid on the proposal request the tutorial asks a local business for; a lost or declined bid brings another request at once; done when a contract is won)
 
-The clock starts at step 3, so the first office opens within a minute. The first step, the step after the results and the contract step start paused. Then a closing card that says the guides will return as the lab grows; "Let's go" closes the panel and starts the clock. "Skip tutorial" sits in the bar; Settings → Replay tutorial starts it again.
+The clock starts at step 3, so the first office opens within a minute. The first step, the step after the results and the contract step start paused. Then a closing card that names the race and the first aim, an office in profit; "Let's go" closes the panel and starts the clock. "Skip tutorial" sits in the bar; Settings → Replay tutorial starts it again.
 
 ### 27.2 Part 2: Growing the lab
 After Part 1 is finished or skipped, with Settings → Guides on (the default), and from week 4 (`GUIDES.firstWeek`), so a few weeks of plain play come first:
@@ -664,8 +664,8 @@ After Part 1 is finished or skipped, with Settings → Guides on (the default), 
   | The executive suite | you have an Executive suite and no executives | Menu → HQ → Executive suite → an empty seat → Hire; then "Got it" on choosing their jobs |
   | Train our own model | you have a Products floor and have never trained | Menu → HQ → Products floor → Start training; ends on a started run, or once you have seen the floor and left |
   | Going public | every IPO rule is met while private (ARR of $100M and the rest) | tap an investment bank; read the IPO card on the Equity tab, close it (ends early once listed) |
-  | A second city | the city you're in is well covered (§3) and you've never flown | tap the city name → Go to the airport; read the departures, fly or close |
-  | The race | week GUIDES.raceWeek (16) | Tap the race chip (or Menu → The race); read where every lab stands, close it |
+  | A second city | the city you're in is well covered (§3), you've never flown, and week GUIDES.travelWeek (12) | tap the city name → Go to the airport; read the departures, fly or close |
+  | The race | week GUIDES.raceWeek (4) | Tap the race chip (or Menu → The race); read where every lab stands, close it |
   | Your own fortune | personal cash reaches GUIDES.wealthCash | Menu → Personal wealth; read it, close it |
 
 - **First-look tips** show once, the first time you open each HQ floor, each map place (rival sales office and HQ, central bank, data vendor, agency, employer, business, data center, university, investment bank and its M&A tab, startup, property, conference, lobbying firm, airport, vacation home, car dealer, auction house, sports club), Personal wealth, the Inference, a sales office's Finance tab, a board meeting and an incident. They end on "Got it" or when you move on. Popup tips dock at the top, clear of the choices. A finished guide marks the tips it already covered (Safety & Alignment → that floor's tip, executives → the Executive suite's, training → the Products floor's, travel → the airport's, wealth → Personal wealth's). The race screen has one too, and so do the first training question and the first call from a rival leader (they show instead of the office-trouble tip).
@@ -691,8 +691,9 @@ The same view as the HQ Investment floor's portfolio, reachable from Personal we
 - the holdings list; empty states point to investment banks, the Investment floor and conventions
 
 ## 28b. The race (race R3)
-Menu → The race, or the chip under your cash on the map ("2nd, 0.4 behind", from week 8; red while a rival is on its final run; gone once the race is over).
+Menu → The race, or the chip under your cash on the map ("Race" over "2nd, 0.4 behind", from week 4; red while a rival is on its final run; gone once the race is over).
 - **The road:** the top labs and yours, each a lane with the leader's face, place, model quality, how far along the road it is, race style and the year it gets there at this pace. Ticks 1 to 3 are the milestones; the double rule is the Threshold. A lab on its final run turns red.
+- **Your next step** (`raceNextStep`), until your first model is out: get a sales office into profit, open a Products floor, train, wait, ship; each with a button to where it is done. Profit comes first because a lab that builds an HQ while its office loses money runs out of cash.
 - **Your final run:** the checklist (model, GPUs, researchers, their stars, Project Meridian); once met, three ways to run it with weeks and cost, and Begin. Under way: progress, weeks left, weekly payment and what's hiding in it. Afterwards: who crossed, when, and whether it was safe.
 - **World risk:** a gauge from 0 to 100 with its band (Calm, Tense, Dangerous) and what moves it.
 - **On the way:** the three milestones, what each changes, and who got there first.

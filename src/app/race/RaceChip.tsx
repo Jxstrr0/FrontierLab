@@ -23,7 +23,10 @@ export function RaceChip() {
       aria-label={`The race: ${text}${alarm ? '. A rival is on its final run' : slipping ? '. Falling behind is costing us customers' : ''}. Open the race`}
       onClick={() => openPanel({ type: 'race' })}
     >
-      {text}
+      <span class="hud-cash">
+        <span class="hud-cash-label">Race</span>
+        <span>{text}</span>
+      </span>
     </button>
   );
 }

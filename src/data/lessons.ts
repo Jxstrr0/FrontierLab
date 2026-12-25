@@ -17,6 +17,7 @@ export type LessonTarget =
   | 'hud-race'
   | 'race-road'
   | 'menu-hq'
+  | 'menu-the-race'
   | 'menu-personal-wealth'
   | 'panel-close'
   | 'pin-office'
@@ -74,7 +75,7 @@ export type ChapterId =
   | 'wealth';
 
 const CLOSE_FIRST = 'Close this panel first.';
-const OPEN_MENU = 'Open the menu, top right.';
+const OPEN_MENU = 'Open the menu, bottom right.';
 const SAFETY_FIXES =
   'The regulator weighs our Safety & Alignment team against the risk our model carries. Below Adequate it slows our sign-ups, and long in Critical it orders a pause. These are the ways back up. Close this when you’ve read them.';
 const COMPUTE_FLOOR =
@@ -84,7 +85,7 @@ const COMPUTE_NO_FLOOR =
 const TRAINING_HERE =
   'Pick a plan and a focus, then watch the curve: under the dashed line is good news. Things will come up on the way, and your answers shape the result. A finished model can hide risk, so test it before you ship it. Start a run, or close HQ to wait.';
 const RACE_HERE =
-  'Every lab is heading for the Threshold: the first model that can do research on its own. The better a lab’s model, the further along it is. Fall well behind and customers start to leave. This screen says when. Close it when you’ve had a look.';
+  'Every lab is heading for the Threshold: the first model that can do research on its own. The first lab there wins the race. A better model moves a lab along; fall well behind and customers leave. Our own next step is under the road. Close this when you’ve had a look.';
 const IPO_HERE =
   'An IPO sells part of the lab on the stock market for fresh money. Investors price us on ARR and how fast it grows. After it, the board votes on your pay and dividends. There’s no rush. Close this when you’ve had a look.';
 const RAISE_HERE =
@@ -183,7 +184,7 @@ export const CHAPTERS: Record<ChapterId, ChapterText> = {
             'Now we’re growing, the regulator expects a Safety & Alignment team. Tap Add floor.',
           'menu-hq': 'Tap HQ.',
           'hud-menu':
-            'Now we’re growing, the regulator expects a Safety & Alignment team. Open the menu, top right.',
+            'Now we’re growing, the regulator expects a Safety & Alignment team. Open the menu, bottom right.',
           'panel-close': CLOSE_FIRST,
         },
       },
@@ -209,7 +210,7 @@ export const CHAPTERS: Record<ChapterId, ChapterText> = {
           'compute-card': COMPUTE_FLOOR,
           'tab-treasury': 'Open the Compute floor.',
           'menu-hq': 'Tap HQ.',
-          'hud-menu': 'We’re short of GPUs. Open the menu, top right.',
+          'hud-menu': 'We’re short of GPUs. Open the menu, bottom right.',
         },
         alt: {
           idle: 'We’re short of GPUs. Tap your lab’s cash, top left, to see the compute pool.',
@@ -259,7 +260,8 @@ export const CHAPTERS: Record<ChapterId, ChapterText> = {
           'training-start': TRAINING_HERE,
           'tab-products': 'Open the Products floor.',
           'menu-hq': 'Tap HQ.',
-          'hud-menu': 'Our Products team can train a model of our own. Open the menu, top right.',
+          'hud-menu':
+            'Our Products team can train a model of our own. Open the menu, bottom right.',
         },
       },
     ],
@@ -273,6 +275,8 @@ export const CHAPTERS: Record<ChapterId, ChapterText> = {
         lines: {
           'race-road': RACE_HERE,
           'hud-race': 'You’re not the only lab in town. Tap here to see where we stand.',
+          'menu-the-race': 'Tap The race.',
+          'hud-menu': 'You’re not the only lab in town. Open the menu, bottom right.',
           'panel-close': CLOSE_FIRST,
         },
       },
@@ -304,7 +308,7 @@ export const CHAPTERS: Record<ChapterId, ChapterText> = {
     title: 'A second city',
     steps: [
       {
-        idle: 'Our sales office covers this city. Tap the city name at the top to travel.',
+        idle: 'Our sales office covers this city. Tap the city name at the foot of the map to travel.',
         lines: {
           'travel-airport': 'Go to the airport to see where we can fly.',
           'hud-travel':
@@ -313,7 +317,7 @@ export const CHAPTERS: Record<ChapterId, ChapterText> = {
         },
       },
       {
-        idle: 'Tap the city name at the top, then Go to the airport.',
+        idle: 'Tap the city name at the foot of the map, then Go to the airport.',
         here: 'Each week’s flights are free up to a mileage allowance; the board shows what’s left. We open sales offices only where you are, but the ones we have keep running, and the Sales offices list reaches them from anywhere. Fly somewhere new, or close this to stay.',
         lines: {},
       },
@@ -323,11 +327,11 @@ export const CHAPTERS: Record<ChapterId, ChapterText> = {
     title: 'Your own fortune',
     steps: [
       {
-        idle: 'Your salary and dividends have built up. Open the menu, top right.',
+        idle: 'Your salary and dividends have built up. Open the menu, bottom right.',
         here: 'This is your money, kept apart from the lab’s. Spend it on homes, cars and collectibles, invest it, or buy more of the lab. Close this when you’re done.',
         lines: {
           'menu-personal-wealth': 'Tap Personal wealth.',
-          'hud-menu': 'Your salary and dividends have built up. Open the menu, top right.',
+          'hud-menu': 'Your salary and dividends have built up. Open the menu, bottom right.',
         },
       },
     ],
