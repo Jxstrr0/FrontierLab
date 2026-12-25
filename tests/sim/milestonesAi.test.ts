@@ -46,14 +46,18 @@ describe('AI milestones', () => {
     expect(s.milestones.model_gen_5).toBe(s.clock.week);
   });
 
-  it('tops the leaderboard only when your model beats every rival model', () => {
+  it('tops the leaderboard only when a model you trained beats every rival model', () => {
     const s = newGame({ seed: 3, cityId: 'cal' });
     const best = bestRivalModel(s)!;
     expect(best).toBeGreaterThan(0);
     checkMilestones(s);
     expect(s.milestones.leaderboard_top).toBeUndefined();
-    const m = activeModel(s);
-    m.radar = m.radar.map(() => Math.min(10, best + 1)) as typeof m.radar;
+    // The rented model a lab opens with doesn't count, however good.
+    const rented = activeModel(s);
+    rented.radar = rented.radar.map(() => Math.min(10, best + 1)) as typeof rented.radar;
+    checkMilestones(s);
+    expect(s.milestones.leaderboard_top).toBeUndefined();
+    s.underwriting.activeModelId = addTrainedModel(s, 'm1').id;
     checkMilestones(s);
     expect(s.milestones.leaderboard_top).toBe(s.clock.week);
   });
