@@ -1,13 +1,17 @@
 // Office for lease (SCREENS §9): the building's floors, area and desks, one
 // Add toggle per department (no more than there are floors), the costs
-// (weekly rent, security deposit, fit-out total) and "Rent office" with your
+// (weekly rent, the teams' pay, security deposit, fit-out total), a warning when
+// the cash would last under RUNWAY.gateMonths with it, and "Rent office" with your
 // available cash under it. An office you already lease opens as your HQ.
 import { useState } from 'preact/hooks';
 import { DEPARTMENTS } from '../../data/departments';
 import { DISTRICT_SPECS } from '../../data/districts';
+import { RUNWAY, TRAINING } from '../../config/balance';
 import * as cmd from '../../sim/commands';
+import { startingPayroll } from '../../sim/hq';
+import { monthsAfter } from '../../sim/runway';
 import type { DeptId, OfficeListing } from '../../sim/state';
-import { Card, Panel, Row, SectionTitle, Toggle } from '../components';
+import { Badge, Card, Panel, Row, SectionTitle, Toggle } from '../components';
 import { count, money, moneyFull } from '../format/format';
 import { HqPanel } from '../hq/HqPanel';
 import { addableDepts, floorDesks } from '../hq/officeSelectors';
@@ -33,6 +37,14 @@ export function OfficePanel(p: { listingId: string }) {
   return <Listing listing={listing} />;
 }
 
+/** Under this many months the runway is Critical (the last tier starts where Tight ends). */
+const RUNWAY_CRITICAL = RUNWAY.tiers.find((t) => t.tier === 'tight')!.minMonths;
+
+const monthsText = (months: number): string => {
+  const n = Math.round(months);
+  return n < 1 ? 'under a month' : `about ${n} month${n === 1 ? '' : 's'}`;
+};
+
 function Listing({ listing }: { listing: OfficeListing }) {
   const s = useGame();
   const sym = s.settings.currency;
@@ -49,6 +61,13 @@ function Listing({ listing }: { listing: OfficeListing }) {
         : s.company.cash < quote.total
           ? `Not enough cash: you need ${money(quote.total, sym)}.`
           : null);
+  // What the office adds to every week, and how long the cash would last with it.
+  const payroll = startingPayroll(s, picked, listing.desksPerFloor);
+  const weekly = listing.weeklyRent + payroll;
+  const months = blocker ? null : monthsAfter(s, quote.total, weekly);
+  const thin = months !== null && months < RUNWAY.gateMonths;
+  const trains = picked.includes('products') && s.training.generation === 0;
+  const lasts = months === null ? '' : monthsText(months);
   const toggle = (d: DeptId, on: boolean) =>
     setPicked(on ? [...picked, d] : picked.filter((x) => x !== d));
   const rent = () => {
@@ -73,6 +92,16 @@ function Listing({ listing }: { listing: OfficeListing }) {
       footer={
         <div class="stack office-footer">
           {blocker && <p class="office-blocker small">{blocker}</p>}
+          {thin && (
+            <p class="office-blocker small" role="status">
+              <Badge tone={months < RUNWAY_CRITICAL ? 'bad' : 'warn'}>Careful</Badge> This adds
+              about {money(weekly, sym)} a week. Our cash would last {lasts}
+              {trains
+                ? `, and a training run costs at least ${money(TRAINING.minWeekly, sym)} a week on top`
+                : ''}
+              . An office in profit first is safer.
+            </p>
+          )}
           <button
             type="button"
             class="btn btn-primary btn-block"
@@ -127,6 +156,10 @@ function Listing({ listing }: { listing: OfficeListing }) {
         <SectionTitle>Costs</SectionTitle>
         <Card>
           <Row label="Weekly rent" value={`${moneyFull(listing.weeklyRent, sym)} /week`} />
+          {payroll > 0 && (
+            <Row label="Teams, once hired" value={`about ${money(payroll, sym)} /week`} />
+          )}
+          {lasts && <Row label="Cash would last" value={lasts} tone={thin ? 'bad' : undefined} />}
           <Row label="Security deposit" value={`${moneyFull(quote.deposit, sym)} upfront`} />
           <Row
             label={`Fit-out (${picked.length} ${picked.length === 1 ? 'floor' : 'floors'})`}

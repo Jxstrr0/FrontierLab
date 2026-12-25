@@ -18,12 +18,23 @@ export interface RunwaySnapshot {
   tier: RunwayTier;
 }
 
-/** Average weekly net loss over the delegation's revenue window (0 if profitable). */
-export function weeklyBurn(state: GameState): number {
+/** Average weekly net income over the delegation's revenue window (0 before the first close). */
+function weeklyNet(state: GameState): number {
   const recent = state.history.weekly.slice(-X.revenueWeeks);
   if (recent.length === 0) return 0;
-  const income = recent.reduce((s, w) => s + w.netIncome, 0) / recent.length;
-  return Math.max(0, -income);
+  return recent.reduce((s, w) => s + w.netIncome, 0) / recent.length;
+}
+
+/** Average weekly net loss over the same window (0 if profitable). */
+export function weeklyBurn(state: GameState): number {
+  return Math.max(0, -weeklyNet(state));
+}
+
+/** Months of cash after spending `upfront` and taking on `weekly` more costs; null when it still turns a profit. */
+export function monthsAfter(state: GameState, upfront: number, weekly: number): number | null {
+  const burn = weekly - weeklyNet(state);
+  if (burn <= 0) return null;
+  return Math.max(0, state.company.cash - upfront) / burn / RUNWAY.weeksPerMonth;
 }
 
 /** The tier for a runway in months (null = no burn). Negative cash is Critical. */
