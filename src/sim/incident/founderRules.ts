@@ -1,5 +1,8 @@
-// The founder's desk (CONTENT §22b, 2026-10-30): eight small company cases for
-// a lab's first three years. Every case rolls at FOUNDER_DESK.baseP while the
+// The founder's desk (CONTENT §22b, 2026-10-30): small company cases for a
+// lab's first three years. In an ordinary game's first quarter one lands on each
+// of FOUNDER_DESK.earlyWeeks (earlyCase, 2026-12-25), four of them written for
+// it; a scenario or daily lab has no such schedule, so its medals hold. After
+// that every other case rolls at FOUNDER_DESK.baseP while the
 // desk is open (before untilWeek, with an open sales office, no founder case
 // pending and gapWeeks since the last), and fires once a game (its spec's
 // cooldown is INCIDENTS.onceWeeks). Numbers in incidentParams.ts.
@@ -10,11 +13,13 @@ import { bookRaise } from '../equityIpo';
 import { investorPool } from '../equityOffers';
 import { pushEvent } from '../events';
 import { clamp } from '../math';
+import { earn } from '../ledger';
+import type { Rng } from '../rng';
 import { clearManager, managerBaseSalary } from '../payReviews';
 import type { Branch, GameState } from '../state';
 import { privateValuation } from '../valuation';
 import { addEffect } from './effects';
-import { incidentScale, maybeNews, num, ratingHit, type IncidentRule } from './helpers';
+import { bumpMorale, incidentScale, maybeNews, num, ratingHit, type IncidentRule } from './helpers';
 
 const P = INCIDENT_PARAMS;
 const DESK_KEY = 'FOUNDER_DESK:company';
@@ -24,9 +29,13 @@ export const openBranches = (state: GameState): Branch[] =>
     .filter((b) => b.status === 'open')
     .sort((a, b) => (a.id < b.id ? -1 : 1));
 
-/** True while the founder's desk takes cases: early game, an open office, none pending, gap kept. */
+/** An ordinary game's first quarter: cases come on earlyWeeks instead of rolling. */
+const onSchedule = (state: GameState): boolean =>
+  !state.scenario && state.clock.week <= Math.max(...FOUNDER_DESK.earlyWeeks);
+
+/** True while the founder's desk rolls cases: early game past the first quarter's schedule, an open office, none pending, gap kept. */
 export function founderDeskOpen(state: GameState): boolean {
-  if (state.clock.week >= FOUNDER_DESK.untilWeek) return false;
+  if (state.clock.week >= FOUNDER_DESK.untilWeek || onSchedule(state)) return false;
   if (openBranches(state).length === 0) return false;
   if (state.incidents.active.some((i) => i.type in FOUNDER_RULES)) return false;
   return (state.incidents.cooldowns[DESK_KEY] ?? 0) <= state.clock.week;
@@ -205,16 +214,24 @@ const MANAGER_POACHED: IncidentRule = {
   },
 };
 
+/** Active rivals with an office in a city, by id. */
+const localRivals = (state: GameState, cityId: string) =>
+  Object.values(state.rivals)
+    .filter((r) => r.status === 'active' && r.cities.includes(cityId))
+    .sort((x, y) => (x.id < y.id ? -1 : 1));
+
 /** This week's compute bill at the burst premium, for a lab that runs on rented GPUs. */
 function burstBill(state: GameState): number {
   const c = P.CLOUD_OUTAGE;
   return Math.max(c.minBurst, state.compute.demandGpus * spotPrice(state) * c.burstPremium);
 }
 
+/** A lab with no GPUs of its own and customers to serve. */
+const rentsEverything = (state: GameState): boolean =>
+  ownedGpus(state) <= 0 && state.compute.demandGpus > 0;
+
 const CLOUD_OUTAGE: IncidentRule = {
-  // A lab with no GPUs of its own and customers to serve.
-  chance: (state) =>
-    deskChance(state, 'CLOUD_OUTAGE', ownedGpus(state) <= 0 && state.compute.demandGpus > 0),
+  chance: (state) => deskChance(state, 'CLOUD_OUTAGE', rentsEverything(state)),
   prepare(state, _scope, data) {
     data.burst = burstBill(state);
   },
@@ -259,6 +276,109 @@ const CAMPUS_CREDITS: IncidentRule = {
   },
 };
 
+const eachMorale = (state: GameState, delta: number): void => {
+  for (const b of openBranches(state)) bumpMorale(b, delta);
+};
+
+const RUSH_JOB: IncidentRule = {
+  prepare(state, _scope, data) {
+    data.fee = P.RUSH_JOB.fee * incidentScale(state);
+  },
+  costs: () => ({ take: 0, decline: 0 }),
+  onRaise: restDesk,
+  apply(state, inc, optionId) {
+    if (optionId !== 'take') return;
+    // atmFees is the ledger's bank-era name for other income.
+    earn(state, 'atmFees', num(inc.data, 'fee'));
+    eachMorale(state, P.RUSH_JOB.morale);
+  },
+};
+
+const TEAM_TIRED: IncidentRule = {
+  prepare(state, _scope, data) {
+    data.dinner = P.TEAM_TIRED.dinnerCost * incidentScale(state);
+  },
+  costs: (_s, _scope, data) => ({ rest: 0, dinner: num(data, 'dinner'), push: 0 }),
+  onRaise: restDesk,
+  apply(state, _inc, optionId) {
+    const t = P.TEAM_TIRED;
+    if (optionId === 'rest') {
+      eachMorale(state, t.restMorale);
+      ratingHit(state, 'company', 'service', t.restService, t.restWeeks);
+    } else eachMorale(state, optionId === 'dinner' ? t.dinnerMorale : t.pushMorale);
+  },
+};
+
+const BAD_REVIEW: IncidentRule = {
+  prepare(state, _scope, data) {
+    data.fix = P.BAD_REVIEW.fixCost * incidentScale(state);
+  },
+  costs: (_s, _scope, data) => ({ fix: num(data, 'fix'), reply: 0, leave: 0 }),
+  onRaise: restDesk,
+  apply(state, _inc, optionId, rng) {
+    const r = P.BAD_REVIEW;
+    if (optionId === 'fix') ratingHit(state, 'company', 'overall', r.fixOverall, r.fixWeeks);
+    else if (optionId === 'leave')
+      ratingHit(state, 'company', 'overall', r.leaveOverall, r.leaveWeeks);
+    else {
+      bumpAwareness(state, r.replyAwareness);
+      if (!rng.chance(r.replyBackfire)) return 'They liked the answer, and so did their readers.';
+      ratingHit(state, 'company', 'overall', r.replyOverall, r.replyWeeks);
+      return 'It read as an excuse, and people said so.';
+    }
+  },
+};
+
+const RIVAL_STUNT: IncidentRule = {
+  roll: (state, _scope, rng) => ({
+    rival: rng.pick(localRivals(state, state.world.currentCityId)).name,
+  }),
+  prepare(state, _scope, data) {
+    data.match = P.RIVAL_STUNT.matchCost * incidentScale(state);
+    data.ads = P.RIVAL_STUNT.adsCost * incidentScale(state);
+  },
+  costs: (_s, _scope, data) => ({ match: num(data, 'match'), ads: num(data, 'ads'), ignore: 0 }),
+  onRaise: restDesk,
+  apply(state, _inc, optionId) {
+    const r = P.RIVAL_STUNT;
+    if (optionId === 'ads') bumpAwareness(state, r.adsAwareness);
+    else if (optionId === 'match')
+      addEffect(state, 'takeup', 'company', r.matchTakeup, r.matchWeeks, r.product);
+    else addEffect(state, 'takeup', 'company', r.ignoreTakeup, r.ignoreWeeks, r.product);
+  },
+};
+
+const always = () => true;
+/**
+ * What the first quarter's schedule draws from, and when each case makes sense.
+ * Left to the later rolls: the angel (a new lab's cheque is tiny for the stake),
+ * the poached manager (you have only just hired one), and the viral demo, the
+ * feature request and the hackathon (so early, their lift pushed the first
+ * year's ARR past its §25 target).
+ */
+const EARLY_CASES: Record<string, (state: GameState) => boolean> = {
+  PRESS_INTERVIEW: always,
+  CLOUD_OUTAGE: rentsEverything,
+  CAMPUS_CREDITS: always,
+  RUSH_JOB: always,
+  TEAM_TIRED: always,
+  BAD_REVIEW: always,
+  RIVAL_STUNT: (state) => localRivals(state, state.world.currentCityId).length > 0,
+};
+
+/**
+ * The case due this week in an ordinary game's first quarter, if any: none
+ * without an office serving customers, or with a founder case still open.
+ */
+export function earlyCase(state: GameState, rng: Rng): string | undefined {
+  if (!onSchedule(state) || !FOUNDER_DESK.earlyWeeks.includes(state.clock.week)) return undefined;
+  if (!openBranches(state).some((b) => b.customers > 0)) return undefined;
+  if (state.incidents.active.some((i) => i.type in FOUNDER_RULES)) return undefined;
+  const had = (type: string) => state.incidents.cooldowns[`${type}:company`] !== undefined;
+  const fresh = Object.keys(EARLY_CASES).filter((type) => !had(type) && EARLY_CASES[type]!(state));
+  return fresh.length > 0 ? rng.pick(fresh) : undefined;
+}
+
 export const FOUNDER_RULES: Record<string, IncidentRule> = {
   VIRAL_DEMO,
   FEATURE_REQUEST,
@@ -268,4 +388,8 @@ export const FOUNDER_RULES: Record<string, IncidentRule> = {
   CLOUD_OUTAGE,
   HACKATHON,
   CAMPUS_CREDITS,
+  RUSH_JOB,
+  TEAM_TIRED,
+  BAD_REVIEW,
+  RIVAL_STUNT,
 };
