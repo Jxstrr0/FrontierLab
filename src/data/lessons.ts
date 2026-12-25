@@ -527,7 +527,7 @@ export const OTHER_TIPS = {
   },
   'modal-incident': {
     title: 'Incidents',
-    line: 'Something has gone wrong. Each choice has a cost and a consequence; pick one. An office manager can handle sales office troubles for you.',
+    line: 'Something needs a decision from you. Each choice has a cost and a consequence; pick one. An office manager can handle sales office troubles for you.',
   },
   'modal-training': {
     title: 'A question from training',

@@ -14,6 +14,7 @@ import * as cmd from '../../sim/commands';
 import type { DeptId } from '../../sim/state';
 import { Card, Icon, LabMedallion, Panel, type Tab } from '../components';
 import { LayerMedallion } from '../map/LayerIcon';
+import { focusPin } from '../map/MapView';
 import { act, closePanel, openPanel, useGame } from '../store';
 import { AddFloorSheet } from './AddFloorSheet';
 import { deptAdvisor } from './deptSelectors';
@@ -135,6 +136,7 @@ function NoHq() {
   const s = useGame();
   const showOffices = () => {
     act(cmd.setSettings, { layers: { ...s.settings.layers, offices: true } });
+    focusPin(s, 'office');
     closePanel();
   };
   return (

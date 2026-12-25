@@ -86,7 +86,7 @@ export const TUTORIAL_STEPS: Record<TutorialStepId, TutorialStepText> = {
     idle: 'Drag or pinch the map to find a $ storefront, or open Layers and choose List view.',
     lines: {
       'open-lot':
-        "Hi, I'm {guide}. Our seed money is in, top left. First we need a sales office: tap any $ on the map.",
+        "Hi, I'm {guide}. Our seed money is in, top left. First we need a sales office: tap the gold marker in the ring.",
     },
   },
   build: {

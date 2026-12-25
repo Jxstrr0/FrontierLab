@@ -6,6 +6,7 @@ import { generateCityMap } from '../../src/art/citygen';
 import { roofAnchor } from '../../src/art/iso';
 import { CLUSTER_RADIUS_PX } from '../../src/config/mapView';
 import { CITIES } from '../../src/data/cities';
+import { CHAPTERS } from '../../src/data/lessons';
 import { LEASE_ONLY_KEY, MAP_LAYER_IDS, MAP_LAYERS } from '../../src/data/mapLayers';
 import * as cmd from '../../src/sim/commands';
 import { newGame } from '../../src/sim/newGame';
@@ -251,5 +252,22 @@ describe('Stage 6 pins', () => {
     const ib = buildPins(s, map, lots).filter((p) => p.kind === 'investmentBank');
     expect(ib.map((p) => p.label.split(',')[0])).toEqual(['Ashgrove Capital']);
     expect(ib[0]!.icon).toBe('investmentBanks');
+  });
+});
+
+describe('guides that point at the map', () => {
+  it('names a real kind of pin for each place, so the map can glide to it', () => {
+    const s = newGame({ seed: 42, cityId: 'cal' });
+    const lots = Object.values(s.world.lots);
+    const offices = Object.values(s.world.officeListings);
+    const sites = Object.values(s.world.sites);
+    const map = generateCityMap(CITIES.cal!, 42, lots, { offices, sites });
+    const kinds = new Set<string>(buildPins(s, map, lots).map((p) => p.kind));
+    const wanted = Object.values(CHAPTERS)
+      .flatMap((c) => c.steps.flatMap((st) => Object.keys(st.lines)))
+      .filter((k) => k.startsWith('pin-'))
+      .map((k) => k.slice(4));
+    expect(wanted.length).toBeGreaterThan(0);
+    for (const k of wanted) expect(kinds, k).toContain(k);
   });
 });

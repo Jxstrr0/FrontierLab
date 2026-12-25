@@ -639,7 +639,7 @@ Led by your first office manager in a bar with their portrait, name, step and li
 
 ### 27.1 Part 1: Seed to first contract
 Runs from the seed round (your starting cash) to the first enterprise contract, about two minutes for a new player. Steps, in `TUTORIAL_ORDER` (each skipped when there's nothing to do, e.g. every sales office already has a manager):
-1. Find a storefront (the seed round is your cash, top left; tap a $)
+1. Find a storefront (the seed round is your cash, top left; tap a gold marker)
 2. Build a sales office (one per city)
 3. Open the doors (close the panel, tap play, fit-out takes the week; the "Open" card, then the first weekly results, Continue)
 4. Set the Plus price (the office's Products tab → Plans; monthly plans are ARR)
@@ -653,7 +653,7 @@ The clock starts at step 3, so the first office opens within a minute. The first
 
 ### 27.2 Part 2: Growing the lab
 After Part 1 is finished or skipped, with Settings → Guides on (the default), and from week 4 (`GUIDES.firstWeek`), so a few weeks of plain play come first:
-- **Guides** start on the map, one at a time in this order, when a mechanic opens up, and pause the clock. Each has a "Skip guide" button and a step count; a step that ends on reading shows "Got it".
+- **Guides** start on the map, one at a time in this order, when a mechanic opens up, and pause the clock. Each has a "Skip guide" button and a step count; a step that ends on reading shows "Got it". A step about a place on the map glides the map to its nearest pin, so it is never off screen; with that layer switched off the bar sits at the top, clear of the Layers button.
 
   | Guide | Starts when | Steps |
   |---|---|---|

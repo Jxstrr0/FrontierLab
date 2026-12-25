@@ -10,6 +10,8 @@ import { CHAPTERS, LESSON_TEXT, tipText } from '../../data/lessons';
 import { TUTORIAL, TUTORIAL_TEXT } from '../../data/tutorial';
 import type { AvatarSpec } from '../../sim/state';
 import { Portrait } from '../components/Portrait';
+import { focusPin } from '../map/MapView';
+import type { PinKind } from '../map/pins';
 import { modal, panel, sheet, useGame } from '../store';
 import { acceptTutorial, finishTutorial, skipTutorial, tutorialMemo } from './controller';
 import { ackChapterStep, chapterMemo, dismissTip, skipChapter, tipShown } from './lessonController';
@@ -18,6 +20,9 @@ import { guideOf, observe, observeLessons } from './observe';
 import { RingTracker, type Dock, type Target } from './ring';
 import { guidance } from './steps';
 import './tutorial.css';
+
+/** Guide targets that are pins on the map: this, then the pin's kind. */
+const PIN = 'pin-';
 
 const FALLBACK_AVATAR: AvatarSpec = {
   head: 1,
@@ -95,10 +100,18 @@ function LessonOverlay(p: { who: Who }) {
   const s = useGame();
   const tip = tipShown.value;
   const memo = chapterMemo.value;
+  const o = memo ? observeLessons(s, panel.value, modal.value, sheet.value) : undefined;
+  const g = memo && o ? chapterGuidance(memo, o) : undefined;
+  // A step about a place on the map brings the map to it, once: it may be off the screen.
+  const onMap = !panel.value && !modal.value && !sheet.value;
+  const pin = onMap
+    ? g?.targets.find((t) => t.key.startsWith(PIN))?.key.slice(PIN.length)
+    : undefined;
+  useEffect(() => {
+    if (pin) focusPin(s, pin as PinKind);
+  }, [memo?.id, memo?.step, pin]);
   // A popup the guide isn't about hides it until you've dealt with it; its own tip may show.
-  if (memo && !modal.value) {
-    const o = observeLessons(s, panel.value, modal.value, sheet.value);
-    const g = chapterGuidance(memo, o);
+  if (memo && g && !modal.value) {
     const total = CHAPTERS[memo.id].steps.length;
     const steps = total > 1 ? ` · ${memo.step + 1} of ${total}` : '';
     return (
@@ -107,6 +120,8 @@ function LessonOverlay(p: { who: Who }) {
         meta={`${LESSON_TEXT.meta} · ${g.title}${steps}`}
         targets={g.targets}
         idle={g.idle}
+        // With the place's layer off, the way there is the Layers button at the foot of the map.
+        idleDock={pin ? 'top' : 'bottom'}
         onSkip={skipChapter}
         skipLabel={LESSON_TEXT.skip}
       >
