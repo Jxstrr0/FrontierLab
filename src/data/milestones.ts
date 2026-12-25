@@ -196,8 +196,8 @@ export const MILESTONES: MilestoneSpec[] = [
   {
     id: 'first_model',
     title: 'First trained model',
-    goal: 'Finish a training run and ship your first model generation.',
-    line: '{bank} shipped its first trained model.',
+    goal: 'Finish training a model of your own.',
+    line: '{bank} has finished training its first model. Next, it has to ship.',
     news: true,
   },
   {
@@ -217,7 +217,7 @@ export const MILESTONES: MilestoneSpec[] = [
   {
     id: 'leaderboard_top',
     title: 'Top of the leaderboard',
-    goal: 'Beat every rival model on the benchmark leaderboard.',
+    goal: 'Beat every rival model with one you trained.',
     line: '{bank} holds the best model on the benchmark leaderboard.',
     news: true,
   },

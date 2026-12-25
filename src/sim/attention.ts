@@ -16,6 +16,7 @@ import { hasExecFloor } from './execSeats';
 import { behindBy, lag, lagSignups } from './danger';
 import { modelToJudge } from './modelEval';
 import type { Branch, GameState } from './state';
+import { runwaySnapshot } from './runway';
 import { pauseBlock } from './safety';
 
 export type AttentionTone = 'bad' | 'warn' | 'info';
@@ -135,6 +136,20 @@ export function attentionItems(state: GameState): AttentionItem[] {
       title: `Cash covers ${cover < 1 ? 'under 1 week' : `${Math.floor(cover)} week${Math.floor(cover) === 1 ? '' : 's'}`} of costs`,
       detail:
         'Wages, rent and salaries would use it up in that time; hold off on builds until there is more cover.',
+      route: { kind: 'company' },
+    });
+  }
+
+  // Losing money with little runway left: cash still covers a few weeks of costs, but not for long.
+  const runway = runwaySnapshot(state);
+  if (runway.tier === 'critical' && !items.some((i) => i.id === 'cash')) {
+    const months = Math.max(1, Math.round(runway.months ?? 0));
+    items.push({
+      id: 'cash',
+      tone: 'warn',
+      weight: 64,
+      title: `Cash runs out in about ${months} month${months === 1 ? '' : 's'}`,
+      detail: 'At the last few weeks’ losses. Raise money at an investment bank, or spend less.',
       route: { kind: 'company' },
     });
   }

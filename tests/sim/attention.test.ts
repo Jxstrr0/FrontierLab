@@ -46,6 +46,18 @@ describe('attention items', () => {
     expect(attentionItems(s)[0]).toMatchObject({ id: 'cash', tone: 'bad' });
   });
 
+  it('says when losses leave little runway, even with weeks of cover in hand', () => {
+    const { s } = openBank();
+    s.history.weekly.length = 0;
+    s.history.weekly.push({ revenue: 10_000, netIncome: -10_000 } as never);
+    s.company.cash = 260_000; // 13 weeks of costs, 26 of losses: 6 months
+    expect(attentionItems(s).find((i) => i.id === 'cash')).toBeUndefined();
+    s.company.cash = 200_000;
+    expect(attentionItems(s).filter((i) => i.id === 'cash')).toMatchObject([
+      { tone: 'warn', title: 'Cash runs out in about 5 months' },
+    ]);
+  });
+
   it('points at empty seats and switched-off delegations once there is an Executive floor', () => {
     const s = execGame();
     expect(attentionItems(s).find((i) => i.id === 'seats')?.route).toEqual({

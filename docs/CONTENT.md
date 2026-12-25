@@ -698,7 +698,7 @@ Announced in the paper 4 weeks before. Active for 4 weeks (was 2 and 1 until 202
 | first_model | First trained model | `training.generation` ≥ 1 | ✓ |
 | big_contract | A million-dollar contract | one of your enterprise contracts is worth ≥ $1M a year | |
 | full_research_team | A full research team | `RESEARCHERS.maxTeam` (8) researchers employed | |
-| leaderboard_top | Top of the leaderboard | your model's quality beats the best rival model's (§16.12) | ✓ |
+| leaderboard_top | Top of the leaderboard | a model you trained is in service and beats the best rival model's quality (§16.12) | ✓ |
 | owned_compute_quarter | Compute independence | 13 weeks in a row with owned GPUs (data centers and power deals) ≥ demand, demand > 0 (`compute.ownedStreak`) | ✓ |
 | model_gen_5 | Fifth generation | `training.generation` ≥ 5 | ✓ |
 | safety_strong_2y | Two years of Strong safety | Strong tier held 104 weeks in a row (`company.tierWeeks` + 1 ≥ 104) | ✓ |

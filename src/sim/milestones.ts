@@ -65,10 +65,11 @@ const REACHED: Record<string, (s: GameState) => boolean> = {
   // AI milestones (2026-10-27)
   first_model: (s) => s.training.generation >= 1,
   model_gen_5: (s) => s.training.generation >= MILESTONE_GOALS.modelGeneration,
-  // Your model beats every rival's (§16.12); needs at least one rival model to beat.
+  // A model you trained beats every rival's (§16.12); the rented one a lab opens with doesn't count.
   leaderboard_top: (s) => {
     const best = bestRivalModel(s);
-    return best !== undefined && modelQuality(activeModel(s)) > best;
+    const mine = activeModel(s);
+    return best !== undefined && mine.source === 'trained' && modelQuality(mine) > best;
   },
   full_research_team: (s) => yourResearchers(s).length >= RESEARCHERS.maxTeam,
   // tierWeeks is 0 on the week the tier is entered, so +1 counts that week too.
