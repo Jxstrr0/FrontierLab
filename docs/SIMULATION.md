@@ -755,7 +755,7 @@ Late-game builds (`FRONTIER_PROJECTS`, `src/data/frontierProjects.ts`, `src/sim/
 - **Balance check (seed 42, steady, 15 years):** the strategy starts a project once cash is twice its price; Lodestar finishes in year 7, Meridian in year 13, the model reaches quality 12, and year-15 cash is $11.5B (was $14.8B).
 
 ### 16.15 Model launches
-A trained model's first switch-on (`activateModel`, by you, the CPO or a strategy) is its **launch** (`src/sim/modelLaunch.ts`, `MODEL_LAUNCH`). Let `gain` = quality of the new model − quality of the one it replaces (floored at 0).
+A trained model's first switch-on (`activateModel`, by you, the CPO or a strategy) is its **launch** (`src/sim/modelLaunch.ts`, `MODEL_LAUNCH`). Let `gain` = quality of the new model − quality of the one it replaces (floored at 0). A model switched on earlier the same week never reached a customer, so the gain counts from the better of it and the one before it, and the blend (§16.7) runs from the one before.
 - **Hype headroom** `h0 = min(0.12, 0.02 + 0.05 × gain)` is added to price headroom (§16.7): `headroom = 1 + 0.04 × (quality − bar) + h(t)`, with `h(t) = h0 × max(0, 1 − (week − from) / 13)` and `from` = the launch week, or the end of the last agency launch campaign if later. It applies only while the launched model is the AI model.
 - **Awareness** at every open sales office + `min(0.12, 0.02 + 0.04 × gain)`, once.
 - **Rival answer:** if the new model beats the best rival model, every active rival cuts its plan prices by `rivalCut` (5%) in each of its cities where you have an open office, as a price-war bump (§18.6; capped at 20%, fading 0.5 points a week once no price war holds it).

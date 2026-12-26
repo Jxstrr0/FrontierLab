@@ -8,6 +8,7 @@ import type { GameState, UnderwritingModel } from '../state';
 import {
   customFigures,
   mixProblem,
+  modelQuality,
   normalizeMix,
   packagedModel,
   type ModelSource,
@@ -23,8 +24,15 @@ export function activateModel(state: GameState, modelId: string): CommandResult 
   const job = u.models[modelId]!.eval?.job;
   if (job)
     return fail(`${u.models[modelId]!.name} is still in the lab: ${job.weeksLeft} weeks to go.`);
-  const prevId = u.activeModelId;
-  u.switching = { fromId: prevId, weeksLeft: MODEL_SWITCH_WEEKS };
+  // A switch made earlier this week never reached a customer: they still have the
+  // model before it, so this one starts from there (and going back to it is no switch).
+  const skipped = u.switching?.weeksLeft === MODEL_SWITCH_WEEKS;
+  const fromId = skipped ? u.switching!.fromId : u.activeModelId;
+  // A launch is judged against the better of the two, so a detour never makes it bigger.
+  const score = (id: string) => (u.models[id] ? modelQuality(u.models[id]) : 0);
+  const prevId = score(fromId) > score(u.activeModelId) ? fromId : u.activeModelId;
+  if (fromId === modelId) delete u.switching;
+  else u.switching = { fromId, weeksLeft: MODEL_SWITCH_WEEKS };
   u.activeModelId = modelId;
   // §16.15: the first switch to a trained model is its launch.
   const m = u.models[modelId]!;
