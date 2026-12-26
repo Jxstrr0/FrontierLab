@@ -59,23 +59,25 @@ export function StorefrontPanel(p: { lotId: string }) {
           {dcBlocker && dcBlocker !== blocker && (
             <p class="storefront-blocker small">Data centre: {dcBlocker}</p>
           )}
-          <button
-            type="button"
-            class="btn btn-primary btn-block"
-            disabled={!!blocker}
-            onClick={() => openPanel({ type: 'build', lotId: lot.id })}
-            data-tutorial="build-branch"
-          >
-            Build sales office
-          </button>
-          <button
-            type="button"
-            class="btn btn-secondary btn-block"
-            disabled={!!dcBlocker}
-            onClick={() => openPanel({ type: 'buildDataCenter', lotId: lot.id })}
-          >
-            Build data centre
-          </button>
+          <div class="storefront-actions">
+            <button
+              type="button"
+              class="btn btn-primary btn-block"
+              disabled={!!blocker}
+              onClick={() => openPanel({ type: 'build', lotId: lot.id })}
+              data-tutorial="build-branch"
+            >
+              Build sales office
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary btn-block"
+              disabled={!!dcBlocker}
+              onClick={() => openPanel({ type: 'buildDataCenter', lotId: lot.id })}
+            >
+              Build data centre
+            </button>
+          </div>
         </div>
       }
     >
