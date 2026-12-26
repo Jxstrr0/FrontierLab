@@ -217,7 +217,7 @@ export class RingTracker {
     const barTop = bar ? bar.getBoundingClientRect().top : 0;
     for (const [sel, prop] of Object.entries(BOTTOM_PADS)) {
       const content = bar ? document.querySelector(sel) : null;
-      // Padding sits inside the content box, so its bottom (and this measure) stays put.
+      // The room is made inside the scroll (tutorial.css), so the box's bottom (and this measure) stays put.
       const overlap = content ? Math.round(content.getBoundingClientRect().bottom - barTop) : 0;
       const want = overlap > 0 ? overlap + MODAL_GAP : 0;
       if (want === (this.bottomPads[sel] ?? 0)) continue;

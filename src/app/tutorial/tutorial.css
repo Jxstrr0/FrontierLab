@@ -161,12 +161,15 @@
 }
 
 /* ring.ts measures how far the bottom bar covers an open panel's or sheet's
-   content, so their last cards can scroll up out from under it. */
-#app:has(.tut-bar.is-bottom) .panel-content {
-  padding-bottom: calc(
-    var(--space-6) + var(--safe-bottom) + var(--tut-panel-pad, 0px) / var(--ui-zoom, 1)
-  );
+   content, so their last cards can scroll up out from under it. A block at the
+   end of the scroll, not padding: padding taller than the space there is (a
+   phone sideways) would stretch the box and push the tabs off the screen. */
+#app:has(.tut-bar.is-bottom) .panel-content::after,
+#app:has(.tut-bar.is-bottom) .sheet-content::after {
+  content: '';
+  display: block;
+  height: calc(var(--tut-panel-pad, 0px) / var(--ui-zoom, 1));
 }
-#app:has(.tut-bar.is-bottom) .sheet-content {
-  padding-bottom: calc(var(--space-4) + var(--tut-sheet-pad, 0px) / var(--ui-zoom, 1));
+#app:has(.tut-bar.is-bottom) .sheet-content::after {
+  height: calc(var(--tut-sheet-pad, 0px) / var(--ui-zoom, 1));
 }
