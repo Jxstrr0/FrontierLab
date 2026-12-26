@@ -9,6 +9,7 @@ import { investmentBanksIn } from '../../src/data/investmentBanks';
 import { MILESTONES } from '../../src/data/milestones';
 import { companyArr, countedArr } from '../../src/sim/arr';
 import * as cmd from '../../src/sim/commands';
+import { listPendingIpo } from '../../src/sim/equityIpo';
 import { loanSpread } from '../../src/sim/corporateDebt';
 import { advanceWeeks } from '../../src/sim/engine';
 import { ipoChecklist, placementQuote } from '../../src/sim/equityOffers';
@@ -20,6 +21,7 @@ import { scenarioStanding } from '../../src/sim/scenarioGoal';
 import { newDailyGame } from '../../src/sim/scenarios';
 import type { GameState } from '../../src/sim/state';
 import { privateValuation } from '../../src/sim/valuation';
+import { BANK, eligibleBank } from '../helpers/markets';
 import { openScriptedBranch } from '../helpers/scenario';
 
 /** One office, 40 weeks in. */
@@ -106,6 +108,16 @@ describe('what counted ARR decides', () => {
     expect(rule().label).toContain('13-week average');
     closedAt(s, IPO.minArr);
     expect(rule().ok).toBe(true);
+  });
+
+  it('not the listing of an IPO already launched, unless today’s ARR is under the line too', () => {
+    const s = eligibleBank();
+    expect(cmd.launchIpo(s, BANK, 0.25).ok).toBe(true);
+    closedAt(s, IPO.minArr / 2);
+    const fallen = structuredClone(s);
+    expect(listPendingIpo(s)).toBe(true);
+    setTodayArr(fallen, IPO.minArr / 2);
+    expect(listPendingIpo(fallen)).toBe(false);
   });
 
   it('a daily medal', () => {

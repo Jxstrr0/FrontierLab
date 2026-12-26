@@ -3,9 +3,11 @@
 // and listing a pending IPO at the quarter-end tick: eligibility re-checked,
 // the float issued to public shareholders, the first-day pop rolled from the
 // investment bank's range (stream `equity`), and a ticker and exchange set.
+import { IPO } from '../config/balance';
 import { EXCHANGES } from '../data/stocks';
 import { INVESTMENT_BANKS } from '../data/investmentBanks';
 import type { EquityQuote } from './equityOffers';
+import { companyArr } from './arr';
 import { ipoChecklist } from './equityOffers';
 import { pushEvent } from './events';
 import { postCash } from './ledger';
@@ -79,7 +81,12 @@ export function listPendingIpo(state: GameState): boolean {
   const ipo = stock.ipo;
   if (!ipo) return false;
   delete stock.ipo;
-  const failed = ipoChecklist(state).find((r) => !r.ok);
+  // The launch passed on counted ARR (§10.7), which is what stops a price jump. Listing day turns
+  // the ARR rule down only if today's ARR is under the line as well, so nobody is refused because
+  // the 13-week window moved, and an IPO launched before that rule lists as it would have.
+  const failed = ipoChecklist(state).find(
+    (r) => !r.ok && !(r.id === 'arr' && companyArr(state) >= IPO.minArr),
+  );
   const bankName = state.meta.bankName;
   if (failed) {
     const reason = `${failed.label} (now ${failed.detail}).`;

@@ -970,7 +970,7 @@ The finish line: the first model that can do research on its own. It is the last
   - not in a Recession, unless runway is Strong (§15)
 - **Choices:** float 10–40% as new shares, and the investment bank (fee 4.0–6.5%; quality sets the first-day pop of 0–25%).
 - **Offer price:** `max(BVPS, ARR × multiple ÷ shares) × 0.9` (§19.2).
-- **Listing:** at the next quarter-end tick, with a news event. Eligibility is checked again then; if it fails the IPO is withdrawn.
+- **Listing:** at the next quarter-end tick, with a news event. Eligibility is checked again then; if it fails the IPO is withdrawn. The ARR rule fails on listing day only when today's ARR is under the line too: the launch already passed on counted ARR, so nobody is refused because the 13-week window moved, and an IPO launched in an older version lists as it would have.
 - **Float:** the float % is the public's share after listing: new shares = outstanding × f ÷ (1 − f). The ticker comes from your monogram; the exchange is your home country's.
 
 ### 19.5 Your lab while public
