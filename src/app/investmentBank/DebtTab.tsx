@@ -3,6 +3,7 @@
 // (CreditLineCard.tsx), and every loan and line you owe with early repayment.
 // Corporate cash, never deposits. A bank lends to labs with a sales office in
 // its city. Loans taken from rival labs in older saves show here to repay.
+import { ARR_COUNTS } from '../../data/arrRule';
 import { CORPORATE_LENDING, WEEKS_PER_YEAR } from '../../config/balance';
 import { CITIES } from '../../data/cities';
 import { INVESTMENT_BANKS } from '../../data/investmentBanks';
@@ -46,8 +47,8 @@ export function DebtTab(p: { siteId: string }) {
       <SectionTitle>Venture debt</SectionTitle>
       {near && (
         <p class="muted small">
-          Fixed-rate term loans, priced on your runway and ARR and paid back weekly. Corporate debt
-          is capped at {CORPORATE_LENDING.maxEquityShare * 100}% of equity: room for{' '}
+          Fixed-rate term loans, priced on your runway and ARR ({ARR_COUNTS}) and paid back weekly.
+          Corporate debt is capped at {CORPORATE_LENDING.maxEquityShare * 100}% of equity: room for{' '}
           {money(loanRoom(s), sym)} more. New offers every {CORPORATE_LENDING.refreshWeeks} weeks.
         </p>
       )}

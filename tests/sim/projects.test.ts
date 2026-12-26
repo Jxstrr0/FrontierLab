@@ -20,11 +20,13 @@ import { safetyExposure } from '../../src/sim/safety';
 import { migrations } from '../../src/sim/save/migrations';
 import type { GameState } from '../../src/sim/state';
 import { activeModel } from '../../src/sim/underwriting';
+import { holdArr } from '../helpers/markets';
 
 const game = () => newGame({ seed: 42, cityId: 'cal' });
 /** Gives the lab `arr` of ARR through a stand-in partnership balance. */
 const withArr = (s: GameState, arr: number) => {
   (s.partnerships as Record<string, unknown>).probe = { balance: arr };
+  holdArr(s);
 };
 
 describe('starting a project', () => {

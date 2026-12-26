@@ -87,7 +87,7 @@ const TRAINING_HERE =
 const RACE_HERE =
   'Every lab is heading for the Threshold: the first model that can do research on its own. The first lab there wins the race. A better model moves a lab along; fall well behind and customers leave. Our own next step is under the road. Close this when you’ve had a look.';
 const IPO_HERE =
-  'An IPO sells part of the lab on the stock market for fresh money. Investors price us on ARR and how fast it grows. After it, the board votes on your pay and dividends. There’s no rush. Close this when you’ve had a look.';
+  'An IPO sells part of the lab on the stock market for fresh money. Investors price us on how fast we grow and on ARR, the lower of today’s and its 13-week average. After it, the board votes on your pay and dividends. There’s no rush. Close this when you’ve had a look.';
 const RAISE_HERE =
   'A private placement sells new shares to an investment fund for cash: the lab gets money, you keep a smaller stake. Rounds are few and spaced weeks apart, so raise before cash runs short, not after. Close this when you’ve had a look.';
 /** The two money guides share their steps; only the opening line differs. */

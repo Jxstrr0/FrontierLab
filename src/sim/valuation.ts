@@ -4,7 +4,7 @@
 // The private valuation per share is that value with a private discount; the
 // public price model lives in equityPrice.ts.
 import { PRIVATE_VALUATION, QUARTERS_PER_YEAR, VALUATION } from '../config/balance';
-import { companyArr } from './arr';
+import { countedArr } from './arr';
 import { balanceSheet } from './balanceSheet';
 import { dpow } from './detmath';
 import { clamp } from './math';
@@ -58,14 +58,14 @@ export function multipleFor(growth: number, lead: number): number {
   );
 }
 
-/** §19.2: what the business is worth per share: ARR × multiple, never below book value. */
+/** §19.2: what the business is worth per share: counted ARR × multiple, never below book value. */
 export function fundamentalPerShare(
   state: GameState,
   equity = balanceSheet(state).equity,
   discount = 1,
 ): number {
   const shares = Math.max(1, state.company.sharesOutstanding);
-  const byRevenue = (companyArr(state) * revenueMultiple(state) * discount) / shares;
+  const byRevenue = (countedArr(state) * revenueMultiple(state) * discount) / shares;
   return Math.max(0, bookValuePerShare(state, equity), byRevenue);
 }
 

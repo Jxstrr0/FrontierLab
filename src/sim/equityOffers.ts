@@ -3,6 +3,7 @@
 // fee, plus the IPO eligibility checklist. Read by the Equity tab (as
 // selectors) and by the commands in commands/marketsEquity.ts, so the screen
 // and the action always agree.
+import { ARR_COUNTS } from '../data/arrRule';
 import { toCurrency } from '../data/settingsOptions';
 import { IPO, PLACEMENT, SECONDARY } from '../config/balance';
 import { INVESTMENT_BANKS } from '../data/investmentBanks';
@@ -12,7 +13,7 @@ import { clamp } from './math';
 import { hashSeed, rngFromState } from './rng';
 import type { GameState } from './state';
 import { homeCountry } from './homeCountry';
-import { companyArr } from './arr';
+import { countedArr } from './arr';
 import { runwaySnapshot } from './runway';
 import { fundamentalPerShare, privateValuation } from './valuation';
 
@@ -95,7 +96,7 @@ const money = (state: GameState, x: number) => {
 
 /** §19.4 eligibility, one row per rule. */
 export function ipoChecklist(state: GameState): EligibilityRule[] {
-  const arr = companyArr(state);
+  const arr = countedArr(state);
   const recent = state.history.quarterly.slice(-IPO.profitableQuarters);
   const profitable = recent.filter((q) => q.netIncome > 0).length;
   const kPrime = state.hq.coverage.finance?.kPrime ?? 1;
@@ -105,7 +106,7 @@ export function ipoChecklist(state: GameState): EligibilityRule[] {
   return [
     {
       id: 'arr',
-      label: `ARR of at least ${money(state, IPO.minArr)}`,
+      label: `ARR of at least ${money(state, IPO.minArr)} (${ARR_COUNTS})`,
       ok: arr >= IPO.minArr,
       detail: money(state, arr),
     },

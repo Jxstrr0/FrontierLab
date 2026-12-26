@@ -10,7 +10,7 @@ import { boardCapitalReview, capitalSurplus } from '../../src/sim/incident/capit
 import { optionBlocker } from '../../src/sim/incidents';
 import { FOUNDER_ID, sharesHeld } from '../../src/sim/shares';
 import type { GameState, Incident } from '../../src/sim/state';
-import { identityGap, publicBank } from '../helpers/markets';
+import { holdArr, identityGap, publicBank } from '../helpers/markets';
 
 const review = (s: GameState): Incident | undefined =>
   s.incidents.active.find((i) => i.type === 'CAPITAL_REVIEW');
@@ -79,6 +79,7 @@ describe('the capital review', () => {
     const inc = review(s)!;
     expect(optionBlocker(s, inc, 'project')).toBeDefined();
     (s.partnerships as Record<string, unknown>).probe = { balance: 1e12 };
+    holdArr(s);
     expect(optionBlocker(s, inc, 'project')).toBeUndefined();
     expect(resolveIncident(s, inc.id, 'project').ok).toBe(true);
     expect(s.projects.active?.id).toBe('lodestar');

@@ -1313,6 +1313,10 @@ export const DELEGATE = {
   marketingHorizon: 26,
 } as const;
 
+// ─── ARR THAT COUNTS (§10.7) ──────────────────────────────────────────────────
+/** Weeks in the ARR average that decides things: the lower of it and today's ARR counts. */
+export const ARR_AVERAGE_WEEKS = 13;
+
 // ─── HISTORY ──────────────────────────────────────────────────────────────────
 export const WEEKLY_HISTORY = 260;
 export const EVENT_LOG_WEEKS = 8;

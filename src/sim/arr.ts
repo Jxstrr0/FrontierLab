@@ -3,6 +3,7 @@
 // × price × billing periods; usage books hold a year of usage at today's price;
 // partnership mini-books hold their seats' ARR; enterprise contracts add their
 // yearly value (C5b), and so do public tenders won (§11.7).
+import { ARR_AVERAGE_WEEKS } from '../config/balance';
 import { isRecurring } from '../data/products';
 import { productSpec } from './products';
 import { officeContractArr } from './contracts';
@@ -26,4 +27,21 @@ export function companyArr(state: GameState): number {
     if (b.status !== 'closed') total += branchArr(state, b);
   for (const p of Object.values(state.partnerships)) total += p.balance;
   return total;
+}
+
+/**
+ * §10.7: the ARR that decides things (medals, share sales, the valuation, the IPO rule): the lower
+ * of today's and its average over the last ARR_AVERAGE_WEEKS weekly closes, so a price nobody has
+ * had time to leave can't carry it. Weeks before the lab opened count as nothing; a week an old
+ * save closed without an ARR figure is left out of the average.
+ */
+export function countedArr(state: GameState): number {
+  let weeks = ARR_AVERAGE_WEEKS;
+  let sum = 0;
+  for (const w of state.history.weekly.slice(-ARR_AVERAGE_WEEKS)) {
+    if (w.totals.arr === undefined) weeks -= 1;
+    else sum += w.totals.arr;
+  }
+  const today = companyArr(state);
+  return weeks > 0 ? Math.min(today, sum / weeks) : today;
 }

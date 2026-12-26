@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { checksum, serialize } from '../../src/sim/save/serialize';
 import { runScript } from '../helpers/scenario';
 
-const SNAPSHOT = '0a28f945a3614c';
+const SNAPSHOT = '03a10de16f3f3c';
 
 describe('determinism', () => {
   it('produces identical state for the same seed and commands', () => {

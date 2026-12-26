@@ -1,7 +1,7 @@
 // A scenario's goal (race update R6, SIMULATION §27): what it is judged on, how
 // the lab stands today, and the verdict at the deadline.
 import { DAILY, SCENARIO } from '../config/balance';
-import { companyArr } from './arr';
+import { countedArr } from './arr';
 import { raceStanding } from './raceStanding';
 import {
   SCENARIO_IDS,
@@ -32,7 +32,7 @@ export function scenarioStanding(
 }
 
 function measured(state: GameState, measure: ScenarioMeasure): number {
-  if (measure === 'arr') return Math.round(companyArr(state));
+  if (measure === 'arr') return Math.round(countedArr(state));
   if (measure === 'quality') return modelQuality(activeModel(state));
   const { place, gap } = raceStanding(state);
   return place === 1 ? gap : -gap;

@@ -2,6 +2,8 @@
 // the order a game reaches them. `news` marks those that get their own Ledger
 // story; the rest already make the paper through their own events (the IPO, a
 // merger, a club purchase, the rich list).
+import { ARR_COUNTS } from './arrRule';
+
 export interface MilestoneSpec {
   id: string;
   title: string;
@@ -94,7 +96,7 @@ export const MILESTONES: MilestoneSpec[] = [
     // C8f: id kept for saves; once a billion in deposits, now a billion in ARR.
     id: 'deposits_1b',
     title: 'A billion in ARR',
-    goal: 'Reach a billion in annual recurring revenue.',
+    goal: `Reach a billion in annual recurring revenue, counting ${ARR_COUNTS}.`,
     line: 'Annual recurring revenue at {bank} passed the billion mark.',
     news: true,
   },

@@ -2,10 +2,13 @@
 // paid-in capital (identity kept), an office holding ARR, four profitable
 // quarters on record and a Strong tier, so it qualifies for an IPO;
 // `publicBank` also lists it.
+import { ARR_AVERAGE_WEEKS } from '../../src/config/balance';
+import { companyArr } from '../../src/sim/arr';
 import { balanceSheet } from '../../src/sim/balanceSheet';
 import * as cmd from '../../src/sim/commands';
 import { listPendingIpo } from '../../src/sim/equityIpo';
 import { newGame } from '../../src/sim/newGame';
+import { closeWeek } from '../../src/sim/statements';
 import type { GameState } from '../../src/sim/state';
 import { openScriptedBranch } from './scenario';
 
@@ -17,10 +20,18 @@ export function addCapital(s: GameState, amount: number): void {
   s.company.paidInCapital += amount;
 }
 
-/** Puts `arr` of Pro plan ARR on an office (opening one if there is none). */
+/** The lab has had today's ARR for a quarter already, so all of it counts (§10.7). */
+export function holdArr(s: GameState): void {
+  const empty = closeWeek(structuredClone(s));
+  while (s.history.weekly.length < ARR_AVERAGE_WEEKS) s.history.weekly.push(structuredClone(empty));
+  for (const w of s.history.weekly) w.totals.arr = companyArr(s);
+}
+
+/** Puts `arr` of Pro plan ARR, held for a quarter, on an office (opening one if there is none). */
 export function giveArr(s: GameState, arr: number): void {
   const id = Object.keys(s.branches)[0] ?? openScriptedBranch(s);
   s.branches[id]!.books.pro!.balance += arr;
+  holdArr(s);
 }
 
 /** Four quarters each earning `roe`/4 of current equity. */
