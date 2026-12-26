@@ -983,6 +983,7 @@ The finish line: the first model that can do research on its own. It is the last
 - Price per share = current × (1 − `SECONDARY.discount` 0.03).
 - Gross proceeds = n × price. Underwriting fee = the investment bank's fee %, default 4.55%. Capital raised = gross − fee.
 - Price impact: −2% to −5%, scaled by size up to the 25% cap per offering.
+- One offering per 13 weeks (`SECONDARY.gapWeeks`), as with buybacks, the CFO's Share sales included. Each is kept in `stock.placements` with the public as the investor.
 
 ### 19.6a Share buyback
 - A listed lab buys n shares back from the public (entered as a % of outstanding, up to `BUYBACK.maxPct` 10%) and retires them.

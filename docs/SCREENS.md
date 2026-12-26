@@ -408,7 +408,7 @@ No tabs: one overview page.
   - Gross proceeds
   - Underwriting fee (x.xx%)
   - Capital raised
-  - Issue new shares
+  - Issue new shares (one offering a quarter; then the next date)
 - **While public:** Share buyback card (SIMULATION §19.6a):
   - shares stepper (% of outstanding, up to 10%)
   - shares retired, price per share (with the 2% premium), broker's fee, total cost

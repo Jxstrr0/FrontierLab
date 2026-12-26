@@ -7,6 +7,7 @@ import { toCurrency } from '../data/settingsOptions';
 import { IPO, PLACEMENT, SECONDARY } from '../config/balance';
 import { INVESTMENT_BANKS } from '../data/investmentBanks';
 import { FUND_NAMES } from '../data/names';
+import { PUBLIC_HOLDER } from './equityIpo';
 import { clamp } from './math';
 import { hashSeed, rngFromState } from './rng';
 import type { GameState } from './state';
@@ -161,6 +162,12 @@ export function ipoQuote(state: GameState, bankId: string, floatPct: number): Eq
 export function secondaryQuote(state: GameState, bankId: string, pct: number): EquityQuote {
   const shares = Math.round(state.company.sharesOutstanding * clamp(pct, 0, SECONDARY.maxPct));
   return quote(shares, state.stock.price * (1 - SECONDARY.discount), bankFee(bankId));
+}
+
+/** The week the next offering may be sold (one a quarter). */
+export function nextSecondaryWeek(state: GameState): number {
+  const last = state.stock.placements.filter((p) => p.investor === PUBLIC_HOLDER.name).at(-1);
+  return last ? last.week + SECONDARY.gapWeeks : 0;
 }
 
 /** §19.6: price impact −2% to −5%, scaled by size up to the largest issue. */

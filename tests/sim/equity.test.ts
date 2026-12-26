@@ -197,6 +197,16 @@ describe('secondary offering (§19.6)', () => {
     expect(identityGap(s)).toBeLessThan(1);
   });
 
+  it('sells one offering a quarter', () => {
+    const s = publicBank();
+    expect(cmd.secondaryOffering(s, BANK, 0.01).ok).toBe(true);
+    const cash = s.company.cash;
+    expect(cmd.secondaryOffering(s, BANK, 0.25).ok).toBe(false);
+    expect(s.company.cash).toBe(cash);
+    s.clock.week += SECONDARY.gapWeeks;
+    expect(cmd.secondaryOffering(s, BANK, 0.25).ok).toBe(true);
+  });
+
   it('scales the price impact from −2% to −5% and needs a listed bank', () => {
     expect(secondaryImpact(0)).toBeCloseTo(0.02, 12);
     expect(secondaryImpact(SECONDARY.maxPct)).toBeCloseTo(0.05, 12);

@@ -8,6 +8,7 @@ import {
   ipoChecklist,
   ipoQuote,
   nextInvestor,
+  nextSecondaryWeek,
   placementQuote,
   placementStatus,
   secondaryQuote,
@@ -193,6 +194,7 @@ export function SecondaryCard(p: { bankId: string }) {
   const [share, setShare] = useState(0.05);
   const [confirm, setConfirm] = useState(false);
   const q = secondaryQuote(s, p.bankId, share);
+  const waiting = s.clock.week < nextSecondaryWeek(s);
   const issue = () => {
     setConfirm(false);
     const r = act(cmd.secondaryOffering, p.bankId, share);
@@ -203,6 +205,7 @@ export function SecondaryCard(p: { bankId: string }) {
       <h3 class="ib-card-name">Secondary offering</h3>
       <p class="muted small">
         Sell new shares on the market at a {pctText(SECONDARY.discount)} discount to the last price.
+        One offering a quarter.
       </p>
       <Stepper
         label="New shares (% of outstanding)"
@@ -216,10 +219,17 @@ export function SecondaryCard(p: { bankId: string }) {
         onChange={setShare}
       />
       <QuoteRows q={q} sym={sym} outstanding={s.company.sharesOutstanding} />
+      {waiting && (
+        <Row
+          label="Next offering"
+          value={gameDate(s.meta.startDate, nextSecondaryWeek(s) * 7)}
+          tone="dim"
+        />
+      )}
       <button
         type="button"
         class="btn btn-primary btn-block"
-        disabled={q.shares <= 0}
+        disabled={q.shares <= 0 || waiting}
         onClick={() => setConfirm(true)}
       >
         Issue new shares
