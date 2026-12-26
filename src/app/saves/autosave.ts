@@ -9,7 +9,7 @@ import { serialize } from '../../sim/save/serialize';
 import type { GameState } from '../../sim/state';
 import { keepPassportStamp } from '../../sim/save/passport';
 import { saveToSlot } from '../../sim/save/saveSlot';
-import { slotMetaFor, writeSlot, type SaveMeta } from '../saves';
+import { savedAhead, slotMetaFor, writeSlot, type SaveMeta } from '../saves';
 
 interface Job {
   json: string;
@@ -24,10 +24,11 @@ const jobs = new Map<number, Job>();
 
 /**
  * True when the slot already holds a newer save than this job (a manual save,
- * a new game or the game-over save landed while it was compressing).
+ * a new game or the game-over save landed while it was compressing). A card from
+ * a clock that was ahead is not newer, or nothing would be kept until that time came.
  */
 export function isSuperseded(jobSavedAt: number, stored: SaveMeta | null): boolean {
-  return stored !== null && stored.savedAt > jobSavedAt;
+  return stored !== null && stored.savedAt > jobSavedAt && !savedAhead(stored);
 }
 
 function finish(job: Job, data: string): void {
