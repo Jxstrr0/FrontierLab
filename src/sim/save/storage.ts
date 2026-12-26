@@ -202,9 +202,8 @@ export function latestSlot(): SaveMeta | null {
   return (
     Object.values(allSlotMeta())
       .filter((m): m is SaveMeta => m !== null)
-      .sort(
-        (a, b) => Number(savedAhead(a)) - Number(savedAhead(b)) || b.savedAt - a.savedAt,
-      )[0] ?? null
+      .sort((a, b) => Number(savedAhead(a)) - Number(savedAhead(b)) || b.savedAt - a.savedAt)[0] ??
+    null
   );
 }
 
