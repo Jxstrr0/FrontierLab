@@ -11,6 +11,7 @@ import {
   ipoChecklist,
   investorPool,
   ipoQuote,
+  nextSecondaryWeek,
   placementQuote,
   placementStatus,
   secondaryImpact,
@@ -112,9 +113,17 @@ export function secondaryOffering(
   if (state.stock.status !== 'public') return fail('A secondary offering needs a listed lab.');
   if (!validPct(pct) || pct > SECONDARY.maxPct + 1e-9)
     return fail(`One offering can add up to ${SECONDARY.maxPct * 100}% new shares.`);
+  if (state.clock.week < nextSecondaryWeek(state)) return fail('One secondary offering a quarter.');
   const q = secondaryQuote(state, bankId, pct);
   if (q.shares <= 0 || q.price <= 0) return fail('Your shares are not trading.');
   bookRaise(state, PUBLIC_HOLDER, q);
+  state.stock.placements.push({
+    week: state.clock.week,
+    shares: q.shares,
+    price: q.price,
+    investor: PUBLIC_HOLDER.name,
+    raised: q.net,
+  });
   state.stock.price *= 1 - secondaryImpact(pct);
   const h = state.stock.history;
   if (h.length > 0) h[h.length - 1] = state.stock.price;

@@ -171,3 +171,13 @@
   border-radius: 0;
   border-top: 2px dashed var(--brass);
 }
+/* The two build buttons share a row on a phone held sideways, where the footer can't scroll. */
+.storefront-actions {
+  display: grid;
+  gap: var(--space-3);
+}
+@media (orientation: landscape) and (max-height: 499px) {
+  .storefront-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}

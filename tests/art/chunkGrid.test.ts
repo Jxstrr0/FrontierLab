@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   chunkDest,
   chunkRect,
+  chunksAhead,
   chunksInRect,
   growRange,
   makeChunkGrid,
@@ -84,6 +85,24 @@ describe('chunk grid', () => {
     const exact = chunkDest(g, 1, 1, { x: 10.2, y: 7.7, zoom: 1 });
     expect(exact.w).toBe(g.devicePx);
     expect(exact.h).toBe(g.devicePx);
+  });
+
+  it('paints ahead only what the store can hold beside the screen', () => {
+    // An iPhone Pro Max size at 3x, zoom 1.16: the whole wish list was 75 chunks, the store holds 67.
+    const budget = 40_000_000;
+    const [grid, lower] = [2, 1].map((stop) => makeChunkGrid(stop, 3, 256, 5000, 3000));
+    const view = viewRect({ x: 1000, y: 600, zoom: 1.16 }, 440, 956);
+    const range = chunksInRect(grid!, view)!;
+    const lowerRange = chunksInRect(lower!, view)!;
+    const all = chunksAhead(grid!, range, 1, lower, lowerRange, Infinity);
+    const some = chunksAhead(grid!, range, 1, lower, lowerRange, budget);
+    const onScreen = rangeByDistance(range).length;
+    expect((onScreen + all.length) * grid!.devicePx ** 2).toBeGreaterThan(budget);
+    expect((onScreen + some.length) * grid!.devicePx ** 2).toBeLessThanOrEqual(budget);
+    // The ring round the screen comes first, and nothing on screen is listed again.
+    expect(some).toEqual(all.slice(0, some.length));
+    expect(all.some((t) => t.grid === grid && t.i === range.i0 && t.j === range.j0)).toBe(false);
+    expect(chunksAhead(grid!, range, 1, lower, lowerRange, 0)).toEqual([]);
   });
 
   it('reports rect overlap with touching edges as separate', () => {

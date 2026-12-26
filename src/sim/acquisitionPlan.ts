@@ -10,7 +10,7 @@
 // up any of its shares your company holds (V at market); goodwill = C + S + V −
 // net assets, or a bargain gain when that is negative.
 import { MERGERS, RUNWAY } from '../config/balance';
-import { companySharesOf, sharesToBuy } from './mergerPricing';
+import { companySharesOf, referencePrice, sharesToBuy } from './mergerPricing';
 import { rivalArr, rivalCustomers } from './rivalFinance';
 import { runwayHealthy, runwaySnapshot, type RunwaySnapshot } from './runway';
 import { securityPrice } from './securities';
@@ -119,8 +119,10 @@ export function planDeal(
     bank.shares - companyShares,
   );
   const shares = sharesToBuy(state, bank.id);
-  const price = pricePerShare * shares;
-  const personalValue = pricePerShare * personalShares;
+  // Your own shares go at the price before the offer, never above it: a founder can't
+  // have the lab pay them the premium it decided on.
+  const personalValue = Math.min(pricePerShare, referencePrice(bank)) * personalShares;
+  const price = pricePerShare * (shares - personalShares) + personalValue;
   const split = stockSplit(state, price, personalValue, stockPct);
   const cash = price - split.stockValue;
   const personalCash = personalValue * (1 - split.stockPct);

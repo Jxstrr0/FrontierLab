@@ -2,12 +2,14 @@
 // localStorage, so a save far bigger than localStorage's quota fits; older
 // saves move across on first use; writes land in order; a failed card write
 // puts the previous save back. fake-indexeddb stands in for the browser's.
-import { IDBFactory } from 'fake-indexeddb';
+import { IDBDatabase, IDBFactory } from 'fake-indexeddb';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetSlotStore } from '../../src/sim/save/slotData';
 import {
   deleteSlot,
+  latestSlot,
   loadFromSlot,
+  SAVE_FAILED,
   slotMeta,
   slotMetaFor,
   STORAGE_FULL,
@@ -110,5 +112,32 @@ describe('save slots in IndexedDB', () => {
     await deleteSlot('3');
     expect(slotMeta('3')).toBeNull();
     await expect(loadFromSlot('3')).rejects.toThrow('That save slot is empty.');
+  });
+
+  it('opens the database again when the connection has dropped', async () => {
+    const open = vi.spyOn(indexedDB, 'open');
+    await saveToSlot('auto', runScript(5));
+    (open.mock.results[0]!.value as IDBOpenDBRequest).result.close();
+    const later = runScript(9);
+    expect(await saveToSlot('auto', later)).toBeNull();
+    expect(await loadFromSlot('auto')).toEqual(later);
+  });
+
+  it('only says storage is full when it is', async () => {
+    await saveToSlot('auto', runScript(5));
+    vi.spyOn(IDBDatabase.prototype, 'transaction').mockImplementation(() => {
+      throw new DOMException('gone', 'UnknownError');
+    });
+    expect(await saveToSlot('auto', runScript(9))).toBe(SAVE_FAILED);
+    vi.restoreAllMocks();
+  });
+
+  it('puts a card from a clock that was ahead last for Continue', async () => {
+    await saveToSlot('1', runScript(5));
+    const ahead = { ...slotMeta('1')!, savedAt: Date.now() + 86_400_000 };
+    ls.setItem('frontierlab.meta.1', JSON.stringify(ahead));
+    expect(latestSlot()?.slot).toBe('1');
+    await saveToSlot('auto', runScript(6));
+    expect(latestSlot()?.slot).toBe('auto');
   });
 });

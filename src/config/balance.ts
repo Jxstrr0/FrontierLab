@@ -2719,12 +2719,13 @@ export const PUBLIC_PRICE = {
   ema: 0.15,
   noise: 0.025,
 } as const;
-/** Secondary offering (§19.6). maxPct caps one issue (assumption, like a placement round). */
+/** Secondary offering (§19.6). maxPct caps one issue, and there is one a quarter, like buybacks. */
 export const SECONDARY = {
   discount: 0.03,
   defaultFee: 0.0455,
   impact: [0.02, 0.05] as [number, number],
   maxPct: 0.25,
+  gapWeeks: 13,
 } as const;
 /**
  * Share buybacks (§19.6a): a listed bank buys its own shares back from the

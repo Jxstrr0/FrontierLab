@@ -47,6 +47,9 @@ export interface SaveMeta {
 
 export const STORAGE_FULL =
   'Storage full. Export your save as a code, then delete a slot and try again.';
+/** The browser refused the write for some other reason than room. */
+export const SAVE_FAILED =
+  'Your game could not be saved. Export your save as a code, then close the game and open it again.';
 export const SAVE_DAMAGED = 'That save is damaged and cannot be loaded.';
 
 const PREFIX = 'frontierlab.';
@@ -85,6 +88,12 @@ export function slotMetaFor(slot: SlotId, state: GameState): SaveMeta {
   };
 }
 
+/** What to tell the player when a write throws: full only when the browser says it is. */
+function writeError(e: unknown): string {
+  const { name, message } = (e ?? {}) as Partial<Error>;
+  return /quota/i.test(`${name} ${message}`) ? STORAGE_FULL : SAVE_FAILED;
+}
+
 /**
  * Stores an already compressed save (compressToUTF16 of serialize(state)) and
  * its card. The weekly autosave compresses off the main thread and then calls
@@ -107,14 +116,14 @@ export function writeSlot(
     try {
       previous = await data.get(slot);
       await data.put(slot, compressed);
-    } catch {
-      return STORAGE_FULL;
+    } catch (e) {
+      return writeError(e);
     }
     try {
       ls.setItem(metaKey(slot), JSON.stringify({ ...meta, checksum: checksum(compressed) }));
       tellWritten();
       return null;
-    } catch {
+    } catch (e) {
       // Put the old save back so the slot's card and checksum still match it.
       try {
         if (previous === null) await data.remove(slot);
@@ -122,7 +131,7 @@ export function writeSlot(
       } catch {
         // Nothing more to do; the load-time checksum will flag the slot.
       }
-      return STORAGE_FULL;
+      return writeError(e);
     }
   });
 }
@@ -182,12 +191,19 @@ export function deleteSlot(slot: SlotId): Promise<void> {
   });
 }
 
-/** The most recently written slot, for Continue. */
+/**
+ * Whether a card's time is still to come: it was written while the phone's clock
+ * was ahead, so it says nothing about being newer than a save made now.
+ */
+export const savedAhead = (m: SaveMeta): boolean => m.savedAt > Date.now();
+
+/** The most recently written slot, for Continue. Cards from a clock that was ahead come last. */
 export function latestSlot(): SaveMeta | null {
   return (
     Object.values(allSlotMeta())
       .filter((m): m is SaveMeta => m !== null)
-      .sort((a, b) => b.savedAt - a.savedAt)[0] ?? null
+      .sort((a, b) => Number(savedAhead(a)) - Number(savedAhead(b)) || b.savedAt - a.savedAt)[0] ??
+    null
   );
 }
 

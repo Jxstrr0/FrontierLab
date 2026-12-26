@@ -76,7 +76,10 @@ export function OfferSheet(p: { bank: RivalBank; onClose: () => void }) {
           <Row label="Already held by your company" value={count(plan.companyShares)} />
         )}
         {plan.personalShares > 0 && (
-          <Row label="Your own shares (paid to you)" value={count(plan.personalShares)} />
+          <Row
+            label="Your own shares (paid without the premium)"
+            value={count(plan.personalShares)}
+          />
         )}
         {listed && <div class="muted small">Paid in your shares</div>}
         {listed && (

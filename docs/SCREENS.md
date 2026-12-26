@@ -31,7 +31,7 @@ Every building panel uses the same five parts, mirroring the original's structur
 - **Notices:** the week's news toasts wait while a popup is open and queue (three on screen at once) rather than pushing each other off.
 
 ### 0.3 Menu sheet
-Company · HQ · Sales offices · Personal wealth · The Inference (archive) · Settings · Save game · Exit to title. (Portfolio moved under Personal wealth and Milestones and Frontier projects under Company on 2026-10-30, owner's review B4.)
+Company · HQ · Sales offices · Personal wealth · The Inference (archive) · Settings · Save game · Exit to title. Exit saves to the autosave when it holds the same lab at the same point or earlier. Another lab, or an older copy, opened only for a look leaves the autosave alone; if you made decisions in it that no slot holds, "Leave without saving?" asks first (`onExit` in `src/app/saves/keepSaved.ts`). (Portfolio moved under Personal wealth and Milestones and Frontier projects under Company on 2026-10-30, owner's review B4.)
 
 ### 0.4 Formatting
 - **Money:**
@@ -45,7 +45,7 @@ Company · HQ · Sales offices · Personal wealth · The Inference (archive) · 
 ### 0.5 Components
 | Component | Behaviour |
 |---|---|
-| `Stepper` | − value +. Long-press accelerates. Tap the value to type. Shows a min/max hint. |
+| `Stepper` | − value +. A tap (or Enter, Space) steps once when the finger lifts, so a swipe that starts on it only scrolls. Long-press accelerates. Tap the value to type. Shows a min/max hint. |
 | `Toggle` | On/off with a label. |
 | `Segmented` | Category switch (Plans / API / Apps (the full name of the last is Apps & Services); Week / Quarter / Year). |
 | `CoinRating` | Five brass coins with fractional fill, plus a number. |
@@ -101,6 +101,8 @@ The New Game wizard prints in the ink of the city you pick.
    - summary
    - advanced: seed (random by default), start date
    - "Open the doors" button
+
+**Start a new lab?** Quick start, Open the doors and a scenario ask first whenever the autosave holds a lab: the new one takes over the autosave. The question names the lab and its date, with Cancel and Start (`src/app/saves/NewLabConfirm.tsx`).
 
 After the wizard, the map opens with the tutorial (§27).
 
@@ -408,7 +410,7 @@ No tabs: one overview page.
   - Gross proceeds
   - Underwriting fee (x.xx%)
   - Capital raised
-  - Issue new shares
+  - Issue new shares (one offering a quarter; then the next date)
 - **While public:** Share buyback card (SIMULATION §19.6a):
   - shares stepper (% of outstanding, up to 10%)
   - shares retired, price per share (with the 2% premium), broker's fee, total cost
@@ -636,10 +638,10 @@ Opens on the first tick of a new year, after the results modal closes (before an
 
 ## 27. Tutorial
 
-Led by your first office manager in a bar with their portrait, name, step and line; each step lights its target with a brass ring and moves on when you do the thing, never on a timer. When the ring's target is low on the screen the bar docks at the top, under an open panel's header so its Close button stays reachable.
+Led by your first office manager in a bar with their portrait, name, step and line; each step lights its target with a brass ring and moves on when you do the thing, never on a timer. When the ring's target is low on the screen the bar docks at the top, under an open panel's header so its Close button stays reachable. It docks at the top too when a step about a place on the map has nothing to ring, because Layers and Menu are at the foot.
 
 ### 27.1 Part 1: Seed to first contract
-Runs from the seed round (your starting cash) to the first enterprise contract, about two minutes for a new player. Steps, in `TUTORIAL_ORDER` (each skipped when there's nothing to do, e.g. every sales office already has a manager):
+Runs from the seed round (your starting cash) to the first enterprise contract, about two minutes for a new player. Steps, in `TUTORIAL_ORDER` (each skipped when there's nothing to do, e.g. every sales office already has a manager; a replay in a city where your office is open starts at step 4):
 1. Find a storefront (the seed round is your cash, top left; tap a gold marker)
 2. Build a sales office (one per city)
 3. Open the doors (close the panel, tap play, fit-out takes the week; the "Open" card, then the first weekly results, Continue)

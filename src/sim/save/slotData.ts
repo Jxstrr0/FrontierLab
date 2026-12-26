@@ -117,22 +117,43 @@ export async function savesKept(): Promise<boolean | null> {
   }
 }
 
-function fromIndexedDb(db: IDBDatabase): SlotDataStore {
+function fromIndexedDb(first: IDBDatabase): SlotDataStore {
+  let db = first;
+  /**
+   * One request, tried once more on a fresh connection if it fails. Browsers can
+   * drop the connection by themselves, and every later save would fail until a
+   * reload. Full storage stays full, so that is not tried again.
+   */
+  const run = async <T>(
+    mode: IDBTransactionMode,
+    ask: (s: IDBObjectStore) => IDBRequest<T>,
+  ): Promise<T> => {
+    try {
+      return await inTransaction(db, mode, ask);
+    } catch (e) {
+      if ((e as Error | null)?.name === 'QuotaExceededError') throw e;
+      const again = await openDb();
+      if (!again) throw e;
+      db.close();
+      db = again;
+      return inTransaction(db, mode, ask);
+    }
+  };
   const legacy = (slot: string) => localStore()?.getItem(dataKey(slot)) ?? null;
   return {
     kind: 'indexeddb',
     async get(slot) {
-      const v = await inTransaction(db, 'readonly', (s) => s.get(slot) as IDBRequest<unknown>);
+      const v = await run('readonly', (s) => s.get(slot) as IDBRequest<unknown>);
       return typeof v === 'string' ? v : legacy(slot);
     },
     async put(slot, data) {
-      await inTransaction(db, 'readwrite', (s) => s.put(data, slot));
+      await run('readwrite', (s) => s.put(data, slot));
       // The copy in IndexedDB is committed; free the old localStorage space.
       localStore()?.removeItem(dataKey(slot));
       keepSaves();
     },
     async remove(slot) {
-      await inTransaction(db, 'readwrite', (s) => s.delete(slot));
+      await run('readwrite', (s) => s.delete(slot));
       localStore()?.removeItem(dataKey(slot));
     },
   };

@@ -22,7 +22,7 @@ import { migrateDealDesk } from './migrateDealDesk';
 import { migrateSpotLimits } from './migrateSpotLimits';
 import { migrateMoney } from './migrateMoney';
 import { migrateRivalBooks } from './migrateRivalBooks';
-import { SCHEMA_VERSION, type GameState } from '../state';
+import { SCHEMA_VERSION, type GameState, type RivalBranch } from '../state';
 import { migrateSeedMoney } from './migrateSeedMoney';
 import { migrateSeats } from './migrateSeats';
 import { migrateAvatars } from './migrateAvatars';
@@ -33,6 +33,8 @@ import { generatePersonalSites } from '../personalSites';
 import { generateLandmarkTower } from '../landmarkTowers';
 
 type RawSave = Record<string, unknown> & { schemaVersion: number };
+/** A rival's branch before schema 23, when it kept bank books. */
+type BankEraBranch = Partial<RivalBranch> & { deposits?: number; loans?: number };
 
 /** 2 → 3: a rival's branches in one city fold into one office sized for them. */
 function foldRivalCities(s: RawSave): RawSave {
@@ -41,7 +43,16 @@ function foldRivalCities(s: RawSave): RawSave {
   for (const bank of Object.values(state.rivals ?? {})) {
     for (const b of bank.branches) b.size ??= 0;
     for (const cityId of new Set(bank.branches.map((b) => b.cityId))) {
-      foldRivalCity(state, bank, cityId);
+      // foldRivalCity adds up today's customers and ARR. A branch this old has
+      // deposits and loans instead, which become customers at 22 to 23.
+      const here = bank.branches.filter((b) => b.cityId === cityId) as BankEraBranch[];
+      if (here.length < 2) continue;
+      const deposits = here.reduce((sum, b) => sum + (b.deposits ?? 0), 0);
+      const loans = here.reduce((sum, b) => sum + (b.loans ?? 0), 0);
+      const kept = foldRivalCity(state, bank, cityId) as BankEraBranch;
+      delete kept.customers;
+      delete kept.arr;
+      Object.assign(kept, { deposits, loans });
     }
   }
   return s;

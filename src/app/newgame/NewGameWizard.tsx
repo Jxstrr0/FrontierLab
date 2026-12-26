@@ -4,6 +4,7 @@
 // until "Open the doors" on step 5.
 import type { ComponentType } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { NewLabConfirm, newLabAsks } from '../saves/NewLabConfirm';
 import { screen } from '../store';
 import { setCityInk } from '../styles/cityInk';
 import { initialDraft, randomSeed, type Draft } from './draft';
@@ -53,7 +54,10 @@ export function NewGameWizard() {
   const last = step === STEPS.length - 1;
   const blocker = spec.blocker(draft);
   const back = () => (step === 0 ? (screen.value = 'title') : setStep(step - 1));
-  const next = () => (last ? open() : setStep(step + 1));
+  /** What to start once the player agrees to give up the lab in the autosave. */
+  const [asking, setAsking] = useState<{ start: () => void } | null>(null);
+  const ask = (start: () => void) => (newLabAsks() ? setAsking({ start }) : start());
+  const next = () => (last ? ask(open) : setStep(step + 1));
   const open = () =>
     startGame({
       seed: draft.seed,
@@ -112,7 +116,7 @@ export function NewGameWizard() {
             <button
               type="button"
               class="btn btn-secondary btn-block wizard-quick"
-              onClick={quickStart}
+              onClick={() => ask(quickStart)}
             >
               Quick start: a ready-made lab in Calgary
             </button>
@@ -144,6 +148,14 @@ export function NewGameWizard() {
           </div>
         </div>
       </footer>
+      {asking && (
+        <NewLabConfirm
+          title="Start a new lab?"
+          confirmLabel="Start"
+          onConfirm={asking.start}
+          onCancel={() => setAsking(null)}
+        />
+      )}
     </main>
   );
 }

@@ -6,5 +6,8 @@ import type { GameState } from '../state';
 
 export function migrateCompute(state: GameState): void {
   state.compute ??= newComputeState();
+  // ownedGpus counts these too, and a save this old has none (they came at 18 and 27).
+  state.powerDeals ??= {};
+  state.projects ??= { done: [] };
   state.compute.ownedGpus = ownedGpus(state);
 }

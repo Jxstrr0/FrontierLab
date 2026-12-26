@@ -3,13 +3,27 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.2.1.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below). Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
+**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.2.2.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below). Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
 **Live URL:** https://frontierlab.longlight.games/
 **Determinism snapshot:** `0a28f945a3614c` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-26 — Bug pass: saves, shares, small screens (v1.2.2.0, no schema change)
+Nineteen bugs from a round of testing. One more, on how the daily lab is scored, waits for the owner (below).
+- **Saves.** Quick start, Open the doors and scenarios ask before they take over a lab in the autosave. Exit to title leaves the autosave alone when you only looked at another or an older lab. A phone clock that was once ahead no longer hides newer play, and a dropped database connection is opened again instead of reading "Storage full". Saves from versions 1 to 16 load again.
+- **Shares.** One secondary offering a quarter (`SECONDARY.gapWeeks`), kept in `stock.placements`. In a takeover your own shares in the target are paid at the price before the offer.
+- **Models.** Switching twice in one week counts as one switch: a detour through an old model made the launch bigger, and a slip cost a week of quality.
+- **− and +** step on the tap, so a swipe that starts there only scrolls. They work from a keyboard too.
+- **Tutorial.** A replay skips the building steps in a city where your office is open. The card stays off Layers and Menu when it sends you there.
+- **A phone sideways, or large text.** The guide's card no longer pushes a panel's tabs off the screen, popups keep their title and Close button, the founder's face can be edited, and both build buttons can be reached.
+- **Incidents** take no answer for their first 0.4 s, so a double tap answers one case.
+- **Battery.** The city stands still behind a panel or popup, and a still map stops painting once its store is full.
+- The determinism snapshot and the ten-year balance run are unchanged.
+- **For the owner:** the daily lab and scenarios are judged on ARR in the last week alone, so a price jump just before the end wins a medal. How to judge them instead is a design call.
+- Checked at phone sizes in a computer's browser, not on a real iPhone.
 
 ### 2026-12-26 — A phone that is behind no longer replaces the newer cloud copy (v1.2.1.0, no schema change)
 With two devices on one cloud code, playing a week on the one that was behind put its older lab over the newer copy, without a word.

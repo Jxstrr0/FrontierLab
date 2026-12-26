@@ -7,9 +7,8 @@ import { CITIES } from '../../data/cities';
 import { GOAL_TEXT, MEDAL_NAME, SCENARIOS } from '../../data/scenarios';
 import { dailyLab, dailyNumber, dailyStreak } from '../../sim/daily';
 import { SCENARIO_IDS } from '../../sim/scenarioTypes';
-import { Confirm } from '../components';
 import { randomSeed } from '../newgame/draft';
-import { latestSlot } from '../saves';
+import { NewLabConfirm, newLabAsks } from '../saves/NewLabConfirm';
 import { toast } from '../store';
 import { loadLog, scoreText, todayKey, yearsText } from './log';
 import { ShareButton } from './ShareButton';
@@ -126,7 +125,6 @@ function DailySheet(p: { today: string; onClose: () => void }) {
 function ScenarioSheet(p: { onClose: () => void }) {
   const { medals } = loadLog();
   const [picked, setPicked] = useState<(typeof SCENARIO_IDS)[number] | null>(null);
-  const latest = latestSlot();
   const start = (id: (typeof SCENARIO_IDS)[number]) =>
     void runner().then((r) => r.startScenario(id, { seed: randomSeed(), cityId: 'cal' }), failed);
   return (
@@ -142,7 +140,7 @@ function ScenarioSheet(p: { onClose: () => void }) {
               type="button"
               class="replay-pick"
               // A new lab takes over the autosave, as New game does.
-              onClick={() => (latest?.slot === 'auto' ? setPicked(id) : start(id))}
+              onClick={() => (newLabAsks() ? setPicked(id) : start(id))}
             >
               <b>{SCENARIOS[id].name}</b>
               {medals[id] ? <em>{MEDAL_NAME[medals[id]]}</em> : null}
@@ -153,9 +151,8 @@ function ScenarioSheet(p: { onClose: () => void }) {
         ))}
       </ul>
       {picked && (
-        <Confirm
+        <NewLabConfirm
           title={SCENARIOS[picked].name}
-          body={`This starts a new lab and takes over the autosave of ${latest?.bankName ?? 'your lab'}. Save that one to a slot first if you want to keep it.`}
           confirmLabel="Start"
           onConfirm={() => start(picked)}
           onCancel={() => setPicked(null)}

@@ -18,7 +18,7 @@ import { ackChapterStep, chapterMemo, dismissTip, skipChapter, tipShown } from '
 import { chapterGuidance, tipDocksTop } from './lessons';
 import { guideOf, observe, observeLessons } from './observe';
 import { RingTracker, type Dock, type Target } from './ring';
-import { guidance } from './steps';
+import { guidance, isMapStep } from './steps';
 import './tutorial.css';
 
 /** Guide targets that are pins on the map: this, then the pin's kind. */
@@ -83,12 +83,15 @@ export function TutorialOverlay() {
   const memo = tutorialMemo.value;
   if (!memo || memo.step !== step) return null;
   const g = guidance(memo, observe(s, panel.value, modal.value));
+  // On the map with nothing ringed, the way there is Layers (List view) at the foot of the map.
+  const onMap = !panel.value && !modal.value && !sheet.value;
   return (
     <StepBar
       who={who}
       meta={`Step ${step} of ${TUTORIAL.last} · ${g.title}`}
       targets={g.targets}
       idle={g.idle}
+      idleDock={onMap && isMapStep(step) ? 'top' : 'bottom'}
       onSkip={skipTutorial}
       skipLabel={TUTORIAL_TEXT.skip}
     />

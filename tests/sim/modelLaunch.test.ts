@@ -65,6 +65,46 @@ describe('model launches', () => {
     expect(launchWindowOpen(s)).toBe(false);
   });
 
+  it('is no bigger after a detour through a weaker model the same week', () => {
+    const { s } = openBank();
+    rivalsAt(s, 99);
+    const house = s.underwriting.activeModelId;
+    const weak = trained(s, -1, 'm_weak');
+    weak.launchedWeek = 0;
+    const m = trained(s, 1);
+    cmd.activateModel(s, weak.id);
+    cmd.activateModel(s, m.id);
+    expect(s.underwriting.launch!.headroom).toBeCloseTo(
+      MODEL_LAUNCH.headroomBase + MODEL_LAUNCH.headroomPerPoint,
+      10,
+    );
+    expect(s.underwriting.switching?.fromId).toBe(house);
+  });
+
+  it('still counts from a model launched the same week', () => {
+    const { s } = openBank();
+    rivalsAt(s, 99);
+    const [first, second] = [trained(s, 1), trained(s, 1.5, 'm_newer')];
+    cmd.activateModel(s, first.id);
+    cmd.activateModel(s, second.id);
+    expect(s.underwriting.launch!.headroom).toBeCloseTo(
+      MODEL_LAUNCH.headroomBase + 0.5 * MODEL_LAUNCH.headroomPerPoint,
+      10,
+    );
+  });
+
+  it('costs nothing to tap another model and go straight back', () => {
+    const { s } = openBank();
+    const house = s.underwriting.activeModelId;
+    const before = modelQuality(activeModel(s));
+    const weak = trained(s, -1, 'm_weak');
+    weak.launchedWeek = 0;
+    cmd.activateModel(s, weak.id);
+    cmd.activateModel(s, house);
+    expect(s.underwriting.switching).toBeUndefined();
+    expect(modelQuality(activeModel(s))).toBeCloseTo(before, 10);
+  });
+
   it('does not launch twice, nor a vendor or custom model', () => {
     const { s } = openBank();
     const house = s.underwriting.activeModelId;

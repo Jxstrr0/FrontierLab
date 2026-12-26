@@ -174,6 +174,7 @@ export interface OwnStock {
   sentiment: number;
   /** The cap table; shares sum to company.sharesOutstanding. */
   holders: Shareholder[];
+  /** Private rounds and, once listed, secondary offerings (investor = the public), oldest first. */
   placements: Placement[];
   ipo?: PendingIpo;
   listedWeek?: Week;

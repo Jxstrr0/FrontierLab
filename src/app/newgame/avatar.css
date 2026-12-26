@@ -33,6 +33,12 @@
   background: var(--vault);
   border-bottom: 1px solid var(--hairline);
 }
+/* Sideways on a phone the pinned portrait is taller than the scroll area. */
+@media (orientation: landscape) and (max-height: 499px) {
+  .avatar-stage {
+    position: static;
+  }
+}
 .avatar-stage-side {
   flex: 1;
   min-width: 0;

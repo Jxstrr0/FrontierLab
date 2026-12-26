@@ -221,6 +221,16 @@ describe('tutorial step machine', () => {
     const lot = freeLot(s);
     const r = cmd.buildBranch(s, { lotId: lot.id, build: REFERENCE_BUILDS.basic });
     if (!r.ok) throw new Error(r.reason);
+    // One office a city: finding a storefront and building are done; the fit-out still takes its week.
+    const skipped = (id: TutorialStepId) => alreadyDone(enterStep(at(id), look(s)), look(s));
+    expect(skipped('storefront')).toBe(true);
+    expect(skipped('build')).toBe(true);
+    expect(skipped('week')).toBe(false);
+    s.branches[r.branchId]!.status = 'open';
+    expect(skipped('week')).toBe(true);
+    s.world.currentCityId = 'sas';
+    expect(skipped('build')).toBe(false);
+    s.world.currentCityId = 'cal';
     cmd.setOffered(s, r.branchId, 'api', true);
     expect(alreadyDone(enterStep(at('api'), look(s)), look(s))).toBe(true);
     expect(alreadyDone(enterStep(at('manager'), look(s)), look(s))).toBe(false);

@@ -2,22 +2,30 @@
 // and HQ to Portfolio, Milestones, Settings, Save game and Exit to title.
 // In the layout every Longlight game shares (owner's call, 2026-12-08): Resume
 // first, a Sound switch, then Saves and Settings, then the company's screens,
-// and Exit to title last.
-import { Sheet, Toggle } from '../components';
+// and Exit to title last. Exit saves the game unless the autosave holds another or
+// a newer lab (saves/keepSaved.ts): opening an older save for a look never costs you yours.
+import { useState } from 'preact/hooks';
+import { Confirm, Sheet, Toggle } from '../components';
 import { setSettings } from '../../sim/commands';
 import { play, unlockAudio } from '../sound/sound';
 import { stopLoop } from '../loop';
 import { isDaily, saveCurrent } from '../replay/replay';
+import { slotMeta } from '../saves';
+import { exitPlan } from '../saves/keepSaved';
 import { act, modal, openPanel, peekGame, rev, screen, setGame, sheet, toast } from '../store';
 
 export function MenuSheet() {
   void rev.value;
   const game = peekGame();
   const close = () => (sheet.value = null);
-  const exit = async () => {
+  const [asking, setAsking] = useState(false);
+  const auto = slotMeta('auto');
+  const exit = async (sure = false) => {
     const s = peekGame();
+    const plan = s ? exitPlan(s) : 'leave';
+    if (plan === 'ask' && !sure) return setAsking(true);
     stopLoop();
-    if (s) {
+    if (s && plan === 'save') {
       // Wait for the save so the title's Continue card shows it.
       const err = await saveCurrent(s);
       if (err) toast(err, 'bad');
@@ -95,9 +103,19 @@ export function MenuSheet() {
           </button>
         ))}
       </nav>
-      <button type="button" class="btn btn-secondary btn-block menu-exit" onClick={exit}>
+      <button type="button" class="btn btn-secondary btn-block menu-exit" onClick={() => exit()}>
         Exit to title
       </button>
+      {asking && (
+        <Confirm
+          title="Leave without saving?"
+          body={`The autosave holds ${auto ? `${auto.bankName}, ${auto.date}` : 'another lab'}, so it is left alone. What you decided here since you opened ${game?.meta.bankName ?? 'this lab'} is not saved. To keep it, cancel and save this game to a slot first.`}
+          confirmLabel="Leave"
+          danger
+          onConfirm={() => exit(true)}
+          onCancel={() => setAsking(false)}
+        />
+      )}
     </Sheet>
   );
 }
