@@ -31,7 +31,7 @@ Every building panel uses the same five parts, mirroring the original's structur
 - **Notices:** the week's news toasts wait while a popup is open and queue (three on screen at once) rather than pushing each other off.
 
 ### 0.3 Menu sheet
-Company · HQ · Sales offices · Personal wealth · The Inference (archive) · Settings · Save game · Exit to title. (Portfolio moved under Personal wealth and Milestones and Frontier projects under Company on 2026-10-30, owner's review B4.)
+Company · HQ · Sales offices · Personal wealth · The Inference (archive) · Settings · Save game · Exit to title. Exit saves to the autosave when it holds the same lab at the same point or earlier. Another lab, or an older copy, opened only for a look leaves the autosave alone; if you made decisions in it that no slot holds, "Leave without saving?" asks first (`onExit` in `src/app/saves/keepSaved.ts`). (Portfolio moved under Personal wealth and Milestones and Frontier projects under Company on 2026-10-30, owner's review B4.)
 
 ### 0.4 Formatting
 - **Money:**
@@ -101,6 +101,8 @@ The New Game wizard prints in the ink of the city you pick.
    - summary
    - advanced: seed (random by default), start date
    - "Open the doors" button
+
+**Start a new lab?** Quick start, Open the doors and a scenario ask first whenever the autosave holds a lab: the new one takes over the autosave. The question names the lab and its date, with Cancel and Start (`src/app/saves/NewLabConfirm.tsx`).
 
 After the wizard, the map opens with the tutorial (§27).
 
