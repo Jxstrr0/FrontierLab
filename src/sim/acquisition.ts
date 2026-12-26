@@ -29,7 +29,7 @@ function settleDebt(state: GameState, rivalId: string): void {
 /** Pays out every holder of the target's shares and books the price, goodwill or gain. */
 function payForShares(state: GameState, bank: RivalBank, plan: DealPlan): void {
   postCash(state, -plan.cash, 'investing');
-  // Your own shares in the target are bought like everyone else's, into your personal account
+  // Your own shares in the target are bought at the price before the offer, into your personal account
   // (in the deal's mix of cash and new shares).
   state.personal.cash += plan.personalCash;
   issueDealShares(state, plan.split);

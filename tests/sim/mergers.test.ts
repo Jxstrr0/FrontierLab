@@ -203,21 +203,25 @@ describe('closing', () => {
     const price = referencePrice(bank) * 1.6;
     const equity = bank.cash;
     const value = held * bank.price;
+    const others = bank.shares - held - mine;
+    const own = mine * bank.price;
     const personalBefore = s.personal.cash;
     expect(cmd.offerMerger(s, bank.id, price).ok).toBe(true);
-    expect(s.mergers.offers[0]!.total).toBeCloseTo(price * (bank.shares - held), 4);
+    expect(s.mergers.offers[0]!.total).toBeCloseTo(
+      price * (bank.shares - held - mine) + referencePrice(bank) * mine,
+      4,
+    );
     advanceWeeks(s, 1);
     expect(bank.status).toBe('acquired');
     expect(s.market.holdings.company[bank.id]).toBeUndefined();
     expect(s.market.holdings.personal[bank.id]).toBeUndefined();
     expect(s.corporateDebt.lines[bank.id]).toBeUndefined();
-    expect(s.personal.cash - personalBefore).toBeGreaterThanOrEqual(mine * price - 1);
+    expect(s.personal.cash - personalBefore).toBeLessThan(mine * price * 0.7);
+    expect(s.personal.cash - personalBefore).toBeGreaterThan(mine * bank.price * 0.9);
     // Goodwill = C + V − the target's cash (its week of earnings before closing moves it a little).
     const deal = s.mergers.deals[0]!;
     expect(deal.goodwill).toBe(s.company.goodwill);
-    expect(Math.abs(deal.price - (price * (bank.shares - held) + value))).toBeLessThan(
-      value * 0.05,
-    );
+    expect(Math.abs(deal.price - (price * others + own + value))).toBeLessThan(value * 0.05);
     expect(Math.abs(s.company.goodwill - (deal.price - equity))).toBeLessThan(equity * 0.01);
     expect(identityGap(s)).toBeLessThan(1);
   });
