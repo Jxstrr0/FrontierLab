@@ -21,11 +21,12 @@ html.reduced-motion *::after {
 }
 
 /* Text size zooms #app, which also scales viewport units (vw, vh). Divide them back
-   so toasts and sheets still fit the screen at 115% and 130%. */
+   so toasts, sheets and popups still fit the screen at 115% and 130%. */
 #app .toasts {
   width: min(calc(92vw / var(--ui-zoom, 1)), 420px);
 }
-#app .sheet {
+#app .sheet,
+#app .modal {
   max-height: calc(88vh / var(--ui-zoom, 1));
   max-height: calc(88dvh / var(--ui-zoom, 1));
 }
