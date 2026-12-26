@@ -8,7 +8,7 @@ import type { LandmarkId } from '../../config/map';
 import { BRANCH_ZOOM, CLUSTER_EXPAND_ZOOM } from '../../config/mapView';
 import type { GameState } from '../../sim/state';
 import { cityLots } from '../city/lotInfo';
-import { openPanel, useGame } from '../store';
+import { clockHeld, openPanel, useGame } from '../store';
 import { initialCamera, mapPlaces, rememberCamera, sceneFor } from './mapScene';
 import { MapController } from './mapController';
 import { landmarkCentre } from './landmarkPins';
@@ -70,7 +70,8 @@ export function MapView() {
   reduced.current = s.settings.reducedMotion || systemReducedMotion();
   // City life stands still while the game is paused (ART_DIRECTION §2.3).
   const frozen = useRef(false);
-  frozen.current = reduced.current || s.clock.speed === 0;
+  // Reading clockHeld() here redraws this view when a panel, sheet or popup opens or closes.
+  frozen.current = reduced.current || s.clock.speed === 0 || clockHeld();
 
   useEffect(() => {
     const c = new MapController({
