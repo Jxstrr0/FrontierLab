@@ -3,13 +3,22 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.2.0.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below). Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
+**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.2.1.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below). Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
 **Live URL:** https://frontierlab.longlight.games/
 **Determinism snapshot:** `0a28f945a3614c` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-26 — A phone that is behind no longer replaces the newer cloud copy (v1.2.1.0, no schema change)
+With two devices on one cloud code, playing a week on the one that was behind put its older lab over the newer copy, without a word.
+- **It looks first.** Every send reads the online copy. If this device never sent or restored it, nothing goes up and backup pauses. A look that fails sends nothing and tries again. The send as the page closes looks too.
+- **You choose.** In a game a note says backup is paused, with a Choose button (it waits for the weekly results to close). Saves shows both labs with their name, date, cash and age, and **Get that lab** or **Keep this one**. If the other device has sent another copy since, Keep this one pauses again on the new one.
+- **Restore from cloud now goes into the autosave at once.** Before, Back up now right after a restore sent the old lab back up. It asks first when the autosave holds another lab or a later week, and says which.
+- **Two tabs share one cloud code.** Each used to make its own.
+- Save codes, saves and backup files are unchanged. `frontierlab.cloud` has one new optional field, `tryFp`.
+- Tests: `tests/app/cloudTwoDevices.test.ts`. Checked in two phone-sized browsers against a stand-in for the saves service, never the real one. Not tried on a real iPhone.
 
 ### 2026-12-25 — Something to decide in weeks 5 to 12 (v1.2.0.0, no schema change)
 A playtest found the first quarter empty once the tutorial ended. Over 100 simulated labs, 39 got no decision at all in weeks 5 to 12. The owner picked "a decision every second week" from four ideas.

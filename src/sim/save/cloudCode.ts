@@ -13,7 +13,10 @@ export interface CloudState {
   code: string | null;
   on: boolean;
   last: number;
+  /** Fingerprint of the last copy this device knows is up there. */
   fp: string;
+  /** The copy being sent now: it may have landed even if the answer never came back. */
+  tryFp?: string;
 }
 
 /** A typed or stored cloud code, tidied to its 16 letters, or null if it isn't one. */
@@ -73,11 +76,15 @@ export function readCloudState(raw: string | null): CloudState {
     o = null;
   }
   const r = (o && typeof o === 'object' && !Array.isArray(o) ? o : {}) as Record<string, unknown>;
+  const hex = (v: unknown) =>
+    typeof v === 'string' ? v.replace(/[^0-9a-f]/g, '').slice(0, 32) : '';
+  const tryFp = hex(r.tryFp);
   return {
     code: cleanCloudCode(r.code),
     on: r.on === true,
     last: isTime(r.last) ? r.last : 0,
-    fp: typeof r.fp === 'string' ? r.fp.replace(/[^0-9a-f]/g, '').slice(0, 32) : '',
+    fp: hex(r.fp),
+    ...(tryFp && { tryFp }),
   };
 }
 

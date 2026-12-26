@@ -8,10 +8,19 @@ import { Confirm, Panel, SectionTitle } from '../components';
 import { track } from '../analytics';
 import { startLoop } from '../loop';
 import { saveToSlot } from '../../sim/save/saveSlot';
-import { allSlotMeta, deleteSlot, loadFromSlot, SLOTS, type SlotId } from '../saves';
+import {
+  allSlotMeta,
+  deleteSlot,
+  loadFromSlot,
+  SLOTS,
+  slotMetaFor,
+  type SaveMeta,
+  type SlotId,
+} from '../saves';
 import { closePanel, peekGame, screen, setGame, toast } from '../store';
 import '../settings/standalone.css';
 import { CloudBackup } from './CloudBackup';
+import { movesAutosaveOn } from './keepSaved';
 import { CodeTransfer, StorageStatus } from './CodeTransfer';
 import { savesBack, savesPart } from './savesNav';
 import { SlotCard } from './SlotCard';
@@ -24,10 +33,26 @@ const SLOT_LABEL: Record<SlotId, string> = {
   '3': 'Slot 3',
 };
 
+/** What loading a game would cost, for the confirm step. */
+function replaceText(
+  p: { state: GameState; what: string; auto?: boolean },
+  inGame: boolean,
+  auto: SaveMeta | null,
+): string {
+  if (!p.auto)
+    return `Loading ${p.what} swaps out the game you're playing. Anything since your last save is lost.`;
+  const it = slotMetaFor('auto', p.state);
+  const coming = `The cloud copy is ${it.bankName}, ${it.date}.`;
+  const lost = auto ? `your autosave (${auto.bankName}, ${auto.date})` : 'your autosave';
+  return inGame
+    ? `${coming} It replaces the game you're playing and ${lost}. To keep yours too, cancel and save it to a slot first.`
+    : `${coming} It replaces ${lost}. To keep that one too, cancel, load it and save it to a slot first.`;
+}
+
 type Pending =
   | { kind: 'overwrite'; slot: SlotId }
   | { kind: 'delete'; slot: SlotId }
-  | { kind: 'replace'; state: GameState; what: string; after?: () => void };
+  | { kind: 'replace'; state: GameState; what: string; after?: () => void; auto?: boolean };
 
 export function SavesScreen(p: { inGame?: boolean }) {
   const inGame = p.inGame === true;
@@ -59,11 +84,23 @@ export function SavesScreen(p: { inGame?: boolean }) {
     else track('game_started', { how: 'load', first: false });
   };
   /** Loading from the title is safe; in game it replaces unsaved progress. */
-  const replaceWith = (state: GameState, what: string, after?: () => void) => {
-    if (inGame) setPending({ kind: 'replace', state, what, after });
+  const replaceWith = (state: GameState, what: string) => {
+    if (inGame) setPending({ kind: 'replace', state, what });
+    else play(state);
+  };
+
+  /**
+   * A cloud copy goes into the autosave at once, so the copy this phone sends next is the lab on
+   * screen, never the one from before. That can write over another lab, or a later week, so it asks.
+   */
+  const loadCloud = (state: GameState, adopt: () => void) => {
+    const after = () =>
+      void saveToSlot('auto', state).then((err) => (err ? toast(err, 'bad') : adopt()));
+    if (inGame || !movesAutosaveOn(state, Infinity, metas.auto))
+      setPending({ kind: 'replace', state, what: 'the cloud copy', after, auto: true });
     else {
       play(state);
-      after?.();
+      after();
     }
   };
 
@@ -131,7 +168,7 @@ export function SavesScreen(p: { inGame?: boolean }) {
           <div id="saves-code" class="saves-anchor" />
           <CodeTransfer inGame={inGame} onLoad={(state) => replaceWith(state, 'the save code')} />
           <div id="saves-cloud" class="saves-anchor" />
-          <CloudBackup onLoad={(state, after) => replaceWith(state, 'the cloud copy', after)} />
+          <CloudBackup onLoad={loadCloud} />
         </div>
       </Panel>
 
@@ -156,8 +193,8 @@ export function SavesScreen(p: { inGame?: boolean }) {
       )}
       {pending?.kind === 'replace' && (
         <Confirm
-          title="Replace your current game?"
-          body={`Loading ${pending.what} swaps out the game you're playing. Anything since your last save is lost.`}
+          title={inGame ? 'Replace your current game?' : 'Replace your autosave?'}
+          body={replaceText(pending, inGame, metas.auto)}
           confirmLabel="Load it"
           danger
           onConfirm={confirm}
