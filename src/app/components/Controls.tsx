@@ -18,11 +18,21 @@ interface StepperProps {
   disabled?: boolean;
 }
 
-/** − value +. Long-press accelerates; tap the value to type one. */
+/** How long − or + is held before it repeats, then the time between repeats. */
+const HOLD_MS = 400;
+const REPEAT_MS = 90;
+
+/**
+ * − value +. A tap steps once, on the click, so a swipe that starts here only
+ * scrolls and Enter or Space work too. Long-press repeats and accelerates; tap
+ * the value to type one.
+ */
 export function Stepper(p: StepperProps) {
   const [editing, setEditing] = useState(false);
   const [text, setText] = useState('');
   const hold = useRef<{ t?: ReturnType<typeof setTimeout>; n: number; v: number }>({ n: 0, v: 0 });
+  /** The press in hand has already stepped, so its click must not. */
+  const held = useRef(false);
   const fmt = p.format ?? ((v: number) => String(v));
   const clampV = (v: number) => Math.min(p.max, Math.max(p.min, Math.round(v / p.step) * p.step));
 
@@ -31,19 +41,29 @@ export function Stepper(p: StepperProps) {
   const start = (dir: 1 | -1) => {
     if (p.disabled) return;
     const h = hold.current;
-    h.n = 0;
+    clearTimeout(h.t);
+    held.current = false;
+    h.n = 1;
     h.v = p.value;
     const tick = () => {
       const mult = h.n > 20 ? 10 : h.n > 8 ? 4 : 1;
       const next = clampV(h.v + dir * p.step * mult);
-      if (next !== h.v) {
-        h.v = next;
-        p.onChange(next);
-      }
+      held.current = true;
+      // At the end of the range the button greys out, and its release may never arrive.
+      if (next === h.v) return;
+      h.v = next;
+      p.onChange(next);
       h.n += 1;
-      h.t = setTimeout(tick, h.n === 1 ? 400 : 90);
+      h.t = setTimeout(tick, REPEAT_MS);
     };
-    tick();
+    h.t = setTimeout(tick, HOLD_MS);
+  };
+  const click = (dir: 1 | -1, e: MouseEvent) => {
+    clearTimeout(hold.current.t);
+    // A click from the keyboard has no press behind it (detail 0).
+    if (held.current && e.detail > 0) return;
+    const next = clampV(p.value + dir * p.step);
+    if (next !== p.value) p.onChange(next);
   };
   const stop = () => clearTimeout(hold.current.t);
 
@@ -65,6 +85,7 @@ export function Stepper(p: StepperProps) {
           aria-label={`Decrease ${p.label ?? ''}`}
           disabled={p.disabled || p.value <= p.min}
           onPointerDown={() => start(-1)}
+          onClick={(e) => click(-1, e)}
           onPointerUp={stop}
           onPointerLeave={stop}
           onPointerCancel={stop}
@@ -100,6 +121,7 @@ export function Stepper(p: StepperProps) {
           aria-label={`Increase ${p.label ?? ''}`}
           disabled={p.disabled || p.value >= p.max}
           onPointerDown={() => start(1)}
+          onClick={(e) => click(1, e)}
           onPointerUp={stop}
           onPointerLeave={stop}
           onPointerCancel={stop}

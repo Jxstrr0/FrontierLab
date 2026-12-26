@@ -45,7 +45,7 @@ Company · HQ · Sales offices · Personal wealth · The Inference (archive) · 
 ### 0.5 Components
 | Component | Behaviour |
 |---|---|
-| `Stepper` | − value +. Long-press accelerates. Tap the value to type. Shows a min/max hint. |
+| `Stepper` | − value +. A tap (or Enter, Space) steps once when the finger lifts, so a swipe that starts on it only scrolls. Long-press accelerates. Tap the value to type. Shows a min/max hint. |
 | `Toggle` | On/off with a label. |
 | `Segmented` | Category switch (Plans / API / Apps (the full name of the last is Apps & Services); Week / Quarter / Year). |
 | `CoinRating` | Five brass coins with fractional fill, plus a number. |
