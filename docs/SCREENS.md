@@ -636,7 +636,7 @@ Opens on the first tick of a new year, after the results modal closes (before an
 
 ## 27. Tutorial
 
-Led by your first office manager in a bar with their portrait, name, step and line; each step lights its target with a brass ring and moves on when you do the thing, never on a timer. When the ring's target is low on the screen the bar docks at the top, under an open panel's header so its Close button stays reachable.
+Led by your first office manager in a bar with their portrait, name, step and line; each step lights its target with a brass ring and moves on when you do the thing, never on a timer. When the ring's target is low on the screen the bar docks at the top, under an open panel's header so its Close button stays reachable. It docks at the top too when a step about a place on the map has nothing to ring, because Layers and Menu are at the foot.
 
 ### 27.1 Part 1: Seed to first contract
 Runs from the seed round (your starting cash) to the first enterprise contract, about two minutes for a new player. Steps, in `TUTORIAL_ORDER` (each skipped when there's nothing to do, e.g. every sales office already has a manager; a replay in a city where your office is open starts at step 4):

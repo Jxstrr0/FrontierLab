@@ -79,6 +79,10 @@ export interface Guidance {
 export const isActiveStep = (step: number | undefined): step is number =>
   step !== undefined && step >= TUTORIAL.first && step <= TUTORIAL.last;
 
+/** Steps that send you to a place on the map: every one but the clock's and the Company summary's. */
+export const isMapStep = (step: number): boolean =>
+  !['week', 'company'].includes(tutorialStepId(step) ?? 'week');
+
 export function enterStep(step: number, obs: TutorialObs): StepMemo {
   const plus: Record<string, number> = {};
   const api: Record<string, boolean> = {};
