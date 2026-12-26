@@ -179,6 +179,16 @@ describe('a price jump and profit', () => {
     );
   });
 
+  it('counts a first quarter that opened late by its selling weeks, not as nothing', () => {
+    // No sales for 8 of the first 13 weeks, then 100 a week, with one jump.
+    const s = booked(0, (quarter, week) => {
+      if (quarter === 0 && week < 8) return 0;
+      return quarter === 0 && week === 12 ? 500 : 100;
+    });
+    expect(s.history.quarterly[0]!.revenue).toBe(900);
+    expect(countedQuarters(s, 4).map((q) => q.revenue)).toEqual([500, 1300, 1300, 1300]);
+  });
+
   it('moves a listed share price no more than the quarter without it', () => {
     const honest = booked(50, () => 100);
     const jumped = booked(50, jumpInTheLast);

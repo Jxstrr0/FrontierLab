@@ -27,8 +27,9 @@ export function roeTtm(state: GameState, equity = balanceSheet(state).equity): n
 }
 
 /**
- * §10.7: the last `n` quarters with what prices earned taken at the quarter's middle week, so a
- * few weeks at a high price add no growth and turn no loss into a profit. Revenue is that figure
+ * §10.7: the last `n` quarters with what prices earned taken at the quarter's middle selling week,
+ * so a few weeks at a high price add no growth and turn no loss into a profit. Weeks with no sales
+ * are left out, so a first quarter that opened late doesn't count as nothing. Revenue is that figure
  * whichever way it moves; profit is only ever taken down to it.
  */
 export function countedQuarters(state: GameState, n: number) {
@@ -37,7 +38,8 @@ export function countedQuarters(state: GameState, n: number) {
     const after = all[all.length - last.length + i - 1]?.endWeek ?? -1;
     const weeks = state.history.weekly.filter((w) => w.week > after && w.week <= q.endWeek);
     const sales = weeks.map((w) => sum(PRODUCT_INCOME.map((line) => w.pnl[line])));
-    const extra = sum(sales) - median(sales) * sales.length;
+    const selling = sales.filter((x) => x > 0);
+    const extra = sum(selling) - median(selling) * selling.length;
     // The extra was taxed like the rest of a profitable quarter.
     const tax = sum(weeks.map((w) => w.pnl.tax));
     const kept = q.netIncome > 0 ? q.netIncome / (q.netIncome + tax) : 1;
