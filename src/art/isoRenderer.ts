@@ -18,8 +18,8 @@ import {
   chunkDest,
   chunkKey,
   chunkRect,
+  chunksAhead,
   chunksInRect,
-  growRange,
   makeChunkGrid,
   pickStop,
   rangeByDistance,
@@ -233,14 +233,10 @@ export const createMapRenderer: CreateMapRenderer = (map, style) => {
         .filter(({ i, j }) => needsWork(grid, i, j))
         .map((c) => ({ grid, ...c }));
       if (view.prefetch !== false) {
-        const ring = rangeByDistance(growRange(grid, range, PREFETCH_RING));
-        for (const c of ring) if (needsWork(grid, c.i, c.j)) tasks.push({ grid, ...c });
         const lower = [...grids.values()].filter((g) => g.stop < stop).pop();
         const lowerRange = lower && chunksInRect(lower, view0);
-        if (lower && lowerRange) {
-          for (const c of rangeByDistance(lowerRange))
-            if (needsWork(lower, c.i, c.j)) tasks.push({ grid: lower, ...c });
-        }
+        const ahead = chunksAhead(grid, range, PREFETCH_RING, lower, lowerRange, lru.budgetPx);
+        for (const t of ahead) if (needsWork(t.grid, t.i, t.j)) tasks.push(t);
       }
       const seen = new Set<string>();
       let pending = 0;

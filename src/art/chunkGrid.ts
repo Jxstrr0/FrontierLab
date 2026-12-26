@@ -96,6 +96,32 @@ export function growRange(grid: ChunkGrid, r: ChunkRange, ring: number): ChunkRa
   };
 }
 
+/**
+ * What to paint ahead of need, once the chunks on screen are done: a ring around
+ * them, then the next stop down so zooming out has something to show at once.
+ * Stops where the store is full, or each one painted would throw out another
+ * that is still wanted, and a still map would never finish.
+ */
+export function chunksAhead(
+  grid: ChunkGrid,
+  range: ChunkRange,
+  ring: number,
+  lower: ChunkGrid | undefined,
+  lowerRange: ChunkRange | null | undefined,
+  budgetPx: number,
+): { grid: ChunkGrid; i: number; j: number }[] {
+  const px = grid.devicePx ** 2;
+  const onScreen = (range.i1 - range.i0 + 1) * (range.j1 - range.j0 + 1);
+  const outside = rangeByDistance(growRange(grid, range, ring))
+    .filter(({ i, j }) => i < range.i0 || i > range.i1 || j < range.j0 || j > range.j1)
+    .map((c) => ({ grid, ...c }));
+  const below =
+    lower && lowerRange ? rangeByDistance(lowerRange).map((c) => ({ grid: lower, ...c })) : [];
+  // Every stop's chunks are the same size in device pixels.
+  const room = Math.max(0, Math.floor(budgetPx / px) - onScreen);
+  return [...outside, ...below].slice(0, room);
+}
+
 /** Every chunk of a range, nearest to the range's centre first. */
 export function rangeByDistance(r: ChunkRange): { i: number; j: number }[] {
   const ci = (r.i0 + r.i1) / 2;
