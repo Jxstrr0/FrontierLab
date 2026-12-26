@@ -1314,8 +1314,10 @@ export const DELEGATE = {
 } as const;
 
 // ─── ARR THAT COUNTS (§10.7) ──────────────────────────────────────────────────
-/** Weeks in the ARR average that decides things: the lower of it and today's ARR counts. */
-export const ARR_AVERAGE_WEEKS = 13;
+/** Weeks in the ARR median that decides things: the lower of it and today's ARR counts. */
+export const ARR_MEDIAN_WEEKS = 13;
+/** An IPO already launched lists on ARR the lab also had before its last this-many weekly closes. */
+export const ARR_SPIKE_WEEKS = 2;
 
 // ─── HISTORY ──────────────────────────────────────────────────────────────────
 export const WEEKLY_HISTORY = 260;
@@ -3176,12 +3178,13 @@ export const DAILY = {
   weeks: 104,
   /** Seed money, enough that a training run is within reach (a recession still halves it). */
   startCash: 2_500_000,
-  /** ARR for bronze, silver and gold after two years (check with scripts/scenarioBaseline.ts). */
+  /** Counted ARR (§10.7) for bronze, silver and gold after two years (check with
+   *  scripts/scenarioBaseline.ts). About 15% under the lines from before ARR was counted. */
   medals: {
-    recession: [8.5e6, 15e6, 30e6],
-    rescue: [4e6, 5e6, 8e6],
-    behind: [9e6, 40e6, 90e6],
-    open: [9e6, 40e6, 90e6],
+    recession: [7.2e6, 12.8e6, 25.5e6],
+    rescue: [3.4e6, 4.3e6, 6.8e6],
+    behind: [7.7e6, 34e6, 77e6],
+    open: [7.7e6, 34e6, 77e6],
   },
   /** How long the phone keeps each day's result. */
   keepDays: 120,

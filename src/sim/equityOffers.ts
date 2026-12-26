@@ -3,7 +3,7 @@
 // fee, plus the IPO eligibility checklist. Read by the Equity tab (as
 // selectors) and by the commands in commands/marketsEquity.ts, so the screen
 // and the action always agree.
-import { ARR_COUNTS } from '../data/arrRule';
+import { ARR_COUNTS, JUMP_PROFIT } from '../data/arrRule';
 import { toCurrency } from '../data/settingsOptions';
 import { IPO, PLACEMENT, SECONDARY } from '../config/balance';
 import { INVESTMENT_BANKS } from '../data/investmentBanks';
@@ -15,7 +15,7 @@ import type { GameState } from './state';
 import { homeCountry } from './homeCountry';
 import { countedArr } from './arr';
 import { runwaySnapshot } from './runway';
-import { fundamentalPerShare, privateValuation } from './valuation';
+import { countedQuarters, fundamentalPerShare, privateValuation } from './valuation';
 
 export interface EquityQuote {
   shares: number;
@@ -97,7 +97,7 @@ const money = (state: GameState, x: number) => {
 /** §19.4 eligibility, one row per rule. */
 export function ipoChecklist(state: GameState): EligibilityRule[] {
   const arr = countedArr(state);
-  const recent = state.history.quarterly.slice(-IPO.profitableQuarters);
+  const recent = countedQuarters(state, IPO.profitableQuarters);
   const profitable = recent.filter((q) => q.netIncome > 0).length;
   const kPrime = state.hq.coverage.finance?.kPrime ?? 1;
   const tier = state.company.tier;
@@ -112,7 +112,7 @@ export function ipoChecklist(state: GameState): EligibilityRule[] {
     },
     {
       id: 'profitable',
-      label: `Profitable in each of the last ${IPO.profitableQuarters} quarters`,
+      label: `Profitable in each of the last ${IPO.profitableQuarters} quarters (${JUMP_PROFIT})`,
       ok: recent.length >= IPO.profitableQuarters && profitable === recent.length,
       detail: `${profitable} of ${IPO.profitableQuarters}`,
     },

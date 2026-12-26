@@ -349,10 +349,11 @@ A book's balance is its **ARR** (annual recurring revenue).
 - **Campaign cost per account** is charged here for campaigns priced that way.
 - **Customers** = all accounts and seats ÷ PRODUCTS_PER_CUSTOMER.
 - **Not on the balance sheet.** ARR is a run-rate, not an asset: revenue reaches the books week by week. Company ARR (`companyArr`) sums every office that isn't closed, Enterprise contract values (§11.5) and partnership mini-books, and is stored in each weekly snapshot (`totals.arr`) for the trend chart, the balance script and counted ARR.
-- **Counted ARR** (`countedArr`; Kelbo's pick, 2026-12-26): the **lower of today's company ARR and its average over the last `ARR_AVERAGE_WEEKS` (13) weekly closes**. It is the figure that decides things: the valuation and every share price built on it (§19.2–19.5), the IPO rule (§19.4), medals judged on ARR (§27), the "A billion in ARR" milestone, a frontier project's minimum (§16.14) and a lender's rate (§19.9). Screens that show ARR show today's; screens that state a requirement name counted ARR.
-  - Weeks before the lab opened count as nothing, so a young lab counts little until it has a quarter behind it.
-  - A week an old save closed without an ARR figure is left out of the average; with no figure at all, today's counts. Nothing already reached (milestones, shares sold, a listing) is taken back, and no state is added.
-  - One week at top prices lifts counted ARR by about a quarter at most on a steady lab (more on one growing fast), against about four times before. Holding the prices for 13 weeks counts in full.
+- **Counted ARR** (`countedArr`; Kelbo's picks, 2026-12-26): the **lower of today's company ARR and the median of the last `ARR_MEDIAN_WEEKS` (13) weekly closes**. It is the figure that decides things: the valuation and every share price built on it (§19.2–19.5), the IPO rule (§19.4), medals judged on ARR (§27), the "A billion in ARR" milestone, a frontier project's minimum (§16.14) and a lender's rate (§19.9). Screens that show ARR show today's; screens that state a requirement name counted ARR.
+  - Weeks before the lab opened count as zero, so a young lab counts little until it has a quarter behind it: on seed 42's one-office lab, about a quarter of today's ARR at week 8, half at week 16 and 80% at week 24.
+  - A week an old save closed without an ARR figure is left out; with no figure at all, today's counts. Nothing already reached (milestones, shares sold, a listing) is taken back, and no state is added.
+  - A week or two at top prices moves it by a few percent at most, against about four times before the rule, and so do two such jumps in one quarter. A price has to hold for about 7 weeks to count. A lab that grows steadily is counted about 6 weeks behind its screens.
+- **Counted quarters** (`countedQuarters`): growth and profit are read the same way. A quarter's sales (plans, API, apps and enterprise contracts) are taken as its **median week × its weeks**. The growth multiple (§19.2) uses that revenue. The IPO's profitable quarters (§19.4) and the earnings shock on a listed share (§19.5) take the difference off a quarter's profit, after its tax, and never add to it. Statements, reports and cash show what was really booked, and board votes (§15) and runway read it too.
   - Costs that scale with ARR (§23) and the board's reserve (§19.6b) still read today's.
 
 ## 11.0 Customer businesses
@@ -946,7 +947,7 @@ The finish line: the first model that can do research on its own. It is the last
 - ARR here and in §19.3–19.5 is your lab's **counted ARR** (§10.7). Rivals are priced on their own ARR and revenue as before.
 - `value/share = max(BVPS, ARR × multiple ÷ shares)`: book value is the floor.
 - `multiple = clamp(3 + 6 × clamp(growth, 0, 2) + 2 × (model quality − quality bar), 1.5, 16)` (`VALUATION`).
-- `growth` = the latest quarter's revenue ÷ the same quarter a year earlier − 1. With fewer than five quarters reported it is the growth since the first quarter, scaled to a year (`(last/first)^(4/n) − 1`). It is 0 before two quarters.
+- `growth` = the latest quarter's revenue ÷ the same quarter a year earlier − 1, both as counted quarters (§10.7). With fewer than five quarters reported it is the growth since the first quarter, scaled to a year (`(last/first)^(4/n) − 1`). It is 0 before two quarters.
 - Private: `valuation/share = max(BVPS, ARR × multiple × PRIVATE_VALUATION (0.8) ÷ shares)`.
 - **Worked numbers:** 10M shares, BVPS $5, ARR $50M, a model at the bar, private.
   - Flat revenue: 3× → $12.00.
@@ -970,7 +971,7 @@ The finish line: the first model that can do research on its own. It is the last
   - not in a Recession, unless runway is Strong (§15)
 - **Choices:** float 10–40% as new shares, and the investment bank (fee 4.0–6.5%; quality sets the first-day pop of 0–25%).
 - **Offer price:** `max(BVPS, ARR × multiple ÷ shares) × 0.9` (§19.2).
-- **Listing:** at the next quarter-end tick, with a news event. Eligibility is checked again then; if it fails the IPO is withdrawn. The ARR rule fails on listing day only when today's ARR is under the line too: the launch already passed on counted ARR, so nobody is refused because the 13-week window moved, and an IPO launched in an older version lists as it would have.
+- **Listing:** at the next quarter-end tick, with a news event. Eligibility is checked again then; if it fails the IPO is withdrawn. The launch already passed on counted ARR, so on listing day the ARR rule also passes when the lab is over the line both today and at the close before the last `ARR_SPIKE_WEEKS` (2): nobody is refused because the 13-week window moved, an IPO launched in an older version still lists, and a price jump at the quarter's end can't hold up an IPO whose ARR has fallen.
 - **Float:** the float % is the public's share after listing: new shares = outstanding × f ÷ (1 − f). The ticker comes from your monogram; the exchange is your home country's.
 
 ### 19.5 Your lab while public
@@ -978,7 +979,7 @@ The finish line: the first model that can do research on its own. It is the last
 - `irPenalty = 1 − 0.15 × (1 − financeCoverage')`
 - **Sentiment:**
   - mean-reverting random walk: σ = 2% per week, reverting at 5% per week toward 1
-  - shocks: incidents −3% to −15%; earnings growth vs last quarter ±(0–8%); dividend raise +3%, cut −6%
+  - shocks: incidents −3% to −15%; earnings growth vs last quarter ±(0–8%, on counted quarters, §10.7); dividend raise +3%, cut −6%
 - **Price:** `price = ema(price, target, 0.15) × (1 + normal(0, 0.025))`.
 - Track the 52-week high/low and P/E.
 - **Details:** sentiment stays within 0.4–1.8. Incident shock = −(3% + 12% × severity), severity per type in `INCIDENT_PRICE_SEVERITY` (minor office mishaps, reminders, city and personal cases don't move it). Earnings growth of 25% or more (or a swing from loss to profit) gives the full ±8%. A weekly move of 8% or more is news.
@@ -1331,8 +1332,8 @@ The main groups, with the defaults shown above. Names marked (legacy) belong to 
 | Two years behind | every rival model `behindYears × RIVAL_MODEL.perYear` better; the race's pace line starts there too | points clear of the best other model |
 | Open weights only | nothing; each trained model is published (§16.16) the week it launches | your model's quality |
 
-- **ARR goals** are judged on counted ARR (§10.7), so a price jump just before the deadline counts for little. A result already filed keeps its score; a run under way is judged this way at its end.
-- **Medal lines, measured after that change** (`scripts/scenarioBaseline.ts daily 24`, `career 6`): a growing lab's daily score reads about 15% lower, so the scripted `steady` player now often takes bronze where it took silver; career medals are unchanged. The lines themselves were not moved.
+- **ARR goals** are judged on counted ARR (§10.7), so a price jump just before the deadline counts for nothing. A result already filed keeps its score and medal; a run under way is judged this way at its end.
+- **Daily medal lines** (Kelbo's pick, 2026-12-26) are about 15% under the ones from before ARR was counted: recession $7.2M / $12.8M / $25.5M, rescue $3.4M / $4.3M / $6.8M, behind and open $7.7M / $34M / $77M. Over the first 48 days (`scripts/scenarioBaseline.ts daily 48`) the scripted `steady` player earns 78 medal steps (79 before) and `aggressive` 87 (86); `idle` now scrapes 2 bronzes (0). Career goals were not moved and their medals are about the same.
 - **Verdict** (`scenarioGoal.ts`, tick step 15): at the end week, or the week the lab goes under (no medal). Medals are the highest of three thresholds reached (`SCENARIO.goals`, `DAILY.medals`).
 - **The day** (`daily.ts`): #1 is `DAILY.firstDay`. The seed and the city come from a hash of the date; the scenarios come in shuffled blocks of four, so each turns up once in every four days. 104 weeks, always judged on ARR, with $2.5M seed money ($1M in a recession).
 - **The log:** the first finished run of a day counts. The streak is the days in a row with a finished run, medal or not; today unplayed doesn't break it.

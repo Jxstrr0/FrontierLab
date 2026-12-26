@@ -48,6 +48,13 @@ export const PNL_LINES: readonly PnlLine[] = [
   'tax',
 ];
 
+/** What a price earns: plans, API, apps and enterprise contracts. */
+export const PRODUCT_INCOME: readonly PnlLine[] = [
+  'accountFees',
+  'serviceFees',
+  'cardFees',
+  'loanInterest',
+];
 export const INTEREST_INCOME: readonly PnlLine[] = ['loanInterest', 'ventureDebtInterest'];
 /** Interest on venture debt and drawn credit lines (§19.9). */
 export const INTEREST_EXPENSE: readonly PnlLine[] = ['corporateInterest'];

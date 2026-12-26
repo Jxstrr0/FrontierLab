@@ -7,7 +7,8 @@ import { PRIVATE_VALUATION, QUARTERS_PER_YEAR, VALUATION } from '../config/balan
 import { countedArr } from './arr';
 import { balanceSheet } from './balanceSheet';
 import { dpow } from './detmath';
-import { clamp } from './math';
+import { PRODUCT_INCOME } from './ledger';
+import { clamp, median, sum } from './math';
 import { bookValuePerShare } from './shares';
 import type { GameState } from './state';
 import { activeModel, modelQuality, qualityBar } from './underwriting';
@@ -26,12 +27,31 @@ export function roeTtm(state: GameState, equity = balanceSheet(state).equity): n
 }
 
 /**
+ * §10.7: the last `n` quarters with what prices earned taken at the quarter's middle week, so a
+ * few weeks at a high price add no growth and turn no loss into a profit. Revenue is that figure
+ * whichever way it moves; profit is only ever taken down to it.
+ */
+export function countedQuarters(state: GameState, n: number) {
+  const all = state.history.quarterly;
+  return all.slice(-n).map((q, i, last) => {
+    const after = all[all.length - last.length + i - 1]?.endWeek ?? -1;
+    const weeks = state.history.weekly.filter((w) => w.week > after && w.week <= q.endWeek);
+    const sales = weeks.map((w) => sum(PRODUCT_INCOME.map((line) => w.pnl[line])));
+    const extra = sum(sales) - median(sales) * sales.length;
+    // The extra was taxed like the rest of a profitable quarter.
+    const tax = sum(weeks.map((w) => w.pnl.tax));
+    const kept = q.netIncome > 0 ? q.netIncome / (q.netIncome + tax) : 1;
+    return { revenue: q.revenue - extra, netIncome: q.netIncome - Math.max(0, extra) * kept };
+  });
+}
+
+/**
  * §19.2: the latest quarter's revenue against the same quarter a year earlier.
  * With under five quarters reported, the growth since the first one, scaled to
  * a year; 0 before two quarters or while the base is zero.
  */
 export function revenueGrowth(state: GameState): number {
-  return quarterlyGrowth(state.history.quarterly);
+  return quarterlyGrowth(countedQuarters(state, QUARTERS_PER_YEAR + 1));
 }
 
 /** §19.2 growth over a list of reported quarters, oldest first (yours or a rival's). */

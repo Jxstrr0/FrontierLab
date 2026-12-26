@@ -2,7 +2,7 @@
 // paid-in capital (identity kept), an office holding ARR, four profitable
 // quarters on record and a Strong tier, so it qualifies for an IPO;
 // `publicBank` also lists it.
-import { ARR_AVERAGE_WEEKS } from '../../src/config/balance';
+import { ARR_MEDIAN_WEEKS } from '../../src/config/balance';
 import { companyArr } from '../../src/sim/arr';
 import { balanceSheet } from '../../src/sim/balanceSheet';
 import * as cmd from '../../src/sim/commands';
@@ -23,7 +23,7 @@ export function addCapital(s: GameState, amount: number): void {
 /** The lab has had today's ARR for a quarter already, so all of it counts (§10.7). */
 export function holdArr(s: GameState): void {
   const empty = closeWeek(structuredClone(s));
-  while (s.history.weekly.length < ARR_AVERAGE_WEEKS) s.history.weekly.push(structuredClone(empty));
+  while (s.history.weekly.length < ARR_MEDIAN_WEEKS) s.history.weekly.push(structuredClone(empty));
   for (const w of s.history.weekly) w.totals.arr = companyArr(s);
 }
 

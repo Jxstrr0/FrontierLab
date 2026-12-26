@@ -5,19 +5,19 @@ Claude Code updates this at the end of every session. Newest entries go at the t
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
 **Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.2.3.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below). Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
 **Live URL:** https://frontierlab.longlight.games/
-**Determinism snapshot:** `03a10de16f3f3c` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
+**Determinism snapshot:** `051925003b7645` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
 
 ### 2026-12-26 — Counted ARR (v1.2.3.0, no schema change)
-- **Done:** medals judged on ARR, share sales, the valuation and the IPO rule count the lower of today's ARR and its 13-week average (Kelbo's pick), and so do the billion milestone, frontier projects' minimum and the loan rate (SIMULATION §10.7). Screens that state a requirement say which figure counts. The weekly closes already held what was needed, so saves are unchanged.
-- **Why:** one week at top prices multiplied ARR about four times. It now moves counted ARR by about a quarter.
-- **Determinism snapshot:** changed (`0a28f945a3614c` → `03a10de16f3f3c`): loan offer rates, the valuation history and the annual report's value and worth.
+- **Done:** a price jump of a week or two now counts for nothing. Medals judged on ARR, share sales, the valuation and the IPO rule count the lower of today's ARR and its 13-week median (Kelbo's pick), and so do the billion milestone, frontier projects' minimum and the loan rate. Growth, the IPO's profitable quarters and the earnings shock read each quarter's sales at its middle week (SIMULATION §10.7). Screens that state a requirement say which figure counts. Saves are unchanged.
+- **Daily medal lines** are about 15% lower (Kelbo's pick). Stored daily results are not recomputed; career goals did not move.
+- **Why:** one week at top prices multiplied ARR about four times. It now moves counted figures by a few percent at most.
+- **Honest play:** counted ARR runs about 6 weeks behind today's on a growing lab. A young lab counts little (about a quarter of today's at week 8).
+- **Determinism snapshot:** changed (`0a28f945a3614c` → `051925003b7645`): loan offer rates, the valuation history and the annual report's value and worth.
 - **Balance report** (steady, seed 42, 10 years): IPO listed week 157 → 182, year 1 ARR $9.5M → $8.0M, year 2 offices 4 → 2 (the early raise is smaller), year 10 ARR $3.53B → $3.69B, all checkpoints in range (was 4 warnings). Billion-ARR milestone week 254 → 268.
-- **Medals:** daily scores of a growing lab read about 15% lower and the lines did not move; career medals are unchanged. Stored daily results are not recomputed.
-- **For the owner:** whether to lower the daily medal lines.
 
 ### 2026-12-26 — Bug pass: saves, shares, small screens (v1.2.2.0, no schema change)
 Nineteen bugs from a round of testing. One more, on how the daily lab is scored, waits for the owner (below).

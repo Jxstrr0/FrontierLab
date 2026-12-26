@@ -7,6 +7,7 @@ import { SEGMENTS, type SegmentId } from '../../data/types';
 import { cityReach } from '../../sim/branch/cityMarket';
 import { officeInCity } from '../../sim/branch/officeSize';
 import { tileDistance } from '../../sim/citygen';
+import { median } from '../../sim/math';
 import type { GameState, Lot } from '../../sim/state';
 
 // Wording thresholds for the UI only (not simulation numbers). Traffic and rent
@@ -27,13 +28,6 @@ export const districtName = (lot: Lot): string =>
 /** Storefronts in the city the player is in. */
 export function cityLots(s: GameState): Lot[] {
   return Object.values(s.world.lots).filter((l) => l.cityId === s.world.currentCityId);
-}
-
-export function median(values: number[]): number {
-  if (values.length === 0) return 0;
-  const sorted = [...values].sort((a, b) => a - b);
-  const mid = Math.floor(sorted.length / 2);
-  return sorted.length % 2 ? sorted[mid]! : (sorted[mid - 1]! + sorted[mid]!) / 2;
 }
 
 export function average(values: number[]): number {

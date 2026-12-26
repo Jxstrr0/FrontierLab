@@ -3,7 +3,7 @@
 // shareholders, and your personal line: cash plus your holdings, totalling
 // netWorth() like the Personal Wealth screen.
 import { PRIVATE_VALUATION } from '../../config/balance';
-import { ARR_COUNTS } from '../../data/arrRule';
+import { ARR_COUNTS, JUMP_GROWTH } from '../../data/arrRule';
 import { countedArr } from '../../sim/arr';
 import { topHolders } from '../../sim/marketHolders';
 import { netWorth } from '../../sim/netWorth';
@@ -53,7 +53,7 @@ export function ShareSummary(p: { s: GameState }) {
             Investors value a private lab at {revenueMultiple(s).toFixed(1)}× its ARR (faster
             revenue growth and a model ahead of the market raise the multiple), less a{' '}
             {pct(1 - PRIVATE_VALUATION.discount, 0)} private discount, and never below book value.
-            The ARR they count is {ARR_COUNTS}: {money(countedArr(s), sym)} now.
+            The ARR they count is {ARR_COUNTS}: {money(countedArr(s), sym)} now. {JUMP_GROWTH}
           </p>
         )}
       </Card>

@@ -7,7 +7,7 @@ import { IPO } from '../config/balance';
 import { EXCHANGES } from '../data/stocks';
 import { INVESTMENT_BANKS } from '../data/investmentBanks';
 import type { EquityQuote } from './equityOffers';
-import { companyArr } from './arr';
+import { arrBeforeJump } from './arr';
 import { ipoChecklist } from './equityOffers';
 import { pushEvent } from './events';
 import { postCash } from './ledger';
@@ -81,15 +81,15 @@ export function listPendingIpo(state: GameState): boolean {
   const ipo = stock.ipo;
   if (!ipo) return false;
   delete stock.ipo;
-  // The launch passed on counted ARR (§10.7), which is what stops a price jump. Listing day turns
-  // the ARR rule down only if today's ARR is under the line as well, so nobody is refused because
-  // the 13-week window moved, and an IPO launched before that rule lists as it would have.
+  // The launch passed on counted ARR (§10.7). Listing day turns the ARR rule down only if the lab
+  // is also under the line today or was before any price jump, so nobody is refused because the
+  // 13-week window moved, and an IPO launched before that rule still lists.
   const failed = ipoChecklist(state).find(
-    (r) => !r.ok && !(r.id === 'arr' && companyArr(state) >= IPO.minArr),
+    (r) => !r.ok && !(r.id === 'arr' && arrBeforeJump(state) >= IPO.minArr),
   );
   const bankName = state.meta.bankName;
   if (failed) {
-    const reason = `${failed.label} (now ${failed.detail}).`;
+    const reason = `${failed.label}, now ${failed.detail}.`;
     stock.ipoWithdrawn = { week: state.clock.week, reason };
     pushEvent(state, 'IPO_WITHDRAWN', { bank: bankName, reason }, 4);
     return false;

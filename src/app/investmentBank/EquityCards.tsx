@@ -152,10 +152,10 @@ export function IpoCard(p: { bankId: string }) {
               </li>
             ))}
           </ul>
-          {countedArr(s) < companyArr(s) && (
+          {money(countedArr(s), sym) !== money(companyArr(s), sym) && (
             <p class="muted small">
               Today’s ARR is {money(companyArr(s), sym)}. Only {money(countedArr(s), sym)} of it
-              counts until the average catches up.
+              counts so far. The rest counts once it has lasted.
             </p>
           )}
           <Stepper
