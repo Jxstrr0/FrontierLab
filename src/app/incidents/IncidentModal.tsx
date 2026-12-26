@@ -1,7 +1,7 @@
 // Incident modal (SCREENS §22): "Incident" with the case's scope, the advisor
 // telling the story, a "Case 1 of N" pager, two or three choices with their cost
 // and effect, and for branch cases a link to hand them to the branch manager.
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { avatarFromSeed } from '../../art/portraits';
 import { INCIDENT_SPECS } from '../../data/incidents';
 import { RACE_SPECS } from '../../data/incidentsRace';
@@ -17,10 +17,14 @@ import { showGameOver } from '../loop';
 import { act, modal, openPanel, toast, useGame } from '../store';
 import './incidents.css';
 
+/** A case takes no answer for this long after it comes up. */
+const SETTLE_MS = 400;
+
 export function IncidentModal() {
   const s = useGame();
   const cases = s.incidents.active;
   const [index, setIndex] = useState(0);
+  const shown = useRef({ id: '', at: 0 });
   const close = () => (modal.value = null);
   // Every case closed (a deadline, say): nothing left to show.
   useEffect(() => {
@@ -34,7 +38,11 @@ export function IncidentModal() {
   const title = String(inc.data.title ?? spec?.title ?? inc.type);
   const where = scopeLabel(s, inc);
 
+  if (shown.current.id !== inc.id) shown.current = { id: inc.id, at: performance.now() };
+
   const choose = (optionId: string) => {
+    // The second tap of a double tap would answer the next case, unread.
+    if (performance.now() - shown.current.at < SETTLE_MS) return;
     const r = act(cmd.resolveIncident, inc.id, optionId);
     if (!r.ok) return;
     const label = inc.options.find((o) => o.id === optionId)?.label ?? '';
