@@ -639,7 +639,7 @@ Opens on the first tick of a new year, after the results modal closes (before an
 Led by your first office manager in a bar with their portrait, name, step and line; each step lights its target with a brass ring and moves on when you do the thing, never on a timer. When the ring's target is low on the screen the bar docks at the top, under an open panel's header so its Close button stays reachable.
 
 ### 27.1 Part 1: Seed to first contract
-Runs from the seed round (your starting cash) to the first enterprise contract, about two minutes for a new player. Steps, in `TUTORIAL_ORDER` (each skipped when there's nothing to do, e.g. every sales office already has a manager):
+Runs from the seed round (your starting cash) to the first enterprise contract, about two minutes for a new player. Steps, in `TUTORIAL_ORDER` (each skipped when there's nothing to do, e.g. every sales office already has a manager; a replay in a city where your office is open starts at step 4):
 1. Find a storefront (the seed round is your cash, top left; tap a gold marker)
 2. Build a sales office (one per city)
 3. Open the doors (close the panel, tap play, fit-out takes the week; the "Open" card, then the first weekly results, Continue)

@@ -4,6 +4,7 @@
 import { RACE_SPECS } from '../../data/incidentsRace';
 import { trainingEventOf } from '../../data/incidentsTraining';
 import { basePrice, isOffered } from '../../sim/branch/pricing';
+import { officeInCity } from '../../sim/branch/officeSize';
 import { ipoChecklist } from '../../sim/equityOffers';
 import type { DeptId, GameState, Manager } from '../../sim/state';
 import { cityCoverage } from '../city/lotInfo';
@@ -40,6 +41,8 @@ export function observe(
     running: s.clock.speed > 0,
     week: s.clock.week,
     branches,
+    officeHere: !!officeInCity(s, s.world.currentCityId),
+    fittingOut: Object.values(s.branches).some((b) => b.status === 'fitout'),
     loansBooked: s.underwriting.loansBooked,
     pendingApps: Object.values(s.dealDesk.rfps).filter(
       (r) => r.kind === 'new' && own.has(r.branchId),

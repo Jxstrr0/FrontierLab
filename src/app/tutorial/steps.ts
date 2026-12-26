@@ -24,6 +24,10 @@ export interface TutorialObs {
   week: number;
   /** Your branches, oldest first. */
   branches: BranchObs[];
+  /** You have an office in this city (one per city, so no other can be built here). */
+  officeHere: boolean;
+  /** An office is still being fitted out. */
+  fittingOut: boolean;
   /** Contracts won so far (underwriting.loansBooked, the AI model's Internal History). */
   loansBooked: number;
   /** New Deal Desk proposal requests waiting at any of your offices. */
@@ -110,12 +114,15 @@ export function updateMemo(memo: StepMemo, obs: TutorialObs): StepMemo {
 }
 
 /**
- * Steps with nothing to do are skipped: every branch already has a manager or
- * the API, or every manager runs the branch's marketing.
+ * Steps with nothing to do are skipped: this city already has your office (a
+ * replayed tutorial), every branch already has a manager or the API, or every
+ * manager runs the branch's marketing.
  */
 export function alreadyDone(memo: StepMemo, obs: TutorialObs): boolean {
   if (obs.branches.length === 0) return false;
   const id = tutorialStepId(memo.step);
+  if (id === 'storefront' || id === 'build') return obs.officeHere;
+  if (id === 'week') return obs.officeHere && !obs.fittingOut;
   if (id === 'manager') return obs.branches.every((b) => b.managerId);
   if (id === 'api') return obs.branches.every((b) => b.api);
   if (id === 'campaign') return obs.branches.every((b) => b.marketingDelegated);
