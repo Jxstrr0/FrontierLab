@@ -7,6 +7,9 @@ import type { GameState } from '../state';
 
 export function migrateSafety(state: GameState): void {
   const c = state.company;
+  // The ratio reads these, and a save this old has none (they came at 18 and 27).
+  state.powerDeals ??= {};
+  state.projects ??= { done: [] };
   const snap = safetySnapshot(state);
   c.safetyRatio = snap.ratio;
   if (c.tier !== snap.tier) c.tierWeeks = 0;
