@@ -13,6 +13,7 @@ import {
   deleteSlot,
   loadFromSlot,
   SLOTS,
+  slotMeta,
   slotMetaFor,
   type SaveMeta,
   type SlotId,
@@ -20,7 +21,6 @@ import {
 import { closePanel, peekGame, screen, setGame, toast } from '../store';
 import '../settings/standalone.css';
 import { CloudBackup } from './CloudBackup';
-import { movesAutosaveOn } from './keepSaved';
 import { CodeTransfer, StorageStatus } from './CodeTransfer';
 import { savesBack, savesPart } from './savesNav';
 import { SlotCard } from './SlotCard';
@@ -32,6 +32,13 @@ const SLOT_LABEL: Record<SlotId, string> = {
   '2': 'Slot 2',
   '3': 'Slot 3',
 };
+
+/**
+ * Whether restoring a cloud copy asks first: always, unless there is nothing to lose. It never
+ * guesses that the autosave is the same lab, because every Quick start lab has the same name.
+ */
+export const asksBeforeCloud = (inGame: boolean, auto: SaveMeta | null): boolean =>
+  inGame || auto !== null;
 
 /** What loading a game would cost, for the confirm step. */
 function replaceText(
@@ -91,12 +98,12 @@ export function SavesScreen(p: { inGame?: boolean }) {
 
   /**
    * A cloud copy goes into the autosave at once, so the copy this phone sends next is the lab on
-   * screen, never the one from before. That can write over another lab, or a later week, so it asks.
+   * screen, never the one from before. That writes over the lab in the autosave, so it asks.
    */
   const loadCloud = (state: GameState, adopt: () => void) => {
     const after = () =>
       void saveToSlot('auto', state).then((err) => (err ? toast(err, 'bad') : adopt()));
-    if (inGame || !movesAutosaveOn(state, Infinity, metas.auto))
+    if (asksBeforeCloud(inGame, slotMeta('auto')))
       setPending({ kind: 'replace', state, what: 'the cloud copy', after, auto: true });
     else {
       play(state);

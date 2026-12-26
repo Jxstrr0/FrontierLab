@@ -15,10 +15,10 @@ Claude Code updates this at the end of every session. Newest entries go at the t
 With two devices on one cloud code, playing a week on the one that was behind put its older lab over the newer copy, without a word.
 - **It looks first.** Every send reads the online copy. If this device never sent or restored it, nothing goes up and backup pauses. A look that fails sends nothing and tries again. The send as the page closes looks too.
 - **You choose.** In a game a note says backup is paused, with a Choose button (it waits for the weekly results to close). Saves shows both labs with their name, date, cash and age, and **Get that lab** or **Keep this one**. If the other device has sent another copy since, Keep this one pauses again on the new one.
-- **Restore from cloud now goes into the autosave at once.** Before, Back up now right after a restore sent the old lab back up. It asks first when the autosave holds another lab or a later week, and says which.
+- **Restore from cloud now goes into the autosave at once.** Before, Back up now right after a restore sent the old lab back up. It asks first whenever the autosave holds a lab, and names both. It doesn't guess whether they are the same lab: every Quick start lab is called Frontier Lab.
 - **Two tabs share one cloud code.** Each used to make its own.
 - Save codes, saves and backup files are unchanged. `frontierlab.cloud` has one new optional field, `tryFp`.
-- Tests: `tests/app/cloudTwoDevices.test.ts`. Checked in two phone-sized browsers against a stand-in for the saves service, never the real one. Not tried on a real iPhone.
+- Tests: `tests/app/cloudTwoDevices.test.ts`, `tests/app/cloudRestoreAsks.test.ts`. Checked in two phone-sized browsers against a stand-in for the saves service, never the real one. Not tried on a real iPhone.
 
 ### 2026-12-25 — Something to decide in weeks 5 to 12 (v1.2.0.0, no schema change)
 A playtest found the first quarter empty once the tutorial ended. Over 100 simulated labs, 39 got no decision at all in weeks 5 to 12. The owner picked "a decision every second week" from four ideas.
