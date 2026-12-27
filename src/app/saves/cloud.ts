@@ -24,10 +24,17 @@
 // Saves screen shows both labs with Get that lab and Keep this one. A look that
 // fails sends nothing. A send as the page closes looks too, so when the page
 // goes before the answer comes, nothing goes up and the next save tries again.
+//
+// Two devices sending in the same moment (1.2.4.0): both can look before either
+// sends. So a send says which copy it means to replace: `over`, the service's own
+// time on the copy that look found, or 0 for none. If another copy got there
+// first, the service writes nothing and answers 409, and the send looks once more
+// and goes by the same rules.
 import {
   cleanCloudCode,
   fingerprint,
   isTime,
+  MAX_TRIES,
   newCloudCode,
   readCloudState,
   slotToCode,
@@ -243,15 +250,27 @@ export class Cloud {
 
   /**
    * Reads the copy up there before a send. Null when there is none. Throws when it can't be
-   * read, so a send never goes ahead on a guess.
+   * read, so a send never goes ahead on a guess. `over` names that copy to the service; a very
+   * old copy may have no time to name it by, and is then replaced without one.
    */
-  private async look(code: string): Promise<{ code: string; savedAt: number } | null> {
+  private async look(
+    code: string,
+  ): Promise<{ code: string; savedAt: number; over?: number } | null> {
     const r = await fetch(URL_BASE + code, REQUEST);
     if (r.status === 404) return null;
     if (!r.ok) throw new Error(`cloud ${r.status}`);
-    const d = (await r.json()) as { code?: unknown; savedAt?: unknown } | null;
+    const d = (await r.json()) as {
+      code?: unknown;
+      savedAt?: unknown;
+      receivedAt?: unknown;
+    } | null;
     if (typeof d?.code !== 'string' || !d.code) throw new Error('cloud copy unreadable');
-    return { code: d.code, savedAt: isTime(d.savedAt) ? Math.min(d.savedAt, Date.now()) : 0 };
+    const at = d.receivedAt;
+    return {
+      code: d.code,
+      savedAt: isTime(d.savedAt) ? Math.min(d.savedAt, Date.now()) : 0,
+      ...(isTime(at) && Number.isInteger(at) && at > 0 && { over: at }),
+    };
   }
 
   async send(leaving: boolean): Promise<void> {
@@ -293,37 +312,12 @@ export class Cloud {
     const was = this.force;
     this.force = false;
     try {
-      const there = await this.look(c.code);
-      // Switched off, restored, or changed in another tab while looking: start over.
-      if (this.state !== c || !c.on) {
+      if (!(await this.lookAndPut(c, code, fp, leaving))) {
+        // Nothing went up and nothing was lost: start over with a fresh look, later.
         this.dirty = true;
         this.force = was;
         if (this.state.on) this.retryIn(WAIT_MS);
-        return;
       }
-      if (there) {
-        const up = fingerprint(there.code);
-        if (up !== c.fp && up !== c.tryFp && up !== fp) {
-          this.error = 'newer';
-          this.there = there;
-          this.onPause();
-          return;
-        }
-        c.fp = up;
-        if (up === fp) return this.sent(c, fp); // already up there
-      }
-      c.tryFp = fp;
-      this.store();
-      const r = await fetch(URL_BASE + c.code, {
-        ...REQUEST,
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ savedAt: Date.now(), code }),
-        keepalive: leaving,
-      });
-      if (r.status === 413) this.error = 'big';
-      else if (!r.ok) throw new Error(`cloud ${r.status}`);
-      else this.sent(c, fp);
     } catch {
       this.dirty = true;
       this.force = was;
@@ -335,13 +329,58 @@ export class Cloud {
     }
   }
 
+  /** One send: false when it has to start over. Throws when the service can't be reached. */
+  private async lookAndPut(
+    c: CloudState,
+    code: string,
+    fp: string,
+    leaving: boolean,
+  ): Promise<boolean> {
+    for (const refused of [false, true]) {
+      const there = await this.look(c.code!);
+      // Switched off, restored, or changed in another tab while looking.
+      if (this.state !== c || !c.on) return false;
+      if (there) {
+        const up = fingerprint(there.code);
+        if (up !== c.fp && !c.tries?.includes(up) && up !== fp) {
+          this.error = 'newer';
+          this.there = { code: there.code, savedAt: there.savedAt };
+          this.onPause();
+          return true;
+        }
+        c.fp = up;
+        if (up === fp) {
+          this.sent(c, fp); // already up there
+          return true;
+        }
+      }
+      // Refused, yet the copy is this device's own (an earlier send that landed late).
+      if (refused) return false;
+      c.tries = [...(c.tries ?? []).filter((t) => t !== fp), fp].slice(-MAX_TRIES);
+      this.store();
+      const r = await fetch(URL_BASE + c.code, {
+        ...REQUEST,
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ savedAt: Date.now(), code, over: there ? there.over : 0 }),
+        keepalive: leaving,
+      });
+      if (r.status === 409) continue; // another copy got there first: see whose it is
+      if (r.status === 413) this.error = 'big';
+      else if (!r.ok) throw new Error(`cloud ${r.status}`);
+      else this.sent(c, fp);
+      return true;
+    }
+    return false;
+  }
+
   /** The copy with fingerprint `fp` is up there under `c`'s code. */
   private sent(c: CloudState, fp: string): void {
     const now = this.state;
     if (now.code === c.code) {
       now.last = Date.now();
       now.fp = fp;
-      delete now.tryFp;
+      delete now.tries;
       this.error = '';
       this.store();
     }
