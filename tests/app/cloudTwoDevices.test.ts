@@ -188,7 +188,7 @@ describe('two devices on one cloud code', () => {
     again.now();
     await quiet(0);
     expect(up!.code).toBe('FL1:w22');
-    expect(readCloudState(items.get(KEY)!).tryFp).toBeUndefined();
+    expect(readCloudState(items.get(KEY)!).tries).toBeUndefined();
   });
 
   it('drops a send that a restore overtook', async () => {

@@ -3,13 +3,20 @@
 Claude Code updates this at the end of every session. Newest entries go at the top.
 
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
-**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.2.3.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below). Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
+**Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.2.4.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below). Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
 **Live URL:** https://frontierlab.longlight.games/
 **Determinism snapshot:** `0e337c3109d61f` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
 ## Session log
+
+### 2026-12-27 — Two phones saving in the same moment (v1.2.4.0, no schema change)
+The game already looked before it sent a cloud copy, but two phones seconds apart could both look, then both send, and the later one won without a word. Kelbo's pick: close that gap in every game.
+- **Each send names the copy it means to replace** (`over`: the service's own time on the copy the look found, or 0 for none). If another copy got there first, the service writes nothing. The game looks once more and shows the same Paused message and choices as before.
+- **No false alarms.** If the copy up there is this phone's own (a send that landed late as the page closed, or another tab), it says nothing and tries again a minute later. It now remembers the last four sends with no answer, not one (`tries` in `frontierlab.cloud`; the old `tryFp` is still read).
+- Normal play makes no extra requests. Words on screen, saves, save codes and backup files are unchanged.
+- Tests: `tests/app/cloudOver.test.ts`, against a stand-in for the service, and once against the service's real code with a pretend database. Not tried on a real iPhone.
 
 ### 2026-12-26 — Counted ARR (v1.2.3.0, no schema change)
 - **Done:** a price jump of a week or two now counts for nothing. Medals judged on ARR, share sales, the valuation and the IPO rule count the lower of today's ARR and its 13-week median (Kelbo's pick), and so do the billion milestone, frontier projects' minimum and the loan rate. Growth, the IPO's profitable quarters and the earnings shock read each quarter's sales at its middle week (SIMULATION §10.7). Screens that state a requirement say which figure counts. Saves are unchanged.

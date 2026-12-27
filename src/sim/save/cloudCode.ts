@@ -15,9 +15,13 @@ export interface CloudState {
   last: number;
   /** Fingerprint of the last copy this device knows is up there. */
   fp: string;
-  /** The copy being sent now: it may have landed even if the answer never came back. */
-  tryFp?: string;
+  /**
+   * Copies sent whose answer hasn't come back, newest last. Any of them may have landed, even
+   * after a later look: one sent as the page closed can arrive once the game is open again.
+   */
+  tries?: string[];
 }
+export const MAX_TRIES = 4;
 
 /** A typed or stored cloud code, tidied to its 16 letters, or null if it isn't one. */
 export function cleanCloudCode(text: unknown): string | null {
@@ -78,13 +82,17 @@ export function readCloudState(raw: string | null): CloudState {
   const r = (o && typeof o === 'object' && !Array.isArray(o) ? o : {}) as Record<string, unknown>;
   const hex = (v: unknown) =>
     typeof v === 'string' ? v.replace(/[^0-9a-f]/g, '').slice(0, 32) : '';
-  const tryFp = hex(r.tryFp);
+  // Before 1.2.4.0 only one was kept, as `tryFp`.
+  const tries = (Array.isArray(r.tries) ? r.tries : [r.tryFp])
+    .map(hex)
+    .filter(Boolean)
+    .slice(-MAX_TRIES);
   return {
     code: cleanCloudCode(r.code),
     on: r.on === true,
     last: isTime(r.last) ? r.last : 0,
     fp: hex(r.fp),
-    ...(tryFp && { tryFp }),
+    ...(tries.length > 0 && { tries }),
   };
 }
 
