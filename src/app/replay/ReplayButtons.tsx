@@ -4,6 +4,7 @@ import type { ComponentChildren } from 'preact';
 import { useState } from 'preact/hooks';
 import { DAILY, SCENARIO } from '../../config/balance';
 import { CITIES } from '../../data/cities';
+import { ARR_COUNTS } from '../../data/arrRule';
 import { GOAL_TEXT, MEDAL_NAME, SCENARIOS } from '../../data/scenarios';
 import { dailyLab, dailyNumber, dailyStreak } from '../../sim/daily';
 import { SCENARIO_IDS } from '../../sim/scenarioTypes';
@@ -88,7 +89,7 @@ function DailySheet(p: { today: string; onClose: () => void }) {
       <p>{blurb}</p>
       <p>
         {GOAL_TEXT.arr} in two years. The same lab for everyone, and your first finished run of the
-        day counts. Your own lab is not touched.
+        day counts. Your own lab is not touched. Medals count {ARR_COUNTS}.
       </p>
       {done && (
         <p class={`replay-verdict is-medal-${done.medal}`}>
@@ -145,7 +146,10 @@ function ScenarioSheet(p: { onClose: () => void }) {
               <b>{SCENARIOS[id].name}</b>
               {medals[id] ? <em>{MEDAL_NAME[medals[id]]}</em> : null}
               <span>{SCENARIOS[id].blurb}</span>
-              <span>{GOAL_TEXT[SCENARIO.goals[id].measure]}.</span>
+              <span>
+                {GOAL_TEXT[SCENARIO.goals[id].measure]}.
+                {SCENARIO.goals[id].measure === 'arr' && ` Medals count ${ARR_COUNTS}.`}
+              </span>
             </button>
           </li>
         ))}

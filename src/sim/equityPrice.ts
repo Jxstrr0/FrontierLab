@@ -19,7 +19,7 @@ import { ema } from './math';
 import { recordClose } from './marketStocks';
 import { stream } from './rng';
 import type { GameEvent, GameState } from './state';
-import { fundamentalPerShare, privateValuation } from './valuation';
+import { countedQuarters, fundamentalPerShare, privateValuation } from './valuation';
 
 const num = (v: unknown): number => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
 
@@ -102,7 +102,7 @@ export function updateOwnPrice(state: GameState): void {
 /** Quarter-end: earnings growth vs the previous quarter moves sentiment ±(0–8%). */
 export function ownEarningsShock(state: GameState): void {
   if (state.stock.status !== 'public') return;
-  const q = state.history.quarterly;
+  const q = countedQuarters(state, 2);
   if (q.length < 2) return;
   const shock = earningsShock(q[q.length - 1]!.netIncome, q[q.length - 2]!.netIncome);
   state.stock.sentiment = clampSentiment(state.stock.sentiment * (1 + shock));

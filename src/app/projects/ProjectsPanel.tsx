@@ -4,10 +4,12 @@
 // length, reward and why it can't start yet. Finished ones are stamped.
 import { useState } from 'preact/hooks';
 import { FRONTIER_PROJECTS } from '../../config/balance';
+import { ARR_COUNTS } from '../../data/arrRule';
 import { FRONTIER_PROJECT_LIST, FRONTIER_PROJECTS_BY_ID } from '../../data/frontierProjects';
+import { countedArr } from '../../sim/arr';
 import * as cmd from '../../sim/commands';
 import { projectBlock, projectWeekly } from '../../sim/projects';
-import type { ActiveProject } from '../../sim/state';
+import type { ActiveProject, GameState } from '../../sim/state';
 import { Badge, Card, Confirm, Panel, Row, StatBar } from '../components';
 import { money } from '../format/format';
 import { act, closePanel, openPanel, toast, useGame } from '../store';
@@ -33,6 +35,12 @@ export function ProjectsPanel() {
       ))}
     </Panel>
   );
+}
+
+/** Why a project waits on ARR, naming the figure that counts and where it stands. */
+export function arrNeed(s: GameState, minArr: number): string {
+  const sym = s.settings.currency;
+  return `Needs ${money(minArr, sym)} of ARR, counting ${ARR_COUNTS}. Counted now: ${money(countedArr(s), sym)}.`;
 }
 
 function ActiveCard(p: { active: ActiveProject }) {
@@ -90,8 +98,7 @@ function ProjectCard(p: { id: string }) {
   const block = projectBlock(s, spec);
   const price = cmd.projectPrice(s, spec.id);
   const upfront = (price / spec.weeks) * FRONTIER_PROJECTS.startWeeks;
-  const why =
-    block === 'ARR too low.' ? `Needs ${money(spec.minArr, sym)} of ARR.` : (block ?? undefined);
+  const why = block === 'ARR too low.' ? arrNeed(s, spec.minArr) : (block ?? undefined);
   return (
     <Card class={`fp-card${finished ? ' is-done' : ''}`}>
       <div class="fp-head">

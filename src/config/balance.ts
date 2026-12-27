@@ -1313,6 +1313,12 @@ export const DELEGATE = {
   marketingHorizon: 26,
 } as const;
 
+// ─── ARR THAT COUNTS (§10.7) ──────────────────────────────────────────────────
+/** Weeks in the ARR median that decides things: the lower of it and today's ARR counts. */
+export const ARR_MEDIAN_WEEKS = 13;
+/** An IPO already launched lists on ARR the lab also had before its last this-many weekly closes. */
+export const ARR_SPIKE_WEEKS = 2;
+
 // ─── HISTORY ──────────────────────────────────────────────────────────────────
 export const WEEKLY_HISTORY = 260;
 export const EVENT_LOG_WEEKS = 8;
@@ -2693,14 +2699,16 @@ export const VALUATION = {
   qualitySlope: 2,
   range: [1.5, 16] as [number, number],
 } as const;
-/** Private valuation: the revenue multiple value × discount, at least book (§19.2). */
-export const PRIVATE_VALUATION = { discount: 0.8 } as const;
+/** Private valuation: the revenue multiple value × discount, at least book (§19.2). Was 0.8 on
+ *  today's ARR; a growing lab's counted ARR (§10.7) runs about an eighth under today's. */
+export const PRIVATE_VALUATION = { discount: 0.9 } as const;
 /** Private placement (§19.3). */
 export const PLACEMENT = { maxPct: 0.25, discount: 0.9, maxRounds: 3, gapWeeks: 26 } as const;
 /** IPO (§19.4). */
 export const IPO = {
-  /** ARR needed to list (C7b; was equity ≥ $25M). */
-  minArr: 100_000_000,
+  /** Counted ARR (§10.7) needed to list: where a growing lab's stands when today's reaches the
+   *  $100M the rule asked for before ARR was counted. */
+  minArr: 85_000_000,
   profitableQuarters: 4,
   minFinanceCoverage: 0.8,
   /** In a home recession a lab may still list with Strong runway (RUNWAY). */
@@ -3172,12 +3180,13 @@ export const DAILY = {
   weeks: 104,
   /** Seed money, enough that a training run is within reach (a recession still halves it). */
   startCash: 2_500_000,
-  /** ARR for bronze, silver and gold after two years (check with scripts/scenarioBaseline.ts). */
+  /** Counted ARR (§10.7) for bronze, silver and gold after two years (check with
+   *  scripts/scenarioBaseline.ts). About 15% under the lines from before ARR was counted. */
   medals: {
-    recession: [8.5e6, 15e6, 30e6],
-    rescue: [4e6, 5e6, 8e6],
-    behind: [9e6, 40e6, 90e6],
-    open: [9e6, 40e6, 90e6],
+    recession: [7.2e6, 12.8e6, 25.5e6],
+    rescue: [3.4e6, 4.3e6, 6.8e6],
+    behind: [7.7e6, 34e6, 77e6],
+    open: [7.7e6, 34e6, 77e6],
   },
   /** How long the phone keeps each day's result. */
   keepDays: 120,

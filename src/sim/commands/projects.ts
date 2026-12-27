@@ -1,6 +1,7 @@
 // Frontier project commands (post-C8, SIMULATION §16.14): start a project from
 // the Frontier projects panel, or cancel the one under way (what was spent is
 // gone). One at a time; the cost is fixed at today's price list when started.
+import { ARR_COUNTS } from '../../data/arrRule';
 import { FRONTIER_PROJECTS, THRESHOLD } from '../../config/balance';
 import type { FinalMode } from '../../data/raceWorld';
 import { FRONTIER_PROJECTS_BY_ID } from '../../data/frontierProjects';
@@ -21,7 +22,9 @@ export function startProject(
   if (!spec) return fail('Unknown project.');
   const block = projectBlock(state, spec);
   if (block === 'ARR too low.')
-    return fail(`${spec.name} needs ${money(state, spec.minArr)} of ARR to start.`);
+    return fail(
+      `${spec.name} needs ${money(state, spec.minArr)} of ARR to start, counting ${ARR_COUNTS}.`,
+    );
   if (block) return fail(block);
   const final = spec.reward.kind === 'threshold';
   const notThisWay = final ? modeBlock(state, mode) : undefined;

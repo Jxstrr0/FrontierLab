@@ -681,7 +681,7 @@ Announced in the paper 4 weeks before. Active for 4 weeks (was 2 and 1 until 202
 | hundred_branches | Five Flagships | 5 Flagship offices | ✓ |
 | three_data_centers | Three data centers | 3 data centers open | ✓ |
 | ten_cities | Ten cities | offices in 10 cities | ✓ |
-| deposits_1b | A billion in ARR | company ARR ≥ $1B | ✓ |
+| deposits_1b | A billion in ARR | counted ARR (SIMULATION §10.7) ≥ $1B | ✓ |
 | five_countries | Five countries | offices in 5 countries | ✓ |
 | assets_10b | A ten-billion lab | company valuation ≥ $10B (market cap once listed, else ARR × multiple with book value as the floor, §19.2) | ✓ |
 | five_acquisitions | Five acquisitions | 5 deals | |

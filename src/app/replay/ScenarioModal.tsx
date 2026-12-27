@@ -2,6 +2,7 @@
 // when opened from the menu, and the verdict once the deadline passes. A daily
 // run ends on its verdict, with the streak and a text to share; a career
 // scenario carries on.
+import { ARR_COUNTS } from '../../data/arrRule';
 import { CITIES } from '../../data/cities';
 import { GOAL_TEXT, MEDAL_NAME, SCENARIOS } from '../../data/scenarios';
 import { dailyNumber, dailyStreak, weekSquares } from '../../sim/daily';
@@ -78,6 +79,7 @@ export function ScenarioModal() {
           </p>
         </>
       )}
+      {measure === 'arr' && <p class="muted small">Medals count {ARR_COUNTS}.</p>}
       <ul class="replay-medals">
         {MEDALS.map((m) => (
           <li class={now.medal >= m ? 'is-won' : ''}>

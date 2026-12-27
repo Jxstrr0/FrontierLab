@@ -3,6 +3,8 @@
 // figure comes from the same quotes the commands book (src/sim/equityOffers.ts).
 import { useState } from 'preact/hooks';
 import { IPO, PLACEMENT, SECONDARY } from '../../config/balance';
+import { ARR_COUNTS } from '../../data/arrRule';
+import { companyArr, countedArr } from '../../sim/arr';
 import * as cmd from '../../sim/commands';
 import {
   ipoChecklist,
@@ -60,7 +62,7 @@ export function PlacementCard(p: { bankId: string }) {
       <h3 class="ib-card-name">Private placement</h3>
       <p class="muted small">
         Sell new shares to an investment fund at a {pctText(1 - PLACEMENT.discount)} discount to
-        your private valuation.
+        your private valuation. The valuation counts {ARR_COUNTS}.
       </p>
       <Stepper
         label="New shares (% of the lab)"
@@ -150,6 +152,12 @@ export function IpoCard(p: { bankId: string }) {
               </li>
             ))}
           </ul>
+          {money(countedArr(s), sym) !== money(companyArr(s), sym) && (
+            <p class="muted small">
+              Today’s ARR is {money(companyArr(s), sym)}. Only {money(countedArr(s), sym)} of it
+              counts so far. The rest counts once it has lasted.
+            </p>
+          )}
           <Stepper
             label="Float (public's share after listing)"
             value={float}

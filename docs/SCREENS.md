@@ -403,7 +403,7 @@ No tabs: one overview page.
 **Equity:**
 - **While private:**
   - Private placement card: new shares stepper (% of outstanding), price per share, gross, fee, capital raised, investor name, Raise
-  - IPO card: eligibility checklist (✓/✗ per rule: ARR ≥ $100M, 4 profitable quarters, Finance cover, safety tier, recession unless runway is Strong), float % stepper, indicative price, fee %, Launch IPO
+  - IPO card: eligibility checklist (✓/✗ per rule: counted ARR ≥ $85M (SIMULATION §10.7; the rule names "the lower of today's ARR and its 13-week median", and a line gives today's when it is higher), 4 profitable quarters (the rule says a short price jump's extra sales don't count), Finance cover, safety tier, recession unless runway is Strong), float % stepper, indicative price, fee %, Launch IPO
 - **While public:** Secondary offering card:
   - New shares stepper (with % of outstanding)
   - Price per share
@@ -666,7 +666,7 @@ After Part 1 is finished or skipped, with Settings → Guides on (the default), 
   | Short of compute | a capacity crunch, an outage, or an emergency burst in the last few weeks | with a Compute floor: Menu → HQ → Compute floor, read the compute card, close it; without one: open the Company summary, read the compute card (add a Compute floor or build a data center), close it |
   | The executive suite | you have an Executive suite and no executives | Menu → HQ → Executive suite → an empty seat → Hire; then "Got it" on choosing their jobs |
   | Train our own model | you have a Products floor and have never trained | Menu → HQ → Products floor → Start training; ends on a started run, or once you have seen the floor and left |
-  | Going public | every IPO rule is met while private (ARR of $100M and the rest) | tap an investment bank; read the IPO card on the Equity tab, close it (ends early once listed) |
+  | Going public | every IPO rule is met while private (counted ARR of $85M and the rest) | tap an investment bank; read the IPO card on the Equity tab, close it (ends early once listed) |
   | A second city | the city you're in is well covered (§3), you've never flown, and week GUIDES.travelWeek (12) | tap the city name → Go to the airport; read the departures, fly or close |
   | The race | week GUIDES.raceWeek (4) | Tap the race chip (or Menu → The race); read where every lab stands, close it |
   | Your own fortune | personal cash reaches GUIDES.wealthCash | Menu → Personal wealth; read it, close it |
@@ -705,7 +705,7 @@ Menu → The race, or the chip under your cash on the map ("Race" over "2nd, 0.4
 ## 30. Scenarios and the daily lab (race R6)
 
 - **Start screen:** a second row of extras, **Daily lab #N** (under it "About ten minutes", the streak, or today's medal) and **Scenarios**. Each opens a sheet: today's lab with Start, Continue or Share; or the four scenarios with their best medal.
-- **Goal card** (`ScenarioModal`): opens on the first day with the start, the goal and the three medals; from the menu, where you stand; at the deadline, the verdict. A career plays on. A daily run ends there, with the week in squares, the streak and Share result.
+- **Goal card** (`ScenarioModal`): opens on the first day with the start, the goal and the three medals (an ARR goal says medals count the lower of today's ARR and its 13-week median, SIMULATION §10.7); from the menu, where you stand; at the deadline, the verdict. A career plays on. A daily run ends there, with the week in squares, the streak and Share result.
 - **On the map:** a goal chip ("Bronze · 40 wks") takes the race chip's place all through a daily run and in the last year of a scenario.
 - A daily run has no Save game in the menu: it saves itself.
 

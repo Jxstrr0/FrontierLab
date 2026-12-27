@@ -7,7 +7,7 @@
 // the move may still hold rival lab ids, which keep accruing and can be repaid.
 import { CORPORATE_LENDING, WEEKS_PER_YEAR } from '../config/balance';
 import { INVESTMENT_BANKS } from '../data/investmentBanks';
-import { companyArr } from './arr';
+import { countedArr } from './arr';
 import { balanceSheet, corporateDebtTotal } from './balanceSheet';
 import { dpow } from './detmath';
 import { postCash, spend } from './ledger';
@@ -95,7 +95,7 @@ export function lenderName(state: GameState, lenderId: string): string {
 }
 
 /**
- * Rate spread by runway and ARR (§19.9): the score averages runway (full at
+ * Rate spread by runway and counted ARR (§19.9): the score averages runway (full at
  * bestRunwayMonths, or with no burn) and ARR (full at bestArr), and moves the
  * spread from spreadWorst (5%) at 0 to spreadBest (2.5%) at 1.
  */
@@ -103,7 +103,7 @@ export function loanSpread(state: GameState): number {
   const c = CORPORATE_LENDING;
   const { months } = runwaySnapshot(state);
   const runway = months === null ? 1 : clamp(months / c.bestRunwayMonths, 0, 1);
-  const arr = clamp(companyArr(state) / c.bestArr, 0, 1);
+  const arr = clamp(countedArr(state) / c.bestArr, 0, 1);
   const t = (runway + arr) / 2;
   return c.spreadWorst + t * (c.spreadBest - c.spreadWorst);
 }

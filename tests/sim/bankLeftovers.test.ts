@@ -40,7 +40,7 @@ describe('seed money', () => {
 describe('the billion milestone', () => {
   it('is reached on ARR, under its old id', () => {
     const s = newGame({ seed: 42, cityId: 'cal' });
-    const spy = vi.spyOn(arr, 'companyArr').mockReturnValue(MILESTONE_GOALS.arr);
+    const spy = vi.spyOn(arr, 'countedArr').mockReturnValue(MILESTONE_GOALS.arr);
     checkMilestones(s, true);
     spy.mockRestore();
     expect(s.milestones.deposits_1b).toBe(s.clock.week);

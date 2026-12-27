@@ -10,6 +10,7 @@ import { projectBlock, projectWeekly } from '../../sim/projects';
 import { modeBlock, sharedPartner, thresholdNeeds, type Need } from '../../sim/threshold';
 import { Badge, Card, Row, StatBar } from '../components';
 import { gameDate, money } from '../format/format';
+import { arrNeed } from '../projects/ProjectsPanel';
 import { act, modal, toast, useGame } from '../store';
 
 const NEED: Record<Need['id'], string> = {
@@ -69,9 +70,7 @@ function Plan() {
         </li>
       </ul>
       {block ? (
-        <p class="small muted">
-          {block === 'ARR too low.' ? `Needs ${money(spec.minArr, sym)} of ARR.` : block}
-        </p>
+        <p class="small muted">{block === 'ARR too low.' ? arrNeed(s, spec.minArr) : block}</p>
       ) : (
         <>
           <div class="rc-modes" role="radiogroup" aria-label="How to run it">

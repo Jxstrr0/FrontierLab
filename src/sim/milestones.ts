@@ -6,7 +6,7 @@ import { CITIES } from '../data/cities';
 import { FRONTIER_PROJECT_LIST } from '../data/frontierProjects';
 import { LANDMARK_TOWERS } from '../data/landmarkTowers';
 import { MILESTONES } from '../data/milestones';
-import { companyArr } from './arr';
+import { countedArr } from './arr';
 import { MAX_OFFICE_SIZE } from './branch/officeSize';
 import { pushEvent } from './events';
 import { yourClubs } from './franchise';
@@ -47,7 +47,7 @@ const REACHED: Record<string, (s: GameState) => boolean> = {
   hundred_branches: (s) => flagships(s) >= MILESTONE_GOALS.flagships,
   ten_cities: (s) => cityCount(s) >= MILESTONE_GOALS.cities,
   // C8f: id kept for saves; now a billion in ARR.
-  deposits_1b: (s) => companyArr(s) >= MILESTONE_GOALS.arr,
+  deposits_1b: (s) => countedArr(s) >= MILESTONE_GOALS.arr,
   five_countries: (s) => countryCount(s) >= MILESTONE_GOALS.countries,
   // 2026-10-27: ids kept for saves; the three "assets" goals now read the valuation (§19.2).
   assets_10b: (s) => companyValuation(s) >= MILESTONE_GOALS.valuation,

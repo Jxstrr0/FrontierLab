@@ -348,7 +348,13 @@ A book's balance is its **ARR** (annual recurring revenue).
 - **Free-tier conversion:** each week, `conversion_p / 52` of a free tier's seats move to the plan it `convertsTo` (Free Tier → Plus, 12% a year), if that office offers it.
 - **Campaign cost per account** is charged here for campaigns priced that way.
 - **Customers** = all accounts and seats ÷ PRODUCTS_PER_CUSTOMER.
-- **Not on the balance sheet.** ARR is a run-rate, not an asset: revenue reaches the books week by week. Company ARR (`companyArr`) sums every office that isn't closed, Enterprise contract values (§11.5) and partnership mini-books, and is stored in each weekly snapshot (`totals.arr`) for the trend chart and the balance script.
+- **Not on the balance sheet.** ARR is a run-rate, not an asset: revenue reaches the books week by week. Company ARR (`companyArr`) sums every office that isn't closed, Enterprise contract values (§11.5) and partnership mini-books, and is stored in each weekly snapshot (`totals.arr`) for the trend chart, the balance script and counted ARR.
+- **Counted ARR** (`countedArr`; Kelbo's picks, 2026-12-26): the **lower of today's company ARR and the median of the last `ARR_MEDIAN_WEEKS` (13) weekly closes**. It is the figure that decides things: the valuation and every share price built on it (§19.2–19.5), the IPO rule (§19.4), medals judged on ARR (§27), the "A billion in ARR" milestone, a frontier project's minimum (§16.14) and a lender's rate (§19.9). Screens that show ARR show today's; screens that state a requirement name counted ARR.
+  - Weeks before the lab opened count as zero, so a young lab counts little until it has a quarter behind it: on seed 42's one-office lab, about a quarter of today's ARR at week 8, half at week 16 and 80% at week 24.
+  - A week an old save closed without an ARR figure is left out; with no figure at all, today's counts. Nothing already reached (milestones, shares sold, a listing) is taken back, and no state is added.
+  - A week or two at top prices moves it by a few percent at most, against about four times before the rule, and so do two such jumps in one quarter. In a lab's first half-year a two-week jump can still bring a small raise forward (×1.36 at worst, week 13). A price has to hold for about 7 weeks to count. A lab that grows steadily is counted about 6 weeks behind its screens.
+- **Counted quarters** (`countedQuarters`): growth and profit are read the same way. A quarter's sales (plans, API, apps and enterprise contracts) are taken as its **median selling week × its selling weeks**; weeks with no sales are left out, so a first quarter that opened late doesn't count as nothing. The growth multiple (§19.2) uses that revenue. The IPO's profitable quarters (§19.4) and the earnings shock on a listed share (§19.5) take the difference off a quarter's profit, after its tax, and never add to it. Statements, reports and cash show what was really booked, and board votes (§15) and runway read it too.
+  - Costs that scale with ARR (§23) and the board's reserve (§19.6b) still read today's.
 
 ## 11.0 Customer businesses
 
@@ -584,7 +590,7 @@ The AI regulator watches a **safety ratio**. Lenders, the CFO and the deal limit
 - `months = max(0, cash) ÷ burn ÷ (52/12)`. With no burn (profitable, or no closes yet) there is no runway figure and the lab counts as Strong.
 - Tiers (`RUNWAY.tiers`): **Strong** 24 months or more, or not burning cash; **Comfortable** 12–24; **Tight** 6–12; **Critical** under 6, or cash below zero.
 - What reads it:
-  - lenders' spreads: venture debt (§19.9) by runway and ARR;
+  - lenders' spreads: venture debt (§19.9) by runway and counted ARR;
   - the CFO's Capital and Share sales routines (§17.2);
   - the gates: buybacks (§19.6a), acquisitions (§19.8) and the CFO's Buying (§21.1) and Investing (§17.2, §20.4) must leave at least `RUNWAY.gateMonths` (12) months of runway after the spend, so they never push the lab into Tight;
   - the IPO's recession exception (§19.4).
@@ -744,7 +750,7 @@ The Finance floor's 1–5 dial (code `company.riskAppetite`, set by `setRiskAppe
   - It never switches models: the CPO's **Models** delegation (§17.2) switches to a trained model when its quality less licence cost beats the active model's by `MODEL_DELEGATE.minGain`, the same test it applies to data-vendor packages.
 
 ### 16.14 Frontier projects
-Late-game builds (`FRONTIER_PROJECTS`, `src/data/frontierProjects.ts`, `src/sim/projects.ts`, menu → Frontier projects). One runs at a time; each has a base cost (on the home price list when started), a length in weeks, a minimum company ARR and sometimes a project that must finish first.
+Late-game builds (`FRONTIER_PROJECTS`, `src/data/frontierProjects.ts`, `src/sim/projects.ts`, menu → Frontier projects). One runs at a time; each has a base cost (on the home price list when started), a length in weeks, a minimum counted ARR (§10.7) and sometimes a project that must finish first.
 - **Starting** (`startProject`): needs the ARR, the prerequisite, no other project under way and `startWeeks` (13) weeks of payments in cash. **Cancelling** (`cancelProject`) loses what was spent.
 - **Each week** (tick step 7, after training): pays `cost ÷ weeks` (P&L line `development`). A week cash can't cover **stalls** the project (no progress, PROJECT_STALLED once); it resumes when cash is back. At each quarter start, with chance `overrunP` (0.15, `projects` stream) it **overruns**: `weeks × U(0.10, 0.25)` more weeks (at least 1) at the same weekly payment, so the cost grows with them (PROJECT_OVERRUN).
 - **On finishing** (PROJECT_DONE) the reward lasts for good:
@@ -938,14 +944,15 @@ The finish line: the first model that can do research on its own. It is the last
 - **Company holdings** are marked to market every week through the non-cash P&L line `investmentGains`; they carry the 2.5× risk weight. You and your company together may own at most 30% of a listed company or rival.
 
 ### 19.2 Your lab while private (revenue multiple)
+- ARR here and in §19.3–19.5 is your lab's **counted ARR** (§10.7). Rivals are priced on their own ARR and revenue as before.
 - `value/share = max(BVPS, ARR × multiple ÷ shares)`: book value is the floor.
 - `multiple = clamp(3 + 6 × clamp(growth, 0, 2) + 2 × (model quality − quality bar), 1.5, 16)` (`VALUATION`).
-- `growth` = the latest quarter's revenue ÷ the same quarter a year earlier − 1. With fewer than five quarters reported it is the growth since the first quarter, scaled to a year (`(last/first)^(4/n) − 1`). It is 0 before two quarters.
-- Private: `valuation/share = max(BVPS, ARR × multiple × PRIVATE_VALUATION (0.8) ÷ shares)`.
+- `growth` = the latest quarter's revenue ÷ the same quarter a year earlier − 1, both as counted quarters (§10.7). With fewer than five quarters reported it is the growth since the first quarter, scaled to a year (`(last/first)^(4/n) − 1`). It is 0 before two quarters.
+- Private: `valuation/share = max(BVPS, ARR × multiple × PRIVATE_VALUATION (0.9) ÷ shares)`. It was 0.8 when today's ARR counted; a growing lab's counted ARR runs about an eighth lower, so a round raises about what it did.
 - **Worked numbers:** 10M shares, BVPS $5, ARR $50M, a model at the bar, private.
-  - Flat revenue: 3× → $12.00.
-  - Revenue doubled in a year: 9× → $36.00.
-  - Growth of 200% or more: 15× → $60.00.
+  - Flat revenue: 3× → $13.50.
+  - Revenue doubled in a year: 9× → $40.50.
+  - Growth of 200% or more: 15× → $67.50.
   - No ARR: $5.00, the book floor.
 - ROE_ttm stays for board votes and the CEO pay vote.
 - **Listed rivals** price on revenue too: target = `max(BVPS, revenue_ttm × multiple ÷ shares) × sentiment`, with the same multiple from their own reported quarters' growth and their model's quality over the bar (`multipleFor` in `valuation.ts`, `rivalTargetPrice` in `marketRivals.ts`). Revenue_ttm is the last four quarters, annualised when fewer. Seed 42's listed rivals trade at about 1–8× book. Offers for a listed rival measure their premium against this price (§19.8).
@@ -957,14 +964,14 @@ The finish line: the first model that can do research on its own. It is the last
 
 ### 19.4 IPO
 - **Eligibility:**
-  - ARR ≥ `IPO.minArr` ($100M)
+  - counted ARR (§10.7) ≥ `IPO.minArr` ($85M; was $100M of today's ARR, which a growing lab reaches at about the same time)
   - last 4 quarters profitable
   - Finance coverage' ≥ 0.8
   - safety tier Adequate or better
   - not in a Recession, unless runway is Strong (§15)
 - **Choices:** float 10–40% as new shares, and the investment bank (fee 4.0–6.5%; quality sets the first-day pop of 0–25%).
 - **Offer price:** `max(BVPS, ARR × multiple ÷ shares) × 0.9` (§19.2).
-- **Listing:** at the next quarter-end tick, with a news event. Eligibility is checked again then; if it fails the IPO is withdrawn.
+- **Listing:** at the next quarter-end tick, with a news event. Eligibility is checked again then; if it fails the IPO is withdrawn. The launch already passed on counted ARR, so on listing day the ARR rule also passes when the lab is over the line both today and at the close before the last `ARR_SPIKE_WEEKS` (2): nobody is refused because the 13-week window moved, an IPO launched in an older version still lists, and a price jump at the quarter's end can't hold up an IPO whose ARR has fallen.
 - **Float:** the float % is the public's share after listing: new shares = outstanding × f ÷ (1 − f). The ticker comes from your monogram; the exchange is your home country's.
 
 ### 19.5 Your lab while public
@@ -972,7 +979,7 @@ The finish line: the first model that can do research on its own. It is the last
 - `irPenalty = 1 − 0.15 × (1 − financeCoverage')`
 - **Sentiment:**
   - mean-reverting random walk: σ = 2% per week, reverting at 5% per week toward 1
-  - shocks: incidents −3% to −15%; earnings growth vs last quarter ±(0–8%); dividend raise +3%, cut −6%
+  - shocks: incidents −3% to −15%; earnings growth vs last quarter ±(0–8%, on counted quarters, §10.7); dividend raise +3%, cut −6%
 - **Price:** `price = ema(price, target, 0.15) × (1 + normal(0, 0.025))`.
 - Track the 52-week high/low and P/E.
 - **Details:** sentiment stays within 0.4–1.8. Incident shock = −(3% + 12% × severity), severity per type in `INCIDENT_PRICE_SEVERITY` (minor office mishaps, reminders, city and personal cases don't move it). Earnings growth of 25% or more (or a swing from loss to profit) gives the full ±8%. A weekly move of 8% or more is news.
@@ -1030,7 +1037,7 @@ Investment banks lend to you on their Debt tab (`src/sim/corporateDebt.ts`, `COR
 - **Lenders** (`lendersNearYou`): the investment bank offices in cities where you run an open sales office, keyed by site id. A bank in a city without your office shows its terms but won't lend.
 - **Venture debt** (term loans): every `refreshWeeks` (4) weeks, `offersPerLender` (2–3) offers from each lender, on the `corporateDebt` stream.
   - amount: a share of your room, where room = `maxEquityShare` (40%) × equity − corporate debt already owed
-  - rate `policy + 0.05` (`spreadWorst`) down to `+0.025` (`spreadBest`) by a score from 0 to 1: the average of runway (months ÷ `bestRunwayMonths` 24, capped at 1, and 1 with no burn) and ARR (÷ `bestArr` $50M, capped at 1); ± a little noise
+  - rate `policy + 0.05` (`spreadWorst`) down to `+0.025` (`spreadBest`) by a score from 0 to 1: the average of runway (months ÷ `bestRunwayMonths` 24, capped at 1, and 1 with no burn) and counted ARR (§10.7, ÷ `bestArr` $50M, capped at 1); ± a little noise
   - term 52–156 weeks
   - weekly payment amortized; payments are taken even when cash is short (the insolvency rule then applies)
 - **Credit line** (one per lender): one limit = `lineEquityShare` (60%) × equity, live, shared by all your lines (`creditRoom`), so more lenders don't add more credit; rate `policy + lineSpread` (4%); draw or repay any week; never drawn automatically. The share was 20% when each city had about three rival lenders; a city has about one investment bank.
@@ -1241,7 +1248,7 @@ Run `npm run balance` with seed 42 and the start city Calgary, unless noted. Off
 
 **Note (C4a–C5a, compute and businesses):** offices follow the chip cycle's price index and are charged spot for every GPU-week, with the saving booked at company level, so the median week-52 income floor is $24k. Steady and aggressive reserve GPU lots once demand passes 60% of the spot limit (`scripts/strategies/compute.ts`); with them, seed 42 never hits a crunch. With the GPU market emptied every week the same strategies hit the 20,000-GPU spot ceiling in year 4 and run in crunch and outage for most of the rest of the game, which is the C4 acceptance. Businesses take about half of each district's free storefronts; aggressive now keeps 3 weeks of running costs before it expands or grows an office, so its cash stays above zero.
 
-**Note (C7, safety):** the recession-tier checks read n/a from C3a until C7a brought the safety ratio; C7b moved valuation to a revenue multiple and the IPO bar to ARR ≥ $100M.
+**Note (C7, safety):** the recession-tier checks read n/a from C3a until C7a brought the safety ratio; C7b moved valuation to a revenue multiple and the IPO bar to ARR ≥ $100M (counted ARR ≥ $85M since 2026-12-26).
 
 **Note (C8d, balance pass):** the two recession-tier checks are in safety-tier terms. A recession reaches a lab through its cash and its customers, not through bank capital, and the safety ratio doesn't move with the economy. So aggressive must reach Watch or worse at some point in its run (growth outpaces its Safety floor), and in the forced recession stress-aggressive must reach Watch or worse and keep cash at or above $0. Listed rivals price on revenue (§19.2). Seeds 42 and 7: every target met for steady, turtle, aggressive and stress. The 20-city median passes every first-office checkpoint. Seed 42 steady's week-52 income ($23.3k) sits just under its band on its own.
 
@@ -1306,7 +1313,7 @@ The main groups, with the defaults shown above. Names marked (legacy) belong to 
 - **HQ:** `OFFICE_LISTINGS`, `OFFICE_RENT_PER_FLOOR`, `OFFICE_DEPOSIT_WEEKS`, `FLOOR_FITOUT`, `MAIN_OFFICES_MAX`, `DESKS_PER_FLOOR_OPTIONS = [24, 32]` (the Executive suite's 7 desks come from `src/data/departments.ts`), `FOUNDER_MODE_ASSETS = 250_000_000`, `FOUNDER_RAMP`, `DEPT_REQUIREMENTS`, `HQ_COVERAGE`, `HQ_EFFECTS`, `APP_RATING`
 - **PRODUCTS AND MODELS:** `DEV_TERMS`, `DEV_*` (score, budget, `DEV_SIGMA`, `DEV_TIER`), `MODEL_QUALITY`, `BUREAU_HOSTED`, `INTERNAL_HISTORY`, `MODEL_EFFECTS`, `MODEL_DELEGATE`, `MODEL_SWITCH_WEEKS`, `MODEL_LAUNCH`, `OPEN_WEIGHTS`, `TRAINING`, `RIVAL_MODEL`, `CPO_TRAINING`, `RESEARCHERS`, `DELEGATE`
 - **PEOPLE:** `EXECUTIVES` (`grantMinValue` 0.25: unvested grants must be worth a quarter of salary to cut resignations), `EXEC_PAY`, `EXEC_DELEGATION`, `GUIDANCE`, `PAY_REVIEW` (`counterHoldWeeks` 52), `GOVERNANCE`, `BOARD_VOTE`
-- **MARKETS:** `COE`, `VALUATION`, `PRIVATE_VALUATION = 0.8`, `PLACEMENT`, `IPO` (`minArr` 100M), `PUBLIC_PRICE`, `SECONDARY`, `BUYBACK`, `STOCK_MARKET`, `COMMISSION = 0.001`, `MERGERS`, `SHARE_DEALS`, `REBRAND_COST`, `INCIDENT_PRICE_SEVERITY`, `LATE_FILING`
+- **MARKETS:** `COE`, `VALUATION`, `PRIVATE_VALUATION = 0.9`, `PLACEMENT`, `IPO` (`minArr` 85M), `PUBLIC_PRICE`, `SECONDARY`, `BUYBACK`, `STOCK_MARKET`, `COMMISSION = 0.001`, `MERGERS`, `SHARE_DEALS`, `REBRAND_COST`, `INCIDENT_PRICE_SEVERITY`, `LATE_FILING`
 - **CORPORATE DEBT:** `CORPORATE_LENDING` (`refreshWeeks` 4, `offersPerLender` [2, 3], `maxEquityShare` 0.4, `lineEquityShare` 0.6, `lineSpread` 0.04; §19.9)
 - **INVESTMENTS:** `VENTURES` (`acquireMarkPremium` 1.25), `VENTURE_DEBT`, `VENTURE_MARGIN`, `VENTURE_GEN`, `VENTURE_IPO`, `VENTURE_NEWS`, `CONVENTIONS`, `REAL_ESTATE`, `LOBBYING`
 - **NEWS:** `NEWS_*` (articles, priorities, world desk, company desk, commodities, archive, calendar, column, elections, polls, policy), `RANKING_SIZE`, `RANKING_MIN_ASSETS`, sports `SPORTS_*`
@@ -1325,6 +1332,8 @@ The main groups, with the defaults shown above. Names marked (legacy) belong to 
 | Two years behind | every rival model `behindYears × RIVAL_MODEL.perYear` better; the race's pace line starts there too | points clear of the best other model |
 | Open weights only | nothing; each trained model is published (§16.16) the week it launches | your model's quality |
 
+- **ARR goals** are judged on counted ARR (§10.7), so a price jump just before the deadline counts for nothing. A result already filed keeps its score and medal; a run under way is judged this way at its end.
+- **Daily medal lines** (Kelbo's pick, 2026-12-26) are about 15% under the ones from before ARR was counted: recession $7.2M / $12.8M / $25.5M, rescue $3.4M / $4.3M / $6.8M, behind and open $7.7M / $34M / $77M. Over the first 48 days (`scripts/scenarioBaseline.ts daily 48`) the scripted `steady` player earns 78 medal steps (79 before) and `aggressive` 87 (86); `idle` now scrapes 2 bronzes (0). Career goals were not moved and their medals are about the same.
 - **Verdict** (`scenarioGoal.ts`, tick step 15): at the end week, or the week the lab goes under (no medal). Medals are the highest of three thresholds reached (`SCENARIO.goals`, `DAILY.medals`).
 - **The day** (`daily.ts`): #1 is `DAILY.firstDay`. The seed and the city come from a hash of the date; the scenarios come in shuffled blocks of four, so each turns up once in every four days. 104 weeks, always judged on ARR, with $2.5M seed money ($1M in a recession).
 - **The log:** the first finished run of a day counts. The streak is the days in a row with a finished run, medal or not; today unplayed doesn't break it.

@@ -4,10 +4,11 @@
 // The private valuation per share is that value with a private discount; the
 // public price model lives in equityPrice.ts.
 import { PRIVATE_VALUATION, QUARTERS_PER_YEAR, VALUATION } from '../config/balance';
-import { companyArr } from './arr';
+import { countedArr } from './arr';
 import { balanceSheet } from './balanceSheet';
 import { dpow } from './detmath';
-import { clamp } from './math';
+import { PRODUCT_INCOME } from './ledger';
+import { clamp, median, sum } from './math';
 import { bookValuePerShare } from './shares';
 import type { GameState } from './state';
 import { activeModel, modelQuality, qualityBar } from './underwriting';
@@ -26,12 +27,33 @@ export function roeTtm(state: GameState, equity = balanceSheet(state).equity): n
 }
 
 /**
+ * §10.7: the last `n` quarters with what prices earned taken at the quarter's middle selling week,
+ * so a few weeks at a high price add no growth and turn no loss into a profit. Weeks with no sales
+ * are left out, so a first quarter that opened late doesn't count as nothing. Revenue is that figure
+ * whichever way it moves; profit is only ever taken down to it.
+ */
+export function countedQuarters(state: GameState, n: number) {
+  const all = state.history.quarterly;
+  return all.slice(-n).map((q, i, last) => {
+    const after = all[all.length - last.length + i - 1]?.endWeek ?? -1;
+    const weeks = state.history.weekly.filter((w) => w.week > after && w.week <= q.endWeek);
+    const sales = weeks.map((w) => sum(PRODUCT_INCOME.map((line) => w.pnl[line])));
+    const selling = sales.filter((x) => x > 0);
+    const extra = sum(selling) - median(selling) * selling.length;
+    // The extra was taxed like the rest of a profitable quarter.
+    const tax = sum(weeks.map((w) => w.pnl.tax));
+    const kept = q.netIncome > 0 ? q.netIncome / (q.netIncome + tax) : 1;
+    return { revenue: q.revenue - extra, netIncome: q.netIncome - Math.max(0, extra) * kept };
+  });
+}
+
+/**
  * §19.2: the latest quarter's revenue against the same quarter a year earlier.
  * With under five quarters reported, the growth since the first one, scaled to
  * a year; 0 before two quarters or while the base is zero.
  */
 export function revenueGrowth(state: GameState): number {
-  return quarterlyGrowth(state.history.quarterly);
+  return quarterlyGrowth(countedQuarters(state, QUARTERS_PER_YEAR + 1));
 }
 
 /** §19.2 growth over a list of reported quarters, oldest first (yours or a rival's). */
@@ -58,18 +80,18 @@ export function multipleFor(growth: number, lead: number): number {
   );
 }
 
-/** §19.2: what the business is worth per share: ARR × multiple, never below book value. */
+/** §19.2: what the business is worth per share: counted ARR × multiple, never below book value. */
 export function fundamentalPerShare(
   state: GameState,
   equity = balanceSheet(state).equity,
   discount = 1,
 ): number {
   const shares = Math.max(1, state.company.sharesOutstanding);
-  const byRevenue = (companyArr(state) * revenueMultiple(state) * discount) / shares;
+  const byRevenue = (countedArr(state) * revenueMultiple(state) * discount) / shares;
   return Math.max(0, bookValuePerShare(state, equity), byRevenue);
 }
 
-/** §19.2: valuation/share = max(BVPS, ARR × multiple × 0.8 ÷ shares). */
+/** §19.2: valuation/share = max(BVPS, ARR × multiple × 0.9 ÷ shares). */
 export function privateValuation(state: GameState): number {
   return fundamentalPerShare(state, undefined, PRIVATE_VALUATION.discount);
 }

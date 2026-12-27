@@ -12,7 +12,7 @@ import {
   THRESHOLD_ID,
   type FrontierProject,
 } from '../data/frontierProjects';
-import { companyArr } from './arr';
+import { countedArr } from './arr';
 import { isQuarterStart } from './calendar';
 import { pushEvent } from './events';
 import { spend } from './ledger';
@@ -74,7 +74,7 @@ export function projectBlock(state: GameState, spec: FrontierProject): string | 
   if (state.projects.active?.id === spec.id) return 'Under way.';
   if (spec.requires && !state.projects.done.includes(spec.requires))
     return `Needs ${FRONTIER_PROJECTS_BY_ID[spec.requires]?.name ?? spec.requires} first.`;
-  if (companyArr(state) < spec.minArr) return 'ARR too low.';
+  if (countedArr(state) < spec.minArr) return 'ARR too low.';
   if (state.projects.active) return 'Another project is under way.';
   // The finish line asks for more than money (race R3).
   return spec.reward.kind === 'threshold' ? thresholdBlock(state) : undefined;
