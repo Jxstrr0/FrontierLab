@@ -2699,14 +2699,16 @@ export const VALUATION = {
   qualitySlope: 2,
   range: [1.5, 16] as [number, number],
 } as const;
-/** Private valuation: the revenue multiple value × discount, at least book (§19.2). */
-export const PRIVATE_VALUATION = { discount: 0.8 } as const;
+/** Private valuation: the revenue multiple value × discount, at least book (§19.2). Was 0.8 on
+ *  today's ARR; a growing lab's counted ARR (§10.7) runs about an eighth under today's. */
+export const PRIVATE_VALUATION = { discount: 0.9 } as const;
 /** Private placement (§19.3). */
 export const PLACEMENT = { maxPct: 0.25, discount: 0.9, maxRounds: 3, gapWeeks: 26 } as const;
 /** IPO (§19.4). */
 export const IPO = {
-  /** ARR needed to list (C7b; was equity ≥ $25M). */
-  minArr: 100_000_000,
+  /** Counted ARR (§10.7) needed to list: where a growing lab's stands when today's reaches the
+   *  $100M the rule asked for before ARR was counted. */
+  minArr: 85_000_000,
   profitableQuarters: 4,
   minFinanceCoverage: 0.8,
   /** In a home recession a lab may still list with Strong runway (RUNWAY). */

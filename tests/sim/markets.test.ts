@@ -97,21 +97,21 @@ describe('your lab while private (§19.2 worked numbers)', () => {
     revs?.forEach((r, i) => (s.history.quarterly[i]!.revenue = r));
     return s;
   };
-  it('flat revenue: ARR × 3 × 0.8 ÷ shares = $12.00', () => {
+  it('flat revenue: ARR × 3 × 0.9 ÷ shares = $13.50', () => {
     const s = lab(50_000_000);
     expect(revenueGrowth(s)).toBe(0);
     expect(revenueMultiple(s)).toBeCloseTo(VALUATION.base, 6);
-    expect(privateValuation(s)).toBeCloseTo(12, 6);
+    expect(privateValuation(s)).toBeCloseTo(13.5, 6);
   });
-  it('revenue doubled in a year: multiple 3 + 6 × 1 = 9 → $36.00', () => {
+  it('revenue doubled in a year: multiple 3 + 6 × 1 = 9 → $40.50', () => {
     const s = lab(50_000_000, [1e6, 1.2e6, 1.4e6, 1.7e6, 2e6]);
     expect(revenueGrowth(s)).toBeCloseTo(1, 9);
-    expect(privateValuation(s)).toBeCloseTo(36, 6);
+    expect(privateValuation(s)).toBeCloseTo(40.5, 6);
   });
-  it('growth counts up to 200%: tripling-plus clamps the multiple at 15 → $60.00', () => {
+  it('growth counts up to 200%: tripling-plus clamps the multiple at 15 → $67.50', () => {
     const s = lab(50_000_000, [1e6, 2e6, 3e6, 4e6, 5e6]);
     expect(revenueMultiple(s)).toBeCloseTo(VALUATION.base + VALUATION.growthSlope * 2, 6);
-    expect(privateValuation(s)).toBeCloseTo(60, 6);
+    expect(privateValuation(s)).toBeCloseTo(67.5, 6);
   });
   it('a young lab’s growth is scaled to a year', () => {
     const s = lab(50_000_000, [1e6, 2e6]);

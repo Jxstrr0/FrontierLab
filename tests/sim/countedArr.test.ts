@@ -210,6 +210,22 @@ describe('what counted ARR decides', () => {
     expect(rule().ok).toBe(true);
   });
 
+  it('no less than before for an honest lab: a steady grower meets the IPO rule by $100M today', () => {
+    const s = lab();
+    const today = 100_000_000;
+    setTodayArr(s, today);
+    // Growing 2.5% a week, as the scripted labs do on their way to a listing.
+    s.history.weekly
+      .slice(-ARR_MEDIAN_WEEKS)
+      .reverse()
+      .forEach((w, i) => (w.totals.arr = today / 1.025 ** i));
+    expect(ipoChecklist(s).find((r) => r.id === 'arr')!.ok).toBe(true);
+    // A private share sells for about what it did on today's ARR, at the 0.8 of then, and no more.
+    const then = (today * revenueMultiple(s) * 0.8) / s.company.sharesOutstanding;
+    expect(privateValuation(s) / then).toBeGreaterThan(0.95);
+    expect(privateValuation(s) / then).toBeLessThanOrEqual(1);
+  });
+
   it('not the listing of an IPO already launched, when the lab was over the line all along', () => {
     const s = eligibleBank();
     expect(cmd.launchIpo(s, BANK, 0.25).ok).toBe(true);

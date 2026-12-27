@@ -948,11 +948,11 @@ The finish line: the first model that can do research on its own. It is the last
 - `value/share = max(BVPS, ARR × multiple ÷ shares)`: book value is the floor.
 - `multiple = clamp(3 + 6 × clamp(growth, 0, 2) + 2 × (model quality − quality bar), 1.5, 16)` (`VALUATION`).
 - `growth` = the latest quarter's revenue ÷ the same quarter a year earlier − 1, both as counted quarters (§10.7). With fewer than five quarters reported it is the growth since the first quarter, scaled to a year (`(last/first)^(4/n) − 1`). It is 0 before two quarters.
-- Private: `valuation/share = max(BVPS, ARR × multiple × PRIVATE_VALUATION (0.8) ÷ shares)`.
+- Private: `valuation/share = max(BVPS, ARR × multiple × PRIVATE_VALUATION (0.9) ÷ shares)`. It was 0.8 when today's ARR counted; a growing lab's counted ARR runs about an eighth lower, so a round raises about what it did.
 - **Worked numbers:** 10M shares, BVPS $5, ARR $50M, a model at the bar, private.
-  - Flat revenue: 3× → $12.00.
-  - Revenue doubled in a year: 9× → $36.00.
-  - Growth of 200% or more: 15× → $60.00.
+  - Flat revenue: 3× → $13.50.
+  - Revenue doubled in a year: 9× → $40.50.
+  - Growth of 200% or more: 15× → $67.50.
   - No ARR: $5.00, the book floor.
 - ROE_ttm stays for board votes and the CEO pay vote.
 - **Listed rivals** price on revenue too: target = `max(BVPS, revenue_ttm × multiple ÷ shares) × sentiment`, with the same multiple from their own reported quarters' growth and their model's quality over the bar (`multipleFor` in `valuation.ts`, `rivalTargetPrice` in `marketRivals.ts`). Revenue_ttm is the last four quarters, annualised when fewer. Seed 42's listed rivals trade at about 1–8× book. Offers for a listed rival measure their premium against this price (§19.8).
@@ -964,7 +964,7 @@ The finish line: the first model that can do research on its own. It is the last
 
 ### 19.4 IPO
 - **Eligibility:**
-  - counted ARR (§10.7) ≥ `IPO.minArr` ($100M)
+  - counted ARR (§10.7) ≥ `IPO.minArr` ($85M; was $100M of today's ARR, which a growing lab reaches at about the same time)
   - last 4 quarters profitable
   - Finance coverage' ≥ 0.8
   - safety tier Adequate or better
@@ -1248,7 +1248,7 @@ Run `npm run balance` with seed 42 and the start city Calgary, unless noted. Off
 
 **Note (C4a–C5a, compute and businesses):** offices follow the chip cycle's price index and are charged spot for every GPU-week, with the saving booked at company level, so the median week-52 income floor is $24k. Steady and aggressive reserve GPU lots once demand passes 60% of the spot limit (`scripts/strategies/compute.ts`); with them, seed 42 never hits a crunch. With the GPU market emptied every week the same strategies hit the 20,000-GPU spot ceiling in year 4 and run in crunch and outage for most of the rest of the game, which is the C4 acceptance. Businesses take about half of each district's free storefronts; aggressive now keeps 3 weeks of running costs before it expands or grows an office, so its cash stays above zero.
 
-**Note (C7, safety):** the recession-tier checks read n/a from C3a until C7a brought the safety ratio; C7b moved valuation to a revenue multiple and the IPO bar to ARR ≥ $100M.
+**Note (C7, safety):** the recession-tier checks read n/a from C3a until C7a brought the safety ratio; C7b moved valuation to a revenue multiple and the IPO bar to ARR ≥ $100M (counted ARR ≥ $85M since 2026-12-26).
 
 **Note (C8d, balance pass):** the two recession-tier checks are in safety-tier terms. A recession reaches a lab through its cash and its customers, not through bank capital, and the safety ratio doesn't move with the economy. So aggressive must reach Watch or worse at some point in its run (growth outpaces its Safety floor), and in the forced recession stress-aggressive must reach Watch or worse and keep cash at or above $0. Listed rivals price on revenue (§19.2). Seeds 42 and 7: every target met for steady, turtle, aggressive and stress. The 20-city median passes every first-office checkpoint. Seed 42 steady's week-52 income ($23.3k) sits just under its band on its own.
 
@@ -1313,7 +1313,7 @@ The main groups, with the defaults shown above. Names marked (legacy) belong to 
 - **HQ:** `OFFICE_LISTINGS`, `OFFICE_RENT_PER_FLOOR`, `OFFICE_DEPOSIT_WEEKS`, `FLOOR_FITOUT`, `MAIN_OFFICES_MAX`, `DESKS_PER_FLOOR_OPTIONS = [24, 32]` (the Executive suite's 7 desks come from `src/data/departments.ts`), `FOUNDER_MODE_ASSETS = 250_000_000`, `FOUNDER_RAMP`, `DEPT_REQUIREMENTS`, `HQ_COVERAGE`, `HQ_EFFECTS`, `APP_RATING`
 - **PRODUCTS AND MODELS:** `DEV_TERMS`, `DEV_*` (score, budget, `DEV_SIGMA`, `DEV_TIER`), `MODEL_QUALITY`, `BUREAU_HOSTED`, `INTERNAL_HISTORY`, `MODEL_EFFECTS`, `MODEL_DELEGATE`, `MODEL_SWITCH_WEEKS`, `MODEL_LAUNCH`, `OPEN_WEIGHTS`, `TRAINING`, `RIVAL_MODEL`, `CPO_TRAINING`, `RESEARCHERS`, `DELEGATE`
 - **PEOPLE:** `EXECUTIVES` (`grantMinValue` 0.25: unvested grants must be worth a quarter of salary to cut resignations), `EXEC_PAY`, `EXEC_DELEGATION`, `GUIDANCE`, `PAY_REVIEW` (`counterHoldWeeks` 52), `GOVERNANCE`, `BOARD_VOTE`
-- **MARKETS:** `COE`, `VALUATION`, `PRIVATE_VALUATION = 0.8`, `PLACEMENT`, `IPO` (`minArr` 100M), `PUBLIC_PRICE`, `SECONDARY`, `BUYBACK`, `STOCK_MARKET`, `COMMISSION = 0.001`, `MERGERS`, `SHARE_DEALS`, `REBRAND_COST`, `INCIDENT_PRICE_SEVERITY`, `LATE_FILING`
+- **MARKETS:** `COE`, `VALUATION`, `PRIVATE_VALUATION = 0.9`, `PLACEMENT`, `IPO` (`minArr` 85M), `PUBLIC_PRICE`, `SECONDARY`, `BUYBACK`, `STOCK_MARKET`, `COMMISSION = 0.001`, `MERGERS`, `SHARE_DEALS`, `REBRAND_COST`, `INCIDENT_PRICE_SEVERITY`, `LATE_FILING`
 - **CORPORATE DEBT:** `CORPORATE_LENDING` (`refreshWeeks` 4, `offersPerLender` [2, 3], `maxEquityShare` 0.4, `lineEquityShare` 0.6, `lineSpread` 0.04; §19.9)
 - **INVESTMENTS:** `VENTURES` (`acquireMarkPremium` 1.25), `VENTURE_DEBT`, `VENTURE_MARGIN`, `VENTURE_GEN`, `VENTURE_IPO`, `VENTURE_NEWS`, `CONVENTIONS`, `REAL_ESTATE`, `LOBBYING`
 - **NEWS:** `NEWS_*` (articles, priorities, world desk, company desk, commodities, archive, calendar, column, elections, polls, policy), `RANKING_SIZE`, `RANKING_MIN_ASSETS`, sports `SPORTS_*`

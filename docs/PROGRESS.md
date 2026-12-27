@@ -5,7 +5,7 @@ Claude Code updates this at the end of every session. Newest entries go at the t
 **Project:** Frontier Lab, an AI-lab tycoon forked from Vault Street (reference remote `upstream`, read-only).
 **Current stage:** the race update (docs/RACE_HANDOFF.md), stages R0 to R7, all done. (v1.2.3.0, save schema 43.) What is left is a session in `Jxstrr0/Kelbo.Website` (see the R7 entry below). Before it: audit fixes (v0.1.72.1, save schema 40). After the owner's review batches, an audit of clunky spots, content gaps and over-complexity; the owner asked for all of it. Batches A (pacing, popups and navigation), B (content top-ups), C (bank-leftover cleanup) and D (one awareness, coins from the model) are in. 
 **Live URL:** https://frontierlab.longlight.games/
-**Determinism snapshot:** `051925003b7645` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
+**Determinism snapshot:** `0e337c3109d61f` (seed 42, scripted commands, 260 weeks; `tests/sim/determinism.test.ts`)
 
 ---
 
@@ -16,8 +16,9 @@ Claude Code updates this at the end of every session. Newest entries go at the t
 - **Daily medal lines** are about 15% lower (Kelbo's pick). Stored daily results are not recomputed; career goals did not move.
 - **Why:** one week at top prices multiplied ARR about four times. It now moves counted figures by a few percent at most.
 - **Honest play:** counted ARR runs about 6 weeks behind today's on a growing lab. A young lab counts little (about a quarter of today's at week 8).
-- **Determinism snapshot:** changed (`0a28f945a3614c` → `051925003b7645`): loan offer rates, the valuation history and the annual report's value and worth.
-- **Balance report** (steady, seed 42, 10 years): IPO listed week 157 → 182, year 1 ARR $9.5M → $8.0M, year 2 offices 4 → 2 (the early raise is smaller), year 10 ARR $3.53B → $3.69B, all checkpoints in range (was 4 warnings). Billion-ARR milestone week 254 → 268.
+- **Determinism snapshot:** changed (`0a28f945a3614c` → `0e337c3109d61f`): loan offer rates, the valuation history and the annual report's value and worth.
+- **The early game eased (Kelbo's pick).** The IPO asks for $85M of counted ARR (was $100M of today's) and the private discount is 10% (was 20%). Listing against before any of this, 25 cities, first five years: steady 1.5 weeks later on average (5.1 without the easing), safe 0.5 (6.8). A listing only happens at a quarter's end, so a city lists on the same week or a whole quarter off. The typical (median) city’s ARR is within about 2% in years 1, 2, 3, 5 and 10, and no strategy ends clearly richer. Daily medals did not move, so their lines did not either.
+- **Seed 42 is still the slow one** (steady, 10 years): IPO listed week 157 → 182, year 1 ARR $9.5M → $8.0M, year 2 $50.6M → $20.8M, year 10 $3.53B → $3.67B. Its script sells a quarter of the lab in week 8, when hardly any ARR counts yet, for half the money; that delays its first office's growth, and the second round it used to sell in week 71 never comes. Only 2 of the 25 cities raise that early.
 
 ### 2026-12-26 — Bug pass: saves, shares, small screens (v1.2.2.0, no schema change)
 Nineteen bugs from a round of testing. One more, on how the daily lab is scored, waits for the owner (below).

@@ -91,7 +91,7 @@ export function fundamentalPerShare(
   return Math.max(0, bookValuePerShare(state, equity), byRevenue);
 }
 
-/** §19.2: valuation/share = max(BVPS, ARR × multiple × 0.8 ÷ shares). */
+/** §19.2: valuation/share = max(BVPS, ARR × multiple × 0.9 ÷ shares). */
 export function privateValuation(state: GameState): number {
   return fundamentalPerShare(state, undefined, PRIVATE_VALUATION.discount);
 }
